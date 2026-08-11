@@ -13,6 +13,7 @@ export interface LineOrderNotification {
   id: string;
   order_number?: string | null;
   status?: string | null;
+  payment_method?: string | null;
   full_name?: string | null;
   phone?: string | null;
   address?: string | null;
@@ -71,6 +72,7 @@ export function formatNewOrderLineBroadcast(
     `เลขออเดอร์: ${order.order_number ?? "-"}`,
     `เวลา: ${createdAt(order.created_at)}`,
     `สถานะ: ${order.status ?? "pending_payment"}`,
+    `วิธีชำระ: ${order.payment_method === "stripe_promptpay" ? "พร้อมเพย์ผ่าน Stripe" : "โอนธนาคารและส่งสลิป"}`,
     "",
     "👤 ข้อมูลลูกค้า",
     `ชื่อ: ${order.full_name ?? "-"}`,
@@ -106,7 +108,7 @@ export async function broadcastLineNewOrder(
   const { data, error } = await client
     .from("orders")
     .select(`
-      id, order_number, status, full_name, phone, address, province, postal_code,
+      id, order_number, status, payment_method, full_name, phone, address, province, postal_code,
       note, subtotal_satang, shipping_satang, total_satang, created_at,
       order_items(product_name, sku_label, unit_price_satang, quantity, line_total_satang, selections)
     `)

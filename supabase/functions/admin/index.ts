@@ -233,9 +233,12 @@ async function uploadOrderSlip(request: Request, auth: NonNullable<Awaited<Retur
   }
   const client = auth.client;
   const { data: order } = await client.from("orders")
-    .select("id,order_number,status,total_satang,payment_account_snapshot")
+    .select("id,order_number,status,total_satang,payment_method,payment_account_snapshot")
     .eq("id", orderId).is("deleted_at", null).maybeSingle();
   if (!order) return publicError(request, "ไม่พบออเดอร์", 404, "ORDER_NOT_FOUND");
+  if (order.payment_method !== "bank_transfer") {
+    return publicError(request, "ออเดอร์พร้อมเพย์ผ่าน Stripe ไม่ใช้สลิป", 409, "SLIP_NOT_REQUIRED");
+  }
   if (!["pending_payment", "verification_failed", "needs_review", "expired"].includes(order.status)) {
     return publicError(request, "ออเดอร์นี้ยืนยันการชำระเงินแล้ว จึงไม่ต้องอัปโหลดสลิปเพิ่ม", 409, "ORDER_NOT_PAYABLE");
   }

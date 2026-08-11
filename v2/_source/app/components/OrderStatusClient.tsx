@@ -59,7 +59,12 @@ export function OrderStatusClient() {
 
   if (loading) return <LoadingState label="กำลังเปิดสถานะออเดอร์" />;
   if (!order) return <div className="empty-state"><span className="empty-icon"><Icon name="info" /></span><h2>เปิดออเดอร์ไม่ได้</h2><p>{error}</p><Link className="button button-gold" href="/v2/orders">ค้นหาออเดอร์เดิม</Link><Link className="continue-link" href="/v2/shop">กลับร้านค้า</Link></div>;
-  const copy = statusCopy[order.status];
+  const baseCopy = statusCopy[order.status];
+  const copy = order.paymentMethod === "stripe_promptpay" && order.status === "pending_payment"
+    ? { ...baseCopy, description: "เปิดหน้าชำระเงินของ Stripe แล้วสแกน QR พร้อมเพย์ ระบบจะยืนยันยอดให้อัตโนมัติ" }
+    : order.paymentMethod === "stripe_promptpay" && order.status === "verifying"
+      ? { ...baseCopy, description: "Stripe กำลังส่งผลยืนยันการชำระเงินกลับมายังร้านค้า" }
+      : baseCopy;
   return <div className="order-status-page">
     <section className="status-hero"><span className="status-icon"><Icon name={order.status === "completed" || order.status === "paid" ? "check" : "sparkle"} /></span><small>{order.orderNumber}</small><h2>{copy.title}</h2><p>{copy.description}</p><button type="button" className="button button-ghost" onClick={refresh}>อัปเดตสถานะ</button></section>
     <ol className="order-timeline">{steps.map((step, index) => <li className={index <= copy.step ? "active" : ""} key={step}><i>{index < copy.step ? <Icon name="check" /> : index + 1}</i><span>{step}</span></li>)}</ol>

@@ -58,6 +58,8 @@ export interface CheckoutDraft {
   note: string;
 }
 
+export type PaymentMethod = "bank_transfer" | "stripe_promptpay";
+
 export interface ContentModule {
   href: string;
   eyebrow: string;
@@ -110,7 +112,8 @@ export interface PublicOrder {
   expiresAt: string;
   paidAt: string | null;
   createdAt: string;
-  paymentAccount: PaymentAccountSnapshot;
+  paymentMethod: PaymentMethod;
+  paymentAccount: PaymentAccountSnapshot | null;
   shipping: CheckoutDraft;
   items: Array<{
     name: string;
@@ -127,6 +130,7 @@ export interface PhoneOrderSummary {
   status: OrderStatus;
   totalSatang: number;
   createdAt: string;
+  paymentMethod?: PaymentMethod;
   items: Array<{
     name: string;
     variant: string;

@@ -1399,10 +1399,48 @@ main {
 }
 
 .order-reference,
-.bank-transfer-card {
+.bank-transfer-card,
+.stripe-promptpay-card {
   border-color: var(--app-border);
   background: var(--app-surface-secondary);
   box-shadow: none;
+}
+
+.payment-method-picker {
+  border-top-color: var(--app-border);
+}
+
+.payment-method-picker legend strong,
+.payment-method-card strong,
+.stripe-promptpay-card h3 {
+  color: var(--app-text);
+}
+
+.payment-method-card {
+  border-color: var(--app-border);
+  background: var(--app-surface-secondary);
+  transition: transform var(--app-duration-fast) var(--app-ease), border-color var(--app-duration-fast) ease, background var(--app-duration-fast) ease;
+}
+
+.payment-method-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--app-border-strong);
+}
+
+.payment-method-card.active {
+  border-color: var(--app-accent);
+  background: var(--app-accent-soft);
+  box-shadow: none;
+}
+
+.payment-method-badge {
+  color: var(--app-accent);
+  background: var(--app-accent-soft);
+}
+
+.stripe-promptpay-mark {
+  background: #635bff;
+  box-shadow: 0 12px 30px rgba(99, 91, 255, .22);
 }
 
 .bank-transfer-card h3,

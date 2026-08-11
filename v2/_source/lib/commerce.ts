@@ -1,4 +1,4 @@
-import type { CartItem, CheckoutDraft, PhoneOrderSummary, Product, PublicOrder } from "./types";
+import type { CartItem, CheckoutDraft, PaymentMethod, PhoneOrderSummary, Product, PublicOrder } from "./types";
 
 // These three values are public browser configuration, not backend secrets.
 // Keeping production defaults here makes both GitHub Pages and local testing
@@ -51,12 +51,13 @@ export function catalogRowToProduct(row: Record<string, unknown>): Product {
   };
 }
 
-export async function createOrder(customer: CheckoutDraft, items: CartItem[], turnstileToken: string) {
+export async function createOrder(customer: CheckoutDraft, items: CartItem[], paymentMethod: PaymentMethod, turnstileToken: string) {
   const response = await fetch(`${checkoutEndpoint}?action=order`, {
     method: "POST",
     headers: publicHeaders(),
     body: JSON.stringify({
       customer,
+      paymentMethod,
       turnstileToken,
       items: items.map((item) => ({
         productId: item.productId,
@@ -71,9 +72,18 @@ export async function createOrder(customer: CheckoutDraft, items: CartItem[], tu
     orderNumber: string;
     totalSatang: number;
     expiresAt: string;
+    paymentMethod: PaymentMethod;
     paymentAccount: PublicOrder["paymentAccount"];
     token: string;
   }>(response);
+}
+
+export async function createPromptPayCheckout(token: string, turnstileToken: string) {
+  return parseResponse<{ url: string; reused: boolean }>(await fetch(`${checkoutEndpoint}?action=stripe-checkout`, {
+    method: "POST",
+    headers: publicHeaders(),
+    body: JSON.stringify({ token, turnstileToken }),
+  }));
 }
 
 export async function fetchOrder(token: string) {

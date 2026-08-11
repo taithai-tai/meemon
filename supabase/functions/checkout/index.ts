@@ -3,6 +3,7 @@ import { env, serviceClient } from "../_shared/server.ts";
 import { verifyTurnstile } from "../_shared/turnstile.ts";
 import { checkSlip } from "../_shared/easyslip.ts";
 import { broadcastLineNewOrder } from "../_shared/line-order.ts";
+import { createStripeCheckoutSession } from "../_shared/stripe.js";
 
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -58,6 +59,7 @@ async function createOrder(request: Request) {
   const body = await request.json() as {
     customer?: Record<string, string>;
     items?: Array<{ productId: string; quantity: number; selectionKey: string; selections?: Record<string, string> }>;
+    paymentMethod?: string;
     turnstileToken?: string;
   };
   if (!await verifyTurnstile(body.turnstileToken ?? "", requestIp(request))) {
@@ -65,19 +67,25 @@ async function createOrder(request: Request) {
   }
   const phone = normalizeThaiPhone(body.customer?.phone ?? "");
   if (!phone) return publicError(request, "กรุณากรอกเบอร์โทรศัพท์มือถือไทยให้ถูกต้อง", 400, "INVALID_PHONE");
+  const paymentMethod = body.paymentMethod === "stripe_promptpay" ? "stripe_promptpay" : "bank_transfer";
+  if (paymentMethod === "stripe_promptpay" && !Deno.env.get("STRIPE_SECRET_KEY")?.trim()) {
+    return publicError(request, "พร้อมเพย์ผ่าน Stripe ยังไม่เปิดใช้งาน กรุณาเลือกโอนธนาคาร", 503, "STRIPE_NOT_CONFIGURED");
+  }
   const customer = { ...(body.customer ?? {}), phone, countryCode: "TH" };
   const token = randomToken();
   const tokenHash = await sha256(token);
   const client = serviceClient();
-  const { data, error } = await client.rpc("create_order_v1", {
+  const { data, error } = await client.rpc("create_order_v2", {
     p_public_token_hash: tokenHash,
     p_customer: customer,
     p_items: body.items ?? [],
+    p_payment_method: paymentMethod,
   });
   if (error) {
-    const code = error.message.match(/(PAYMENT_ACCOUNT_NOT_READY|INVALID_CART|INVALID_CUSTOMER|INVALID_QUANTITY|PRODUCT_UNAVAILABLE|SKU_UNAVAILABLE|OUT_OF_STOCK)/)?.[1] ?? "ORDER_FAILED";
+    const code = error.message.match(/(PAYMENT_ACCOUNT_NOT_READY|INVALID_PAYMENT_METHOD|INVALID_CART|INVALID_CUSTOMER|INVALID_QUANTITY|PRODUCT_UNAVAILABLE|SKU_UNAVAILABLE|OUT_OF_STOCK)/)?.[1] ?? "ORDER_FAILED";
     const messages: Record<string, string> = {
       PAYMENT_ACCOUNT_NOT_READY: "ระบบรับชำระเงินยังไม่พร้อมใช้งาน",
+      INVALID_PAYMENT_METHOD: "วิธีชำระเงินไม่ถูกต้อง",
       INVALID_CART: "ตะกร้าไม่ถูกต้อง",
       INVALID_CUSTOMER: "กรุณาตรวจสอบข้อมูลจัดส่ง",
       INVALID_QUANTITY: "จำนวนสินค้าไม่ถูกต้อง",
@@ -101,6 +109,105 @@ async function createOrder(request: Request) {
     }
   }
   return json(request, { ...data, token }, 201);
+}
+
+async function createPromptPayCheckout(request: Request) {
+  if (!await rateLimit(request, "stripe-checkout", 10, 900)) {
+    return publicError(request, "เปิดหน้าชำระเงินบ่อยเกินไป กรุณารอสักครู่", 429, "RATE_LIMITED");
+  }
+  const body = await request.json() as { token?: string; turnstileToken?: string };
+  if (!await verifyTurnstile(body.turnstileToken ?? "", requestIp(request))) {
+    return publicError(request, "กรุณายืนยันว่าคุณไม่ใช่ระบบอัตโนมัติ", 403, "TURNSTILE_FAILED");
+  }
+  const token = String(body.token ?? "");
+  const secretKey = Deno.env.get("STRIPE_SECRET_KEY")?.trim() ?? "";
+  if (!secretKey) return publicError(request, "พร้อมเพย์ผ่าน Stripe ยังไม่เปิดใช้งาน", 503, "STRIPE_NOT_CONFIGURED");
+  if (token.length < 32) return publicError(request, "ไม่พบคำสั่งซื้อ", 404, "ORDER_NOT_FOUND");
+
+  const client = serviceClient();
+  const { data: publicOrder } = await client.rpc("get_public_order_v1", {
+    p_public_token_hash: await sha256(token),
+  });
+  const { data: order } = publicOrder?.orderId
+    ? await client.from("orders")
+      .select("id,order_number,status,total_satang,payment_method")
+      .eq("id", publicOrder.orderId)
+      .maybeSingle()
+    : { data: null };
+  if (!order) return publicError(request, "ไม่พบคำสั่งซื้อ", 404, "ORDER_NOT_FOUND");
+  if (order.payment_method !== "stripe_promptpay") {
+    return publicError(request, "ออเดอร์นี้เลือกชำระด้วยการโอนธนาคาร", 409, "PAYMENT_METHOD_MISMATCH");
+  }
+  if (order.status === "paid" || order.status === "packing" || order.status === "shipped" || order.status === "completed") {
+    return publicError(request, "ออเดอร์นี้ชำระเงินแล้ว", 409, "ORDER_ALREADY_PAID");
+  }
+  if (!["pending_payment", "verification_failed"].includes(order.status)) {
+    return publicError(request, "ออเดอร์นี้ยังเปิดหน้าชำระเงินไม่ได้", 409, "ORDER_NOT_PAYABLE");
+  }
+
+  const nowIso = new Date().toISOString();
+  await client.from("stripe_checkout_sessions")
+    .update({ status: "failed" })
+    .eq("order_id", order.id)
+    .eq("status", "creating")
+    .lte("created_at", new Date(Date.now() - 2 * 60 * 1000).toISOString());
+  await client.from("stripe_checkout_sessions")
+    .update({ status: "expired" })
+    .eq("order_id", order.id)
+    .eq("status", "open")
+    .lte("expires_at", nowIso);
+
+  const { data: active } = await client.from("stripe_checkout_sessions")
+    .select("id,status,checkout_url,expires_at")
+    .eq("order_id", order.id)
+    .in("status", ["creating", "open"])
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (active?.status === "open" && active.checkout_url
+    && (!active.expires_at || Date.parse(active.expires_at) > Date.now())) {
+    return json(request, { url: active.checkout_url, reused: true });
+  }
+  if (active?.status === "creating") {
+    return publicError(request, "กำลังเตรียม QR พร้อมเพย์ กรุณาลองอีกครั้งในอีกสักครู่", 409, "CHECKOUT_CREATING");
+  }
+
+  const { data: attempt, error: attemptError } = await client.from("stripe_checkout_sessions").insert({
+    order_id: order.id,
+    status: "creating",
+    amount_satang: order.total_satang,
+    currency: "thb",
+  }).select("id,idempotency_key").single();
+  if (attemptError || !attempt) {
+    const concurrent = attemptError?.message.includes("stripe_checkout_one_active_per_order");
+    return publicError(request, concurrent ? "กำลังเตรียม QR พร้อมเพย์ กรุณาลองอีกครั้ง" : "เปิดหน้าชำระเงินไม่สำเร็จ", concurrent ? 409 : 500, concurrent ? "CHECKOUT_CREATING" : "CHECKOUT_FAILED");
+  }
+
+  try {
+    const baseUrl = Deno.env.get("STRIPE_CHECKOUT_BASE_URL")?.trim() || "https://www.meemon.net";
+    const session = await createStripeCheckoutSession({
+      secretKey,
+      idempotencyKey: `meemon-promptpay-${attempt.idempotency_key}`,
+      order,
+      token,
+      baseUrl,
+    });
+    const expiresAt = Number.isFinite(Number(session.expires_at))
+      ? new Date(Number(session.expires_at) * 1000).toISOString()
+      : null;
+    const { error: updateError } = await client.from("stripe_checkout_sessions").update({
+      stripe_session_id: session.id,
+      checkout_url: session.url,
+      status: "open",
+      expires_at: expiresAt,
+    }).eq("id", attempt.id);
+    if (updateError) throw updateError;
+    return json(request, { url: session.url, reused: false }, 201);
+  } catch (error) {
+    await client.from("stripe_checkout_sessions").update({ status: "failed" }).eq("id", attempt.id);
+    console.error("Stripe Checkout creation failed", error instanceof Error ? error.message : "unknown");
+    return publicError(request, "Stripe ไม่สามารถเปิดหน้าชำระเงินได้ กรุณาลองใหม่", 502, "STRIPE_CHECKOUT_FAILED");
+  }
 }
 
 async function recoverOrder(request: Request) {
@@ -177,9 +284,12 @@ async function uploadSlip(request: Request) {
   const tokenHash = await sha256(token);
   const { data: publicOrder } = await client.rpc("get_public_order_v1", { p_public_token_hash: tokenHash });
   const { data: order } = publicOrder?.orderId
-    ? await client.from("orders").select("id,status,total_satang,expires_at,payment_account_snapshot").eq("id", publicOrder.orderId).maybeSingle()
+    ? await client.from("orders").select("id,status,total_satang,expires_at,payment_method,payment_account_snapshot").eq("id", publicOrder.orderId).maybeSingle()
     : { data: null };
   if (!order) return publicError(request, "ไม่พบคำสั่งซื้อ", 404, "ORDER_NOT_FOUND");
+  if (order.payment_method !== "bank_transfer") {
+    return publicError(request, "ออเดอร์พร้อมเพย์ผ่าน Stripe ไม่ต้องอัปโหลดสลิป", 409, "SLIP_NOT_REQUIRED");
+  }
   if (!["pending_payment", "verification_failed", "needs_review", "expired"].includes(order.status)) {
     return publicError(request, "คำสั่งซื้อนี้ไม่สามารถส่งสลิปเพิ่มได้", 409, "ORDER_NOT_PAYABLE");
   }
@@ -282,6 +392,7 @@ export default {
       if (request.method === "GET" && action === "catalog") return await catalog(request);
       if (request.method === "GET" && action === "order") return await getOrder(request);
       if (request.method === "POST" && action === "order") return await createOrder(request);
+      if (request.method === "POST" && action === "stripe-checkout") return await createPromptPayCheckout(request);
       if (request.method === "POST" && action === "orders-by-phone") return await lookupOrdersByPhone(request);
       if (request.method === "POST" && action === "recover-order") return await recoverOrder(request);
       if (request.method === "POST" && action === "slip") return await uploadSlip(request);

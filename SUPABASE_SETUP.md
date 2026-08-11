@@ -15,8 +15,8 @@ required real test-slip validation.
 2. Link this repository with the Supabase CLI.
 3. Apply every migration in `supabase/migrations/` in filename order.
 4. Copy `supabase/.env.example` to a private local environment file and fill the values. Never commit that file.
-5. Set Edge Function secrets for `EASYSLIP_API_KEY`, `TURNSTILE_SECRET_KEY`, `RATE_LIMIT_SALT`, `MAINTENANCE_SECRET`, `LINE_CHANNEL_ACCESS_TOKEN`, and the Supabase service credentials. `LINE_ADMIN_ORDER_URL` is optional and defaults to the production admin page.
-6. Deploy `checkout`, `admin`, and `maintenance`. Keep JWT verification enabled for `admin` and `maintenance`; only `checkout` is public and it enforces origin, Turnstile, rate limits, token hashing, and server-side pricing.
+5. Set Edge Function secrets for `EASYSLIP_API_KEY`, `TURNSTILE_SECRET_KEY`, `RATE_LIMIT_SALT`, `MAINTENANCE_SECRET`, `LINE_CHANNEL_ACCESS_TOKEN`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and the Supabase service credentials. `LINE_ADMIN_ORDER_URL` and `STRIPE_CHECKOUT_BASE_URL` are optional production URL overrides.
+6. Deploy `checkout`, `admin`, `maintenance`, and `stripe-webhook`. Keep JWT verification enabled for `admin` and `maintenance`; `checkout` is public but enforces origin, Turnstile, rate limits, token hashing, and server-side pricing. `stripe-webhook` is public only so Stripe can call it and rejects requests without a valid Stripe signature.
 
 ## Automatic website deployment from GitHub
 
@@ -40,6 +40,38 @@ secrets under **Settings → Secrets and variables → Actions**:
 
 `EASYSLIP_API_KEY`, `TURNSTILE_SECRET_KEY`, and `RATE_LIMIT_SALT` are stored
 directly as Supabase Edge Function secrets. They are not copied into GitHub.
+
+## Stripe PromptPay
+
+The checkout offers two independent payment methods:
+
+- Bank transfer followed by a private slip upload and EasySlip verification.
+- PromptPay QR in Stripe-hosted Checkout. It does not accept a slip and becomes
+  paid only after a signed Stripe webhook confirms the exact THB amount.
+
+To activate PromptPay:
+
+1. Complete Stripe account activation for a Thailand business and enable
+   PromptPay in **Settings → Payment methods**.
+2. Put the live Stripe secret key in the Supabase Edge Function secret
+   `STRIPE_SECRET_KEY`. Never use a publishable key for this value and never put
+   the secret key in GitHub or a `NEXT_PUBLIC_` variable.
+3. Create a Stripe webhook endpoint at
+   `https://jfbfsarmyzvgtvwqapkf.supabase.co/functions/v1/stripe-webhook` and
+   subscribe it to `checkout.session.completed`,
+   `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed`, and `checkout.session.expired`.
+4. Copy that endpoint's signing secret to the Supabase secret
+   `STRIPE_WEBHOOK_SECRET` and set `STRIPE_CHECKOUT_BASE_URL` to
+   `https://www.meemon.net`.
+5. Apply migration `20260801001000_stripe_promptpay.sql`, then deploy both the
+   updated `checkout` function and the new `stripe-webhook` function.
+
+The browser never receives either Stripe secret. Product prices and totals are
+loaded again from the database, the order ID is carried in Stripe metadata, and
+the payment finalizer checks the order, payment method, THB currency, exact
+satang amount, unique PaymentIntent, and webhook event ID in one database
+transaction. Repeated webhook deliveries are safe.
 
 ## LINE Broadcast for new orders
 

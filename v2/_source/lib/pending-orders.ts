@@ -1,4 +1,4 @@
-import type { OrderStatus, PaymentAccountSnapshot, PublicOrder } from "./types";
+import type { OrderStatus, PaymentAccountSnapshot, PaymentMethod, PublicOrder } from "./types";
 
 export const PENDING_ORDERS_STORAGE_KEY = "meemon:v2:orders";
 export const PENDING_ORDERS_EVENT = "meemon:v2:orders-changed";
@@ -11,7 +11,8 @@ export interface SavedOrder {
   expiresAt: string;
   createdAt: string;
   status: OrderStatus;
-  paymentAccount: PaymentAccountSnapshot;
+  paymentMethod?: PaymentMethod;
+  paymentAccount: PaymentAccountSnapshot | null;
 }
 
 const validStatuses = new Set<OrderStatus>([
@@ -32,7 +33,7 @@ function isSavedOrder(value: unknown): value is SavedOrder {
     && typeof row.expiresAt === "string"
     && typeof row.createdAt === "string"
     && typeof row.status === "string" && validStatuses.has(row.status as OrderStatus)
-    && Boolean(row.paymentAccount);
+    && (row.paymentMethod === "stripe_promptpay" || Boolean(row.paymentAccount));
 }
 
 export function readSavedOrders(): SavedOrder[] {
@@ -66,6 +67,7 @@ export function rememberPublicOrder(order: PublicOrder, token: string) {
     expiresAt: order.expiresAt,
     createdAt: order.createdAt,
     status: order.status,
+    paymentMethod: order.paymentMethod,
     paymentAccount: order.paymentAccount,
   });
 }

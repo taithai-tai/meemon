@@ -183,11 +183,12 @@ function OrderAdmin({ order, token, reload }: { order: Row; token: string; reloa
   const items = rows(order.order_items);
   const attempts = rows(order.slip_attempts).sort((a, b) => Number(b.attempt_number) - Number(a.attempt_number));
   const payments = rows(order.payments);
+  const isStripePromptPay = order.payment_method === "stripe_promptpay";
   const [actionBusy, setActionBusy] = useState(false);
   const [slipMessage, setSlipMessage] = useState("");
   const [viewer, setViewer] = useState<{ url: string; attempt: number } | null>(null);
   const printSheet = useRef<HTMLElement>(null);
-  const canUploadSlip = ["pending_payment", "verification_failed", "needs_review", "expired"].includes(String(order.status)) && attempts.length < 5;
+  const canUploadSlip = !isStripePromptPay && ["pending_payment", "verification_failed", "needs_review", "expired"].includes(String(order.status)) && attempts.length < 5;
   async function save() {
     if (!status) return;
     setActionBusy(true);
@@ -261,8 +262,9 @@ function OrderAdmin({ order, token, reload }: { order: Row; token: string; reloa
     <div className="order-item-mini">{items.map((item) => <span key={String(item.id)}>{String(item.product_name)} × {String(item.quantity)}</span>)}</div>
     <strong>{formatPrice(Number(order.total_satang) / 100)}</strong>
     <section className="admin-slip-panel">
-      <header><div><small>PAYMENT EVIDENCE</small><h4>สลิปและผลตรวจสอบ</h4></div><span>{attempts.length ? `${attempts.length} สลิป` : "ยังไม่มีสลิป"}</span></header>
-      {attempts.length ? <div className="admin-slip-list">{attempts.map((attempt) => {
+      <header><div><small>PAYMENT EVIDENCE</small><h4>{isStripePromptPay ? "พร้อมเพย์ผ่าน Stripe" : "สลิปและผลตรวจสอบ"}</h4></div><span>{isStripePromptPay ? "ไม่ใช้สลิป" : attempts.length ? `${attempts.length} สลิป` : "ยังไม่มีสลิป"}</span></header>
+      {isStripePromptPay ? <div className="admin-stripe-evidence"><span className="payment-method-icon"><Icon name="scan" /></span><div><strong>{payments.length ? "Stripe ยืนยันการชำระแล้ว" : "กำลังรอผลจาก Stripe"}</strong><small>{payments.length ? `ยอด ${formatPrice(Number(payments[0].amount_satang) / 100)} · อ้างอิง ${String(payments[0].trans_ref ?? "-")}` : "เมื่อลูกค้าสแกนสำเร็จ webhook จะเปลี่ยนสถานะออเดอร์โดยอัตโนมัติ"}</small></div></div> : null}
+      {!isStripePromptPay && attempts.length ? <div className="admin-slip-list">{attempts.map((attempt) => {
         const payment = payments.find((item) => String(item.slip_attempt_id) === String(attempt.id));
         return <article key={String(attempt.id)}>
           <div><strong>สลิปครั้งที่ {String(attempt.attempt_number)}</strong><small>{new Date(String(attempt.created_at)).toLocaleString("th-TH")}</small></div>
@@ -275,13 +277,13 @@ function OrderAdmin({ order, token, reload }: { order: Row; token: string; reloa
           {attempt.provider_message ? <p>{String(attempt.provider_message)}</p> : null}
           <button className="button button-ghost" type="button" disabled={actionBusy || !attempt.object_path} onClick={() => viewSlip(attempt)}>{attempt.object_path ? "ดูภาพสลิป" : "ไฟล์หมดอายุ"}</button>
         </article>;
-      })}</div> : <p className="admin-slip-empty">ลูกค้ายังไม่ได้ส่งสลิป แอดมินสามารถอัปโหลดแทนได้ด้านล่าง</p>}
+      })}</div> : !isStripePromptPay ? <p className="admin-slip-empty">ลูกค้ายังไม่ได้ส่งสลิป แอดมินสามารถอัปโหลดแทนได้ด้านล่าง</p> : null}
       {viewer ? <div className="admin-slip-viewer"><header><strong>ภาพสลิปครั้งที่ {viewer.attempt}</strong><div><a href={viewer.url} target="_blank" rel="noreferrer">เปิดภาพเต็ม</a><button type="button" onClick={() => setViewer(null)}>ปิด</button></div></header><img src={viewer.url} alt={`สลิปออเดอร์ ${String(order.order_number)} ครั้งที่ ${viewer.attempt}`} /></div> : null}
-      <form className="admin-slip-upload" onSubmit={uploadOrderSlip}>
+      {!isStripePromptPay ? <form className="admin-slip-upload" onSubmit={uploadOrderSlip}>
         <label>อัปโหลดสลิปแทนลูกค้า<input name="file" type="file" accept="image/jpeg,image/png,image/webp" required disabled={!canUploadSlip || actionBusy} /></label>
         <button className="button button-gold" disabled={!canUploadSlip || actionBusy}>{actionBusy ? "กำลังตรวจสอบ…" : "อัปโหลดและตรวจสลิป"}</button>
         {!canUploadSlip ? <small>{attempts.length >= 5 ? "อัปโหลดครบ 5 ครั้งแล้ว" : "ออเดอร์นี้ยืนยันการชำระแล้ว"}</small> : <small>รองรับ JPG, PNG, WebP ไม่เกิน 4 MB · ตรวจยอดและผู้รับด้วย EasySlip</small>}
-      </form>
+      </form> : null}
       {slipMessage ? <div className="admin-slip-message">{slipMessage}</div> : null}
     </section>
     <div className="admin-actions admin-order-actions">

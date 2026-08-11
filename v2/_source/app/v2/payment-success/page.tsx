@@ -2,7 +2,7 @@ import { PaymentSuccessClient } from "../../components/PaymentSuccessClient";
 
 export const metadata = {
   title: "ชำระเงินสำเร็จ · Meemon",
-  description: "EasySlip ตรวจสอบการโอนเงินสำเร็จแล้ว",
+  description: "ตรวจสอบสถานะการชำระเงินของออเดอร์ Meemon",
 };
 
 export default function PaymentSuccessPage() {
