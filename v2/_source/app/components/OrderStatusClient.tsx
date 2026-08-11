@@ -9,9 +9,10 @@ import { isOrderAwaitingCustomer, rememberPublicOrder } from "@/lib/pending-orde
 import type { OrderStatus, PublicOrder } from "@/lib/types";
 import { Icon } from "./Icons";
 import { OrderPaymentPanel } from "./OrderPaymentPanel";
+import { LoadingState } from "./PageElements";
 
 const statusCopy: Record<OrderStatus, { title: string; description: string; step: number }> = {
-  pending_payment: { title: "รอชำระเงิน", description: "กรุณาโอนและอัปโหลดสลิปภายในเวลาที่กำหนด", step: 0 },
+  pending_payment: { title: "รอชำระเงิน", description: "โอนเมื่อสะดวก แล้วอัปโหลดสลิปเพื่อยืนยันการชำระเงิน", step: 0 },
   verifying: { title: "กำลังตรวจสลิป", description: "ธนาคารหรือ EasySlip กำลังยืนยันรายการ", step: 1 },
   verification_failed: { title: "ตรวจสลิปไม่ผ่าน", description: "กลับไปหน้า Checkout จากอุปกรณ์เดิมเพื่ออัปโหลดใหม่ หรือติดต่อร้านค้า", step: 1 },
   needs_review: { title: "ร้านค้ากำลังตรวจสอบ", description: "สลิปนี้ต้องตรวจสอบเพิ่มเติม ร้านค้าจะดำเนินการโดยเร็ว", step: 1 },
@@ -56,7 +57,7 @@ export function OrderStatusClient() {
     return () => window.clearInterval(timer);
   }, [refresh]);
 
-  if (loading) return <div className="empty-state"><p>กำลังเปิดสถานะออเดอร์…</p></div>;
+  if (loading) return <LoadingState label="กำลังเปิดสถานะออเดอร์" />;
   if (!order) return <div className="empty-state"><span className="empty-icon"><Icon name="info" /></span><h2>เปิดออเดอร์ไม่ได้</h2><p>{error}</p><Link className="button button-gold" href="/v2/orders">ค้นหาออเดอร์เดิม</Link><Link className="continue-link" href="/v2/shop">กลับร้านค้า</Link></div>;
   const copy = statusCopy[order.status];
   return <div className="order-status-page">

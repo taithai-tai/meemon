@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { products } from "@/lib/data";
 import { ProductCard } from "./ProductCard";
 import { Icon } from "./Icons";
@@ -196,10 +197,19 @@ export function HomeExperience() {
             บ้านของ Meemon ที่รวมสิ่งมงคล งานออกแบบ คำทำนาย
             และพิธีประจำวันไว้ในประสบการณ์เดียวที่สงบและค้นพบได้ง่าย
           </p>
+          <div className="hero-actions">
+            <a className="button button-gold" href="#apps">เปิดแอป Meemon <Icon name="arrow-right" /></a>
+            <Link className="button button-ghost" href="/v2/shop">เลือกชมสินค้า</Link>
+          </div>
+          <ul className="hero-assurances" aria-label="บริการของ Meemon">
+            <li><Icon name="check" />ส่งฟรีทั่วประเทศไทย</li>
+            <li><Icon name="shield" />ตรวจสลิปอัตโนมัติ</li>
+            <li><Icon name="briefcase" />เช็กออเดอร์ด้วยเบอร์โทร</li>
+          </ul>
         </div>
       </section>
 
-      <section className="app-launcher" aria-labelledby="app-launcher-title">
+      <section className="app-launcher" id="apps" aria-labelledby="app-launcher-title">
         <div className="app-launcher-heading">
           <div>
             <div className="eyebrow">MEEMON UNIVERSE</div>
@@ -233,6 +243,7 @@ export function HomeExperience() {
             <div className="eyebrow">MEEMON SELECTION</div>
             <h2>สิ่งมงคลที่คัดสรรมาเพื่อคุณ</h2>
           </div>
+          <Link className="section-link" href="/v2/shop">ดูสินค้าทั้งหมด <Icon name="arrow-right" /></Link>
         </div>
         <div className="product-grid featured-products">
           {products.slice(0, 4).map((product) => (
@@ -246,6 +257,7 @@ export function HomeExperience() {
           <div className="eyebrow">WALLPAPER COLLECTION</div>
           <h2>พกพลังดี ๆ ไปกับคุณทุกวัน</h2>
           <p>รวมวอลเปเปอร์มงคลตามวันเกิดและความปรารถนาในคลังเดียว</p>
+          <a className="button button-ghost" href="/v2/apps/card/Wallpaper/">เปิดคลังวอลเปเปอร์ <Icon name="arrow-right" /></a>
         </div>
         <div className="banner-symbol" aria-hidden="true">
           <Icon name="wallpaper" />

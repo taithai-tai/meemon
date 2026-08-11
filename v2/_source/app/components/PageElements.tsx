@@ -61,3 +61,20 @@ export function BackLink({ href, label = "ย้อนกลับ" }: { href: s
     </Link>
   );
 }
+
+export function LoadingState({ label = "กำลังโหลดข้อมูล" }: { label?: string }) {
+  return (
+    <div className="loading-state" role="status" aria-live="polite" aria-label={label}>
+      <span className="sr-only">{label}</span>
+      <i className="loading-visual" aria-hidden="true" />
+      <span className="loading-copy" aria-hidden="true">
+        <i />
+        <i />
+      </span>
+      <span className="loading-actions" aria-hidden="true">
+        <i />
+        <i />
+      </span>
+    </div>
+  );
+}

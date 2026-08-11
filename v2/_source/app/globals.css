@@ -18,9 +18,9 @@
   --line-strong: rgba(232, 194, 112, 0.36);
   --danger: #ef9a9a;
   --success: #91e5af;
-  --serif: "Playpen Sans Thai", "Noto Sans Thai", "Thonburi", "Tahoma", sans-serif;
-  --sans: "Playpen Sans Thai", "Noto Sans Thai", "Thonburi", "Tahoma", sans-serif;
-  --latin: "Playpen Sans Thai", "Noto Sans Thai", "Thonburi", "Tahoma", sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Thonburi, Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Thonburi, Arial, sans-serif;
+  --latin: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   --shadow-sm: 0 12px 36px rgba(0, 0, 0, 0.2);
   --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.38);
   --radius-sm: 14px;

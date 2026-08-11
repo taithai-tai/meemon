@@ -59,6 +59,10 @@ cpSync(resolve(outputRoot, "legacy"), resolve(repositoryRoot, "legacy"), {
   recursive: true,
 });
 
+if (existsSync(resolve(outputRoot, "404.html"))) {
+  cpSync(resolve(outputRoot, "404.html"), resolve(repositoryRoot, "404.html"));
+}
+
 if (existsSync(resolve(outputRoot, "og.png"))) {
   cpSync(resolve(outputRoot, "og.png"), resolve(repositoryRoot, "og.png"));
 }

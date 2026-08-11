@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/data";
 import { isOrderAwaitingCustomer, PENDING_ORDERS_EVENT, readSavedOrders, rememberPublicOrder, type SavedOrder } from "@/lib/pending-orders";
 import type { OrderStatus, PhoneOrderSummary } from "@/lib/types";
 import { Icon } from "./Icons";
+import { LoadingState } from "./PageElements";
 import { TurnstileWidget } from "./TurnstileWidget";
 
 const statusLabel: Record<OrderStatus, string> = {
@@ -116,7 +117,7 @@ export function MyOrdersClient() {
     }
   }
 
-  if (!hydrated) return <div className="empty-state"><p>กำลังเปิดออเดอร์ของคุณ…</p></div>;
+  if (!hydrated) return <LoadingState label="กำลังเปิดออเดอร์ของคุณ" />;
 
   return <div className="my-orders-page">
     <section className="order-recovery-card phone-order-lookup">

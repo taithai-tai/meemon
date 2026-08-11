@@ -9,6 +9,7 @@ import type { CheckoutDraft, OrderStatus, PaymentAccountSnapshot } from "@/lib/t
 import { useCart } from "./CartProvider";
 import { Icon } from "./Icons";
 import { OrderPaymentPanel } from "./OrderPaymentPanel";
+import { LoadingState } from "./PageElements";
 import { TurnstileWidget } from "./TurnstileWidget";
 
 const initialDraft: CheckoutDraft = { fullName: "", phone: "", address: "", province: "", postalCode: "", note: "" };
@@ -72,7 +73,7 @@ export function CheckoutClient() {
     }
   }
 
-  if (!hydrated) return <div className="empty-state"><p>กำลังเตรียม Checkout…</p></div>;
+  if (!hydrated) return <LoadingState label="กำลังเตรียมหน้าชำระเงิน" />;
 
   if (verified && order) {
     return <div className="prototype-success live-success"><span><Icon name="check" /></span><small>PAYMENT VERIFIED</small><h2>ตรวจสอบการชำระเงินสำเร็จ</h2><p>ร้านค้าได้รับออเดอร์แล้ว คุณสามารถเปิดลิงก์ติดตามนี้ได้โดยไม่ต้องสมัครสมาชิก</p><div><strong>{order.orderNumber}</strong><span>ยอดชำระ {formatPrice(order.totalSatang / 100)}</span></div><Link className="button button-gold" href={`/v2/order/?token=${encodeURIComponent(order.token)}`}>ติดตามคำสั่งซื้อ<Icon name="arrow-right" /></Link></div>;

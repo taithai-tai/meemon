@@ -4,10 +4,11 @@ import Link from "next/link";
 import { formatPrice } from "@/lib/data";
 import { useCart } from "./CartProvider";
 import { Icon } from "./Icons";
+import { LoadingState } from "./PageElements";
 
 export function CartClient() {
   const { items, subtotal, hydrated, updateQuantity, removeItem, clearCart } = useCart();
-  if (!hydrated) return <div className="empty-state"><p>กำลังเปิดตะกร้า…</p></div>;
+  if (!hydrated) return <LoadingState label="กำลังเปิดตะกร้า" />;
   if (!items.length) return <div className="empty-state"><div className="empty-icon"><Icon name="empty" /></div><h2>ตะกร้ายังว่าง</h2><p>เลือกสิ่งมงคลที่เหมาะกับคุณจากคอลเลกชัน Meemon</p><Link className="button button-gold" href="/v2/shop"><Icon name="shop" />สำรวจร้านค้า<Icon name="arrow-right" /></Link></div>;
   return (
     <div className="cart-layout">

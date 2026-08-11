@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./apple-system.css";
 import { AppShell } from "./components/AppShell";
 import { CartProvider } from "./components/CartProvider";
 import { PwaRegister } from "./components/PwaRegister";
@@ -30,13 +31,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th">
+    <html lang="th" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@100..800&display=swap"
-          rel="stylesheet"
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('meemon:v2:theme')||'system';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='system';}})();`,
+          }}
         />
       </head>
       <body>
