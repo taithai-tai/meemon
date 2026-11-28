@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meemon — Destiny & Faith</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -306,9 +306,10 @@ body::after { content:''; position:fixed; inset:0; z-index:1; pointer-events:non
 </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/lifestyle-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body>
+<body data-meemon-lifestyle="card-app">
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
@@ -319,32 +320,25 @@ body::after { content:''; position:fixed; inset:0; z-index:1; pointer-events:non
     <div class="logo-wrap">
       <img src="https://cdn.jsdelivr.net/gh/taithai-tai/meemon@main/Picture/logo.png" class="logo-img" alt="M" onerror="this.style.fontSize='2rem';this.alt='🔮'">
     </div>
-    <div class="header-title">MEEMON</div>
-    <div class="header-ornament">
-      <div class="orn-line"></div><div class="diamond"></div>
-      <div class="header-sub">Destiny &amp; Faith</div>
-      <div class="diamond"></div><div class="orn-line"></div>
-    </div>
+    <h1 class="header-title">บัตรมู Meemon</h1>
   </header>
 
   <!-- HOME -->
   <div id="v-home" class="view active">
     <p class="home-tagline">ค้นพบชะตาชีวิตและเสริมดวงมงคล<br>ด้วยศาสตร์โบราณแห่งสายมู</p>
     <div class="menu-grid">
-      <div class="menu-card" onclick="goFortune()">
+      <button type="button" class="menu-card" onclick="goFortune()">
         <div class="card-glow gf"></div>
         <div class="menu-icon if">🔮</div>
         <div class="menu-card-title">ทำนายดวง</div>
         <div class="menu-card-sub">เปิดไพ่ทาโรต์</div>
-        <div class="menu-arrow">TAP TO BEGIN</div>
-      </div>
-      <div class="menu-card" onclick="goWallpaper()">
+      </button>
+      <button type="button" class="menu-card" onclick="goWallpaper()">
         <div class="card-glow gw"></div>
         <div class="menu-icon iw">🧧</div>
         <div class="menu-card-title">ยันต์วอลเปเปอร์</div>
         <div class="menu-card-sub">เสริมดวงมงคล</div>
-        <div class="menu-arrow">TAP TO BEGIN</div>
-      </div>
+      </button>
     </div>
   </div>
 
@@ -357,7 +351,7 @@ body::after { content:''; position:fixed; inset:0; z-index:1; pointer-events:non
     </div>
     <div class="oracle-wrap">
       <div class="oracle-hint" id="oracle-hint">แตะที่ไพ่เพื่อเปิดคำทำนาย</div>
-      <div class="oracle-scene" onclick="flipOracle()">
+      <div class="oracle-scene" role="button" tabindex="0" aria-label="เปิดคำทำนาย" onclick="flipOracle()" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();flipOracle()}">
         <div class="oracle-card" id="oracle-card">
           <div class="ofront">
             <div class="ofront-pattern"></div>
@@ -403,13 +397,13 @@ body::after { content:''; position:fixed; inset:0; z-index:1; pointer-events:non
       <div class="sec-sub" style="text-align:center;margin-bottom:16px;font-size:0.8rem;">เลือกวันเกิดของคุณ</div>
       <div class="day-grid" id="day-grid"></div>
       <div style="margin-top:10px">
-        <div class="day-anyday" id="day-anyday" onclick="pickDay('anyday')">
+        <button class="day-anyday" type="button" id="day-anyday" aria-pressed="false" onclick="pickDay(\'anyday\')">
           <span class="any-icon">🌟</span>
           <div>
             <div class="day-name" style="font-size:0.85rem">ใช้ได้ทุกวัน</div>
             <div class="day-thai" style="font-size:0.72rem">วอลเปเปอร์มงคลพิเศษ 14 แบบ</div>
           </div>
-        </div>
+        </button>
       </div>
       <div class="divider"><div class="div-line"></div><div class="div-orn">✦ ✦ ✦</div><div class="div-line"></div></div>
       <button class="btn-gold" id="btn-day" onclick="doStep2()" disabled>ถัดไป ›</button>
@@ -584,13 +578,17 @@ function initWP(){
   document.getElementById('step3').style.display='none';
   document.getElementById('btn-day').disabled=true;
   buildDayGrid();
-  document.querySelectorAll('.day-card,.day-anyday').forEach(e=>e.classList.remove('selected'));
+  document.querySelectorAll('.day-card,.day-anyday').forEach(e=>{
+    e.classList.remove('selected');
+    e.setAttribute('aria-pressed','false');
+  });
 }
 
 function buildDayGrid(){
   const g=document.getElementById('day-grid');g.innerHTML='';
   DAYS.forEach(d=>{
-    const el=document.createElement('div');el.className='day-card';el.id='dc-'+d.id;
+    const el=document.createElement('button');el.type='button';el.className='day-card';el.id='dc-'+d.id;
+    el.setAttribute('aria-pressed','false');
     el.innerHTML=`<span class="day-emoji">${d.emoji}</span><div class="day-name">${d.name}</div><div class="day-thai">${d.thai}</div>`;
     el.onclick=()=>pickDay(d.id);
     g.appendChild(el);
@@ -599,8 +597,13 @@ function buildDayGrid(){
 
 function pickDay(id){
   snd('click');selDay=id;
-  document.querySelectorAll('.day-card,.day-anyday').forEach(e=>e.classList.remove('selected'));
-  (id==='anyday'?document.getElementById('day-anyday'):document.getElementById('dc-'+id))?.classList.add('selected');
+  document.querySelectorAll('.day-card,.day-anyday').forEach(e=>{
+    e.classList.remove('selected');
+    e.setAttribute('aria-pressed','false');
+  });
+  const selected=id==='anyday'?document.getElementById('day-anyday'):document.getElementById('dc-'+id);
+  selected?.classList.add('selected');
+  selected?.setAttribute('aria-pressed','true');
   document.getElementById('btn-day').disabled=false;
 }
 

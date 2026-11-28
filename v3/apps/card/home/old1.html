@@ -3,16 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Redirecting...</title>
+  <title>กำลังเปิดแอปเดิม | Meemon</title>
   <script>
     // เด้งแทนหน้าปัจจุบันทันที (ไม่เก็บ URL แรกไว้ใน back history)
     window.location.replace("https://meemon-277444220182.us-west1.run.app/");
   </script>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/utility-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body>
-  กำลังพาไปยังหน้าใหม่...
+<body data-meemon-utility="redirect">
+  <main class="meemon-utility-panel" aria-labelledby="meemon-utility-title">
+    <a class="meemon-utility-brand" href="/v3/" aria-label="หน้าแรก Meemon">
+      <img src="/v3/assets/brand/mark.svg" width="32" height="32" alt=""> Meemon
+    </a>
+    <h1 id="meemon-utility-title">กำลังเปิดแอปเดิม</h1>
+    <p>หากหน้านี้ยังเปิดอยู่ กดลิงก์เพื่อไปยังแอปเดิม</p>
+    <div class="meemon-utility-actions">
+      <a href="https://meemon-277444220182.us-west1.run.app/">เปิดแอปเดิม</a>
+      <a href="/v3/legacy/">คลังแอป Meemon</a>
+    </div>
+  </main>
 </body>
 </html>

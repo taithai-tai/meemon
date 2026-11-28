@@ -74,9 +74,10 @@
     </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/lifestyle-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body class="selection-purple min-h-screen relative">
+<body data-meemon-lifestyle="guide" class="selection-purple min-h-screen relative">
 
     <!-- Background Layer -->
     <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -87,31 +88,27 @@
     </div>
 
     <!-- Content Layer -->
-    <div class="relative z-10 container mx-auto px-4 py-12 sm:py-20 flex flex-col items-center">
+    <main class="v3-guide-layout">
         
         <!-- Header Section -->
-        <header class="text-center mb-16 animate-float">
+        <header class="v3-guide-heading">
             <div class="inline-block mb-4 px-4 py-1 rounded-full border border-purple-400/30 bg-purple-900/30 backdrop-blur-sm text-purple-200 text-sm tracking-wider uppercase">
-                The Mystic Guide
+                Meemon
             </div>
             <h1 class="text-5xl sm:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-white to-purple-300 drop-shadow-[0_0_20px_rgba(168,85,247,0.5)]">
-                Meemon
+                คู่มือเปิดกระเป๋า
             </h1>
-            <h2 class="text-xl sm:text-2xl text-purple-200/80 font-light">
-                คู่มือการเปิดกระเป๋าสตางค์ให้ปัง
-            </h2>
-            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent mx-auto mt-6"></div>
         </header>
 
         <!-- Introduction -->
-        <div class="max-w-3xl mx-auto text-center mb-16 px-4">
+        <div class="v3-guide-intro">
             <p class="text-lg text-gray-300 leading-relaxed font-light">
                 ยินดีต้อนรับสู่โลกของ <span class="text-purple-300 font-medium">มีมนต์</span> นี่คือเคล็ดลับเฉพาะที่จะเปลี่ยนกระเป๋าสตางค์ใบใหม่ของคุณให้กลายเป็นขุมทรัพย์ดึงดูดพลังงานด้านบวก ด้วย 3 ขั้นตอนศักดิ์สิทธิ์
             </p>
         </div>
 
         <!-- Steps Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl mx-auto mb-12">
+        <div class="v3-guide-steps">
             
             <!-- Step 1 -->
             <div class="relative group h-full">
@@ -121,7 +118,7 @@
                         <i data-lucide="wallet" size="32"></i>
                     </div>
                     <h3 class="mb-4 text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-200 to-pink-200">
-                        Step 1
+                        เตรียมกระเป๋า
                     </h3>
                     <div class="text-gray-300 leading-relaxed font-light">
                         <p class="mb-4">
@@ -142,7 +139,7 @@
                         <i data-lucide="moon" size="32"></i>
                     </div>
                     <h3 class="mb-4 text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-200 to-pink-200">
-                        Step 2
+                        เลือกวันเริ่มใช้
                     </h3>
                     <div class="text-gray-300 leading-relaxed font-light">
                         <p class="mb-4">
@@ -165,7 +162,7 @@
                         <i data-lucide="star" size="32"></i>
                     </div>
                     <h3 class="mb-4 text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-200 to-pink-200">
-                        Step 3
+                        สวดคาถา
                     </h3>
                     <div class="text-gray-300 leading-relaxed font-light">
                         <p class="mb-4">
@@ -184,7 +181,7 @@
         </div>
 
         <!-- Mantra Section -->
-        <div class="relative w-full max-w-2xl mx-auto mt-16 p-1">
+        <div class="v3-guide-chant">
             <div class="absolute -inset-1 bg-gradient-to-r from-yellow-400 via-orange-500 to-yellow-400 rounded-2xl blur opacity-40 animate-pulse"></div>
             <div class="relative bg-black/60 backdrop-blur-md rounded-xl p-8 border border-yellow-500/30 text-center">
                 <div class="flex justify-center mb-4">
@@ -217,7 +214,7 @@
         </div>
 
         <!-- Footer -->
-        <footer class="mt-24 text-center text-gray-500 text-sm pb-8">
+        <footer class="v3-guide-footer">
             <div class="flex justify-center items-center space-x-2 mb-4">
                 <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
                 <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
@@ -232,7 +229,7 @@
             </div>
         </footer>
 
-    </div>
+    </main>
 
     <!-- JavaScript Logic -->
     <script>

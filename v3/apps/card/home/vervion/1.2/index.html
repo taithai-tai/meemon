@@ -11,9 +11,6 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
     
-    <!-- Babel Standalone -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
     <style>
       :root {
         --gold: #d4af37;
@@ -99,23 +96,22 @@
 {
   "imports": {
     "react": "https://esm.sh/react@18.2.0",
-    "react-dom": "https://esm.sh/react-dom@18.2.0",
-    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
-    "lucide-react": "https://esm.sh/lucide-react@0.263.1",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/"
+    "react-dom": "https://esm.sh/react-dom@18.2.0?deps=react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client?deps=react@18.2.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.263.1?deps=react@18.2.0",
+    "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "react/": "https://esm.sh/react@18.2.0/"
   }
 }
 </script>
   
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/lifestyle-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-  <body>
+  <body data-meemon-lifestyle="card-react">
     <div id="root"></div>
-    <!-- 
-      Using data-type="module" is critical for Babel to handle 'import' statements correctly.
-    -->
-    <script type="text/babel" data-type="module" src="index.tsx"></script>
+    <script type="module" src="./screen.js"></script>
   </body>
 </html>

@@ -7,25 +7,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 
-<body class="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4">
+<body class="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4" data-v3-screen="account-register">
 
-<div class="bg-white/10 p-8 rounded-xl w-full max-w-sm">
-  <h1 class="text-xl font-bold mb-4">สมัครสมาชิก</h1>
+<main class="v3-auth-card" aria-labelledby="account-title">
+  <div class="v3-auth-heading">
+    <img src="/v3/assets/brand/mark.svg" alt="" width="44" height="44">
+    <h1 id="account-title">สมัครสมาชิก</h1>
+    <p>ใช้อีเมลที่รับรหัสยืนยันได้</p>
+  </div>
 
-  <input id="email" class="w-full p-2 mb-3 rounded text-black" placeholder="Email">
-  <input id="password" type="password" class="w-full p-2 mb-3 rounded text-black" placeholder="Password">
+  <label class="v3-auth-field" for="email">อีเมล
+    <input id="email" type="email" autocomplete="email">
+  </label>
+  <label class="v3-auth-field" for="password">รหัสผ่าน
+    <input id="password" type="password" autocomplete="new-password">
+  </label>
 
   <!-- ✅ type=button กัน submit -->
   <button id="btn" type="button" onclick="register(event)"
-          class="w-full bg-green-400 text-black p-2 rounded font-bold">
+          class="v3-auth-primary">
     สมัครสมาชิก & ส่ง OTP
   </button>
 
-  <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]"></p>
-</div>
+  <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]" aria-live="polite"></p>
+</main>
   
 <script src="config.js">
   const API_URL = window.MEEMON_API_URL;

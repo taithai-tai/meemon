@@ -1,0 +1,77 @@
+body[data-meemon-utility] {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--meemon-app-bg, #110e12);
+  color: var(--meemon-app-text, #f6f0e8);
+  font: 400 1rem/1.7 system-ui, sans-serif;
+}
+
+.meemon-utility-panel {
+  box-sizing: border-box;
+  width: min(100%, 35rem);
+  padding: clamp(20px, 5vw, 40px);
+  border: 1px solid var(--meemon-app-line, #f7e3d32b);
+  border-radius: 20px;
+  background: var(--meemon-app-surface, #1b171c);
+}
+
+.meemon-utility-brand {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  color: inherit;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.meemon-utility-panel h1 {
+  margin: 24px 0 0;
+  font-size: clamp(1.625rem, 5vw, 2.25rem);
+  font-weight: 550;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.meemon-utility-panel p {
+  margin: 12px 0 0;
+  color: var(--meemon-app-muted, #c8bdba);
+}
+
+.meemon-utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.meemon-utility-actions a {
+  box-sizing: border-box;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid var(--meemon-app-line, #f7e3d32b);
+  border-radius: 10px;
+  background: var(--meemon-app-raised, #272126);
+  color: var(--meemon-app-text, #f6f0e8);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+
+.meemon-utility-actions a:first-child {
+  background: var(--meemon-app-accent, #e9c582);
+  color: var(--meemon-app-accent-ink, #24170d);
+}
+
+.meemon-utility-panel a:focus-visible {
+  outline: 2px solid var(--meemon-app-accent, #e9c582);
+  outline-offset: 3px;
+}

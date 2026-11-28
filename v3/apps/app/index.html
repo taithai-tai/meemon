@@ -61,19 +61,18 @@
   </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 
-<body>
-  <div class="glass p-8 w-full max-w-sm text-center">
-    <img
-      src="/v3/apps/Picture/logo.png"
-      class="w-28 mx-auto mb-4"
-      alt="logo"
-    />
-
-    <h1 class="text-2xl font-bold text-yellow-300 mb-1 font-['Pattaya']">มีมนต์ มหาเฮง</h1>
-    <p class="muted text-sm mb-6">ล็อกอินด้วย LINE เพื่อใช้งานระบบแต้ม/ธูป</p>
+<body data-v3-screen="account-line">
+  <main class="v3-line-card" aria-labelledby="account-title">
+    <div class="v3-line-brand">
+      <img src="/v3/assets/brand/mark.svg" alt="" width="64" height="64" />
+      <h1 id="account-title">บัญชี Meemon</h1>
+      <p>เข้าสู่ระบบเพื่อใช้แต้มบุญและจุดธูปขอเลข</p>
+    </div>
+    <div class="v3-line-actions">
 
     <!-- ปุ่มล็อกอิน (ใช้ตอนอยู่ใน LINE หรือบนเดสก์ท็อป) -->
     <button id="btnLogin" class="btn-gold">
@@ -82,15 +81,14 @@
 
     <!-- ปุ่มเปิดในแอป LINE (โชว์เฉพาะกรณีเปิดจาก browser มือถือ) -->
     <button id="btnOpenInLine" class="btn-outline mt-3" style="display:none;">
-      📲 เปิดในแอป LINE
+      เปิดในแอป LINE
     </button>
 
-    <p id="msg" class="text-xs mt-4 min-h-[18px] muted"></p>
+    <p id="msg" class="v3-line-status muted" aria-live="polite"></p>
 
-    <div class="mt-6 text-[11px] muted">
-      * ระบบจะผูกข้อมูลกับบัญชี LINE ของคุณแบบอัตโนมัติ
+      <p class="v3-line-connection">ข้อมูลแต้มผูกกับบัญชี LINE ของคุณ</p>
     </div>
-  </div>
+  </main>
 
   <script>
     // === ของคุณ ===

@@ -7,27 +7,35 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body class="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4">
+<body class="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4" data-v3-screen="account-login">
 
-<div class="bg-white/10 p-8 rounded-xl w-full max-w-sm">
-  <h1 class="text-xl font-bold mb-4">เข้าสู่ระบบ</h1>
+<main class="v3-auth-card" aria-labelledby="account-title">
+  <div class="v3-auth-heading">
+    <img src="/v3/assets/brand/mark.svg" alt="" width="44" height="44">
+    <h1 id="account-title">เข้าสู่ระบบ Meemon</h1>
+  </div>
 
-  <input id="email" class="w-full p-2 mb-3 rounded text-black" placeholder="Email" autocomplete="email">
-  <input id="password" type="password" class="w-full p-2 mb-3 rounded text-black" placeholder="Password" autocomplete="current-password">
+  <label class="v3-auth-field" for="email">อีเมล
+    <input id="email" type="email" autocomplete="email">
+  </label>
+  <label class="v3-auth-field" for="password">รหัสผ่าน
+    <input id="password" type="password" autocomplete="current-password">
+  </label>
 
-  <button id="btnLogin" onclick="login()" class="w-full bg-yellow-400 text-black p-2 rounded font-bold">
-    Login
+  <button id="btnLogin" onclick="login()" class="v3-auth-primary">
+    เข้าสู่ระบบ
   </button>
 
-  <p class="text-sm mt-3">
+  <p class="v3-auth-footer">
     ยังไม่มีบัญชี?
     <a href="/v3/apps/app/register.html" class="underline text-yellow-300">สมัครสมาชิก</a>
   </p>
 
-  <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]"></p>
-</div>
+  <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]" aria-live="polite"></p>
+</main>
   
 <script src="config.js">
   const API_URL = window.MEEMON_API_URL;

@@ -7,41 +7,35 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 
-<body class="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4">
+<body class="min-h-screen flex items-center justify-center bg-slate-900 text-white p-4" data-v3-screen="account-verify">
 
-<div class="bg-white/10 p-8 rounded-xl w-full max-w-sm">
-  <h1 class="text-xl font-bold mb-2">ยืนยัน OTP</h1>
+<main class="v3-auth-card" aria-labelledby="account-title">
+  <div class="v3-auth-heading">
+    <img src="/v3/assets/brand/mark.svg" alt="" width="44" height="44">
+    <h1 id="account-title">ยืนยันอีเมล</h1>
+    <p>ส่งรหัสไปที่ <span id="emailShow"></span></p>
+  </div>
 
-  <p class="text-sm text-white/80 mb-4">
-    ส่งรหัสไปที่: <span id="emailShow" class="font-bold text-yellow-300"></span>
-  </p>
-
-  <input id="otp"
-         inputmode="numeric"
-         maxlength="6"
-         class="w-full p-2 mb-3 rounded text-black text-center text-xl tracking-widest font-bold"
-         placeholder="XXXXXX" />
+  <label class="v3-auth-field" for="otp">รหัสยืนยัน 6 หลัก
+    <input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+  </label>
 
   <button id="btnVerify" onclick="verifyOtp()"
-          class="w-full bg-blue-400 text-black p-2 rounded font-bold">
+          class="v3-auth-primary">
     ยืนยัน
   </button>
 
-  <button id="btnResend" onclick="resendOtp()"
-          class="w-full mt-2 bg-white/10 p-2 rounded font-bold">
-    ส่ง OTP ใหม่
-  </button>
+  <div class="v3-auth-actions">
+    <button id="btnResend" onclick="resendOtp()" class="v3-auth-secondary">ส่งรหัสใหม่</button>
+    <button onclick="backToRegister()" class="v3-auth-secondary">กลับไปแก้อีเมล</button>
+  </div>
 
-  <button onclick="backToRegister()"
-          class="w-full mt-2 bg-white/10 p-2 rounded font-bold">
-    กลับไปแก้อีเมล
-  </button>
-
-  <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]"></p>
-</div>
+  <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]" aria-live="polite"></p>
+</main>
 
 <script src="config.js">
   const API_URL = window.MEEMON_API_URL;

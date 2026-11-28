@@ -3,7 +3,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>คาถาอัศวินพาหนะ</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,11 +58,12 @@
 </script>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/lifestyle-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body>
+<body data-meemon-lifestyle="horse">
     <div id="root"></div>
     <!-- บรรทัดสำคัญ: เรียกใช้ไฟล์หลักของแอป -->
-    <script type="module" src="./index.tsx"></script>
+    <script type="module" src="./screen.js"></script>
 </body>
 </html>

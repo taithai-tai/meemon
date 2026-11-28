@@ -2,9 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="มีมนต์ - ช้อปปิ้งออนไลน์ สินค้าหลากหลาย ราคาถูก จัดส่งรวดเร็ว">
-  <meta name="theme-color" content="#5B1D6E">
+  <meta name="theme-color" content="#110e12">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>มีมนต์ Shop - ช้อปง่าย จ่ายสะดวก</title>
@@ -19,9 +19,10 @@
   <link rel="stylesheet" href="css/style.css">
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body>
+<body data-v3-screen="shop-legacy">
   <div id="app">
     <!-- Twinkling Stars Background -->
     <canvas id="stars-canvas"></canvas>
@@ -30,14 +31,14 @@
     <header id="main-header">
       <div class="header-top">
         <div class="header-logo">
-          <div class="logo-icon">✦</div>
-          <span class="logo-text">มีมนต์</span>
+          <img src="/v3/assets/brand/mark.svg" alt="" width="38" height="38">
+          <span class="logo-text">ร้านค้า Meemon</span>
         </div>
         <div class="header-actions">
-          <button id="btn-chat" aria-label="Chat">
+          <button id="btn-chat" aria-label="แชต">
             <i class="fa-regular fa-comment-dots"></i>
           </button>
-          <button id="btn-notifications" aria-label="Notifications">
+          <button id="btn-notifications" aria-label="การแจ้งเตือน">
             <i class="fa-regular fa-bell"></i>
             <span class="badge-dot"></span>
           </button>
@@ -45,8 +46,8 @@
       </div>
       <div class="search-bar">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="search-input" placeholder="ค้นหาสินค้าที่มีมนต์...">
-        <button class="search-btn" id="search-btn" aria-label="Search">
+        <input type="text" id="search-input" aria-label="ค้นหาสินค้า" placeholder="ค้นหาสินค้า">
+        <button class="search-btn" id="search-btn" aria-label="ค้นหา">
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
       </div>

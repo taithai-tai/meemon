@@ -7,18 +7,21 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 
-<body class="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4">
+<body class="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4" data-v3-screen="account-topup">
 
-<div class="bg-white/10 p-6 rounded-2xl w-full max-w-sm space-y-4">
-
-  <h1 class="text-xl font-bold text-center">💰 เติมแต้มบุญ</h1>
+<main class="v3-auth-card" aria-labelledby="account-title">
+  <div class="v3-auth-heading">
+    <img src="/v3/assets/brand/mark.svg" alt="" width="44" height="44">
+    <h1 id="account-title">เติมแต้มบุญ</h1>
+  </div>
 
   <!-- STEP 1: AMOUNT -->
   <div id="step1">
-    <label class="text-sm text-white/70">จำนวนเงินที่ต้องการเติม (บาท)</label>
+    <label class="v3-auth-field" for="amount">จำนวนเงินที่ต้องการเติม (บาท)</label>
     <input
       id="amount"
       type="number"
@@ -29,7 +32,7 @@
 
     <button
       onclick="generateQR()"
-      class="w-full bg-yellow-300 text-black p-3 rounded-xl font-bold mt-4">
+      class="v3-auth-primary">
       สร้าง QR Code เพื่อโอนเงิน
     </button>
   </div>
@@ -40,20 +43,21 @@
          class="mx-auto rounded-xl border bg-white p-2"
          alt="PromptPay QR" />
 
-    <div class="text-sm text-white/80">
-      ยอดเงิน: <span id="sumAmount" class="font-bold text-yellow-300"></span><br>
-      จะได้รับแต้ม: <span id="sumCredits" class="font-bold text-green-400"></span>
-    </div>
+    <dl class="v3-topup-summary">
+      <div><dt>ยอดเงิน</dt><dd id="sumAmount"></dd></div>
+      <div><dt>แต้มที่จะได้รับ</dt><dd id="sumCredits"></dd></div>
+    </dl>
 
     <button
       onclick="goUpload()"
-      class="w-full bg-green-400 text-black p-3 rounded-xl font-bold">
+      class="v3-auth-primary">
       โอนเงินแล้ว → อัปโหลดสลิป
     </button>
   </div>
 
   <!-- STEP 3: UPLOAD -->
   <div id="step3" class="hidden space-y-3">
+    <label class="v3-auth-field" for="slipFile">หลักฐานการโอน</label>
     <input
       type="file"
       id="slipFile"
@@ -63,15 +67,15 @@
 
     <button
       onclick="uploadSlip()"
-      class="w-full bg-blue-400 text-black p-3 rounded-xl font-bold">
+      class="v3-auth-primary">
       ตรวจสอบสลิป & เติมแต้ม
     </button>
   </div>
 
   <!-- MESSAGE -->
-  <p id="msg" class="text-center text-sm min-h-[20px]"></p>
+  <p id="msg" class="text-center text-sm min-h-[20px]" aria-live="polite"></p>
 
-</div>
+</main>
   
 <script src="config.js">
 /* ================= CONFIG ================= */

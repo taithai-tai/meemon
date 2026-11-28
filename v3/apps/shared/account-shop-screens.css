@@ -1,0 +1,600 @@
+:root[data-meemon-legacy] :is([data-v3-screen^="account-"], [data-v3-screen="incense"]) {
+  font-family: system-ui, "Sarabun", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+[data-v3-screen^="account-"] {
+  --account-width: 30rem;
+  --account-frame: var(--meemon-app-line);
+  --account-radius: 20px;
+  --account-space: clamp(20px, 5vw, 36px);
+}
+
+[data-v3-screen^="account-"] :is(h1, h2) {
+  margin: 0;
+  font-weight: 550;
+  letter-spacing: -.024em;
+}
+
+[data-v3-screen^="account-"] h1 {
+  font-size: clamp(1.75rem, 5vw, 2.375rem);
+  line-height: 1.3;
+}
+
+[data-v3-screen^="account-"] :is(.v3-auth-card, .v3-line-card) {
+  box-sizing: border-box;
+  width: min(100%, var(--account-width));
+  margin-inline: auto;
+  padding: var(--account-space);
+  border: 1px solid var(--account-frame);
+  border-radius: var(--account-radius);
+  background: var(--meemon-app-surface);
+}
+
+.v3-auth-heading {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.v3-auth-heading img,
+.v3-line-brand img {
+  padding: 8px;
+  border: 1px solid var(--account-frame);
+  border-radius: 12px;
+  background: #211a20;
+  margin-bottom: 8px;
+}
+
+.v3-auth-heading p,
+.v3-line-brand p,
+.v3-line-connection,
+.v3-auth-footer {
+  margin: 0;
+  color: var(--meemon-app-muted);
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+
+.v3-auth-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--meemon-app-text);
+  font-size: .9375rem;
+  font-weight: 500;
+}
+
+:root[data-meemon-legacy] .v3-auth-card :is(input, #slipFile) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--account-frame);
+  border-radius: 10px;
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-text);
+  font-size: 1rem;
+}
+
+.v3-auth-card #otp {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .4em;
+}
+
+.v3-auth-card #amount { margin: 0 0 16px; text-align: start; }
+
+[data-v3-screen^="account-"] :is(.v3-auth-primary, .v3-auth-secondary, .v3-line-actions button, .v3-account-menu > button) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: 550 .9375rem/1.4 system-ui, "Sarabun", sans-serif;
+  text-align: center;
+  cursor: pointer;
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, transform .12s ease;
+}
+
+[data-v3-screen^="account-"] :is(.v3-auth-primary, button.btn-gold):not(:disabled) {
+  background: var(--meemon-app-accent);
+  color: var(--meemon-app-accent-ink);
+}
+
+[data-v3-screen^="account-"] :is(.v3-auth-secondary, button.btn-outline, .v3-account-menu > .tile-btn) {
+  border-color: var(--account-frame);
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-text);
+}
+
+[data-v3-screen^="account-"] :is(.v3-auth-primary, .v3-auth-secondary, .btn-gold, .btn-outline, .tile-btn):hover {
+  transform: none;
+  filter: brightness(.94);
+}
+
+[data-v3-screen^="account-"] :is(.v3-auth-primary, .v3-auth-secondary, .btn-gold, .btn-outline, .tile-btn):active:not(:disabled) {
+  transform: scale(.98);
+}
+
+.v3-auth-card button:disabled { cursor: not-allowed; opacity: .6; }
+.v3-auth-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.v3-auth-footer { margin-top: 16px; }
+.v3-auth-footer a { color: var(--meemon-app-accent); text-underline-offset: 3px; }
+.v3-auth-card #msg:empty, .v3-line-status:empty { min-height: 0; margin: 0; }
+.v3-auth-card #msg:not(:empty), .v3-line-status:not(:empty) { margin-top: 16px; line-height: 1.5; }
+
+:root[data-meemon-theme="light"] [data-v3-screen^="account-"] #msg.text-red-300 { color: #902e33; }
+:root[data-meemon-theme="light"] [data-v3-screen^="account-"] #msg.text-green-400 { color: #286750; }
+
+[data-v3-screen="account-line"] .v3-line-card {
+  display: grid;
+  width: min(100%, 48rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.v3-line-brand h1 { margin: 4px 0 8px; }
+.v3-line-actions { padding-inline-start: 24px; border-inline-start: 1px solid var(--account-frame); }
+.v3-line-connection { margin-top: 12px; font-size: .8125rem; }
+.v3-line-status { color: var(--meemon-app-muted); font-size: .875rem; }
+
+.v3-topup-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.v3-topup-summary > div {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--account-frame);
+  border-radius: 12px;
+  background: var(--meemon-app-raised);
+}
+
+.v3-topup-summary dt { color: var(--meemon-app-muted); font-size: .8125rem; }
+.v3-topup-summary dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.v3-auth-card #qrImg { max-width: min(100%, 14rem); border-radius: 12px; }
+
+[data-v3-screen="account-hub"] .v3-account-hub {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  padding: 20px 0;
+}
+
+.v3-account-hub h1 { margin-bottom: 24px; }
+
+[data-v3-screen="account-hub"] :is(.v3-account-profile, .v3-account-wallet > .glass) {
+  padding: 16px;
+  border: 1px solid var(--account-frame);
+  border-radius: 16px;
+  background: var(--meemon-app-surface);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.v3-account-avatar {
+  display: grid;
+  flex: 0 0 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--account-frame);
+  border-radius: 12px;
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-accent);
+  font-weight: 600;
+}
+
+.v3-account-profile > div { min-width: 0; }
+.v3-account-profile #uidText { width: auto; }
+.v3-account-profile #username { color: var(--meemon-app-text); }
+.v3-account-profile button {
+  flex-shrink: 0;
+  min-height: 44px;
+  margin-inline-start: 12px;
+  color: var(--meemon-app-muted);
+}
+.v3-account-hub .muted, .v3-account-hub > div:last-child { color: var(--meemon-app-muted); }
+.v3-account-wallet .glass { text-align: start; }
+.v3-account-wallet .glass > i { margin-bottom: 8px; color: var(--meemon-app-accent); }
+.v3-account-wallet :is(#points, #incense) { color: var(--meemon-app-text); font-variant-numeric: tabular-nums; }
+.v3-account-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.v3-account-menu > button > i { margin-inline-end: 4px; }
+[data-v3-screen="account-hub"] .v3-account-menu > .tile-btn {
+  min-height: 72px;
+  text-align: start;
+  box-shadow: none;
+}
+.v3-account-menu .tile-btn .fa-solid { color: var(--meemon-app-accent); }
+.v3-account-menu .tile-btn .rounded-full { border-radius: 8px; background: var(--meemon-app-surface); }
+
+@media (max-width: 600px) {
+  [data-v3-screen="account-line"] .v3-line-card { grid-template-columns: 1fr; gap: 20px; }
+  .v3-line-actions {
+    padding-block-start: 20px;
+    padding-inline-start: 0;
+    border-block-start: 1px solid var(--account-frame);
+    border-inline-start: 0;
+  }
+  .v3-account-menu { grid-template-columns: 1fr; }
+}
+
+/* Separate the incense app's account steps, personal workspace, and ritual stage. */
+[data-v3-screen="incense"] :is(#view-login, #view-register, #view-otp, #view-setup-profile) > .glass-panel {
+  max-width: 30rem;
+  padding: clamp(20px, 6vw, 36px);
+  text-align: start;
+}
+
+[data-v3-screen="incense"] #view-login img {
+  width: 64px !important;
+  margin: 0;
+  filter: none;
+}
+
+[data-v3-screen="incense"] .view-section {
+  max-width: 52rem;
+  padding: clamp(16px, 4vw, 32px);
+  transition: opacity 180ms ease;
+}
+
+:root[data-meemon-legacy] [data-v3-screen="incense"] .glass-panel {
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 16px;
+  background: var(--meemon-app-surface);
+  color: var(--meemon-app-text);
+  box-shadow: none;
+}
+
+[data-v3-screen="incense"] :is(h1, h2) {
+  color: var(--meemon-app-text);
+  font: 550 clamp(1.5rem, 5vw, 2rem)/1.35 system-ui, "Sarabun", sans-serif;
+  letter-spacing: -.022em;
+}
+
+[data-v3-screen="incense"] :is(.text-gray-300, .text-gray-400, .text-gray-500, #history-list > div) {
+  color: var(--meemon-app-muted);
+  font-size: .875rem;
+}
+
+:root[data-meemon-legacy] [data-v3-screen="incense"] .custom-input {
+  min-height: 48px;
+  border: 1px solid var(--meemon-app-line);
+  text-align: start;
+  letter-spacing: 0;
+}
+
+:root[data-meemon-legacy] [data-v3-screen="incense"] .custom-input.otp-input {
+  text-align: center;
+  letter-spacing: .35em;
+  font-size: 1.5rem;
+}
+
+[data-v3-screen="incense"] :is(button.btn-gold, button.btn-outline, #start-buttons-group > button, #result-controls > button:first-of-type) {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 550;
+  box-shadow: none;
+  transition: background-color .15s ease, transform .12s ease;
+}
+
+[data-v3-screen="incense"] :is(button.btn-outline, #start-buttons-group > button:nth-child(2), #result-controls > button:first-of-type) {
+  border: 1px solid var(--meemon-app-line) !important;
+  background: var(--meemon-app-raised) !important;
+  color: var(--meemon-app-text) !important;
+}
+
+[data-v3-screen="incense"] :is(button.btn-gold, button.btn-outline):hover { transform: none; }
+[data-v3-screen="incense"] :is(#view-home button.glass-panel, #view-shop .glass-panel button, #view-history button, #view-ritual > button) { min-height: 44px; }
+[data-v3-screen="incense"] :is(#display-credits, #display-inventory, #ritual-inventory, #shop-credits) { color: var(--meemon-app-accent); font-variant-numeric: tabular-nums; }
+[data-v3-screen="incense"] #view-home .animate-pulse { animation: none; }
+[data-v3-screen="incense"] #view-home .glass-panel:first-child .shadow-lg {
+  background: var(--meemon-app-accent-ink) !important;
+  color: var(--meemon-app-accent) !important;
+  box-shadow: none;
+}
+[data-v3-screen="incense"] #view-shop .glass-panel button { border-color: var(--meemon-app-line); color: var(--meemon-app-text); }
+[data-v3-screen="incense"] #history-list .glass-panel { padding: 16px; }
+[data-v3-screen="incense"] #view-ritual { padding-top: 64px; }
+[data-v3-screen="incense"] #view-ritual > button {
+  border-color: var(--meemon-app-line);
+  background: var(--meemon-app-surface);
+  color: var(--meemon-app-text);
+  border-radius: 10px;
+}
+[data-v3-screen="incense"] #cardContainer {
+  max-width: 100%;
+  outline: 1px solid var(--meemon-app-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+}
+[data-v3-screen="incense"] #toast {
+  width: max-content;
+  max-width: calc(100% - 32px);
+  border-color: var(--meemon-app-line) !important;
+  background: var(--meemon-app-raised) !important;
+  color: var(--meemon-app-text);
+  border-radius: 12px !important;
+}
+
+@media (max-width: 420px) {
+  [data-v3-screen="incense"] .view-section { padding-inline: 10px; }
+  [data-v3-screen="incense"] #view-login > .glass-panel { margin-inline: 6px; }
+  [data-v3-screen="incense"] #view-shop .glass-panel { gap: 8px; }
+  [data-v3-screen="incense"] #view-shop .glass-panel button { flex-shrink: 0; padding-inline: 8px; }
+}
+
+/* The original storefront has its own catalog, checkout, account, and admin views. */
+body[data-v3-screen="shop-legacy"] {
+  --max-width: 70rem;
+  --header-height: calc(124px + env(safe-area-inset-top, 0px));
+  --bottom-nav-height: 64px;
+  --primary: var(--meemon-app-accent);
+  --primary-light: var(--meemon-app-accent);
+  --primary-dark: var(--meemon-app-raised);
+  --primary-darker: var(--meemon-app-surface);
+  --accent: var(--meemon-app-accent);
+  --accent-light: var(--meemon-app-accent);
+  --accent-dark: var(--meemon-app-accent);
+  --accent-glow: transparent;
+  --bg-primary: var(--meemon-app-bg);
+  --bg-secondary: var(--meemon-app-surface);
+  --bg-card: var(--meemon-app-surface);
+  --bg-card-hover: var(--meemon-app-raised);
+  --bg-elevated: var(--meemon-app-raised);
+  --bg-input: var(--meemon-app-raised);
+  --text-primary: var(--meemon-app-text);
+  --text-secondary: var(--meemon-app-muted);
+  --text-muted: var(--meemon-app-muted);
+  --text-accent: var(--meemon-app-accent);
+  --gradient-primary: var(--meemon-app-raised);
+  --gradient-accent: var(--meemon-app-accent);
+  --gradient-dark: var(--meemon-app-bg);
+  --gradient-card: var(--meemon-app-surface);
+  --gradient-hero: var(--meemon-app-raised);
+  --glass-bg: var(--meemon-app-surface);
+  --glass-border: var(--meemon-app-line);
+  --shadow-gold: none;
+  --shadow-purple: none;
+  font-family: system-ui, "Sarabun", sans-serif;
+}
+
+[data-v3-screen="shop-legacy"] #app {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+[data-v3-screen="shop-legacy"] :is(#main-header, #bottom-nav, .product-detail-actions) {
+  width: min(calc(100% - 24px), var(--max-width));
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 18px;
+  background: var(--meemon-app-surface);
+  box-shadow: inset 0 1px var(--meemon-app-rim), 0 8px 24px rgb(0 0 0 / .12);
+}
+
+[data-v3-screen="shop-legacy"] #main-header {
+  top: max(8px, env(safe-area-inset-top, 0px));
+  padding: 8px 16px;
+}
+
+[data-v3-screen="shop-legacy"] #main-header::after { content: none; }
+[data-v3-screen="shop-legacy"] #bottom-nav { bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+[data-v3-screen="shop-legacy"] .product-detail-actions { bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  [data-v3-screen="shop-legacy"] :is(#main-header, #bottom-nav, .product-detail-actions) {
+    background: color-mix(in srgb, var(--meemon-app-surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+  }
+}
+
+[data-v3-screen="shop-legacy"] .header-logo { min-width: 0; }
+[data-v3-screen="shop-legacy"] .header-logo img {
+  flex: none;
+  padding: 5px;
+  border-radius: 10px;
+  background: #211a20;
+}
+[data-v3-screen="shop-legacy"] .header-logo .logo-text {
+  background: none;
+  color: var(--meemon-app-text);
+  -webkit-text-fill-color: currentColor;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+[data-v3-screen="shop-legacy"] .header-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-text);
+}
+[data-v3-screen="shop-legacy"] .search-bar {
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 0 8px 0 12px;
+}
+[data-v3-screen="shop-legacy"] .search-bar input {
+  padding: 0;
+  background: transparent;
+  font-size: 1rem;
+}
+[data-v3-screen="shop-legacy"] .search-btn { background: transparent; color: var(--meemon-app-accent); }
+[data-v3-screen="shop-legacy"] #main-content { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+[data-v3-screen="shop-legacy"] .view { animation-duration: .16s; }
+
+[data-v3-screen="shop-legacy"] .banner-container {
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+[data-v3-screen="shop-legacy"] .banner-slide { min-height: clamp(168px, 24vw, 288px); padding: clamp(16px, 5vw, 40px); }
+[data-v3-screen="shop-legacy"] .banner-slide:is([style*="#7b2d8e" i], [style*="#d4af37 0%, #8b35a3" i], [style*="#1a1a2e 0%, #8b35a3" i], [style*="var(--gradient-primary)"]) {
+  background: linear-gradient(110deg, rgb(20 15 18 / .96) 18%, rgb(20 15 18 / .76) 55%, rgb(20 15 18 / .24)), url('/v3/assets/products/50712224947/03.webp') center / cover !important;
+}
+[data-v3-screen="shop-legacy"] .banner-slide .banner-content {
+  width: min(100%, 32rem);
+  text-align: start;
+  color: #fff7e9;
+}
+[data-v3-screen="shop-legacy"] .banner-slide .banner-title {
+  font-size: clamp(1.35rem, 4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -.028em;
+}
+[data-v3-screen="shop-legacy"] .banner-slide :is(.banner-title, .banner-subtitle) { text-shadow: none; }
+[data-v3-screen="shop-legacy"] .banner-slide .banner-badge {
+  border: 1px solid rgb(255 240 218 / .4);
+  border-radius: 8px;
+  background: rgb(29 20 24 / .72);
+  color: #fff1d5;
+  box-shadow: none;
+}
+
+[data-v3-screen="shop-legacy"] :is(.section-title, .flash-sale-title, .page-back-header h2, .product-detail-name) {
+  color: var(--meemon-app-text);
+  font-weight: 550;
+  letter-spacing: -.018em;
+}
+[data-v3-screen="shop-legacy"] :is(.page-back-header h2, .product-detail-name) { font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.3; }
+[data-v3-screen="shop-legacy"] .categories-grid { gap: 8px; }
+[data-v3-screen="shop-legacy"] .category-icon {
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 12px;
+  background: var(--meemon-app-raised) !important;
+  box-shadow: none;
+}
+[data-v3-screen="shop-legacy"] .category-icon::after { content: none; }
+[data-v3-screen="shop-legacy"] .category-name { font-size: .8125rem; color: var(--meemon-app-muted); }
+[data-v3-screen="shop-legacy"] .countdown-item {
+  border: 1px solid var(--meemon-app-line);
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-text);
+  font-variant-numeric: tabular-nums;
+}
+[data-v3-screen="shop-legacy"] .products-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+[data-v3-screen="shop-legacy"] :is(.product-card, .flash-sale-item, .cart-item, .checkout-section, .cart-summary, .profile-header-card, .profile-menu-item, .order-card, .admin-tabs, .admin-item-card, .payment-status, .payment-success) {
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 16px;
+  background: var(--meemon-app-surface);
+  box-shadow: none;
+}
+
+[data-v3-screen="shop-legacy"] :is(.product-card, .flash-sale-item, .profile-menu-item) { transition: background-color .15s ease, border-color .15s ease, transform .12s ease; }
+[data-v3-screen="shop-legacy"] :is(.product-card, .flash-sale-item, .profile-menu-item):active { transform: scale(.98); }
+[data-v3-screen="shop-legacy"] :is(.product-img, .flash-sale-img, .cart-item-img, .checkout-item-img, .order-item-thumb, .admin-item-thumb) { background: var(--meemon-app-raised); }
+[data-v3-screen="shop-legacy"] .product-card .product-info { padding: 12px; }
+[data-v3-screen="shop-legacy"] :is(.product-card .product-name, .product-detail-desc, .cart-item-name, .checkout-item-name, .profile-menu-text .menu-label, .admin-item-name) { font-size: .9375rem; line-height: 1.5; }
+[data-v3-screen="shop-legacy"] :is(.product-price, .product-detail-price, .cart-item-price, .cart-total-amount, .payment-amount, .order-total) { font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-v3-screen="shop-legacy"] :is(.product-card .product-badge, .discount-badge, .product-detail-discount, .admin-flash-badge) {
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-accent);
+  border: 1px solid var(--meemon-app-line);
+  box-shadow: none;
+  font-size: .75rem;
+}
+[data-v3-screen="shop-legacy"] .product-detail { max-width: 52rem; margin-inline: auto; }
+[data-v3-screen="shop-legacy"] .product-detail-img { border: 1px solid var(--meemon-app-line); border-radius: 20px; }
+[data-v3-screen="shop-legacy"] .profile-header-card::before { content: none; }
+[data-v3-screen="shop-legacy"] :is(.profile-avatar, .profile-menu-icon) { border-radius: 12px; box-shadow: none; }
+
+[data-v3-screen="shop-legacy"] :is(.cart-view, .checkout-view, .payment-view, .orders-view, .profile-view) {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  padding: 16px;
+}
+
+[data-v3-screen="shop-legacy"] .admin-view { width: min(100%, 62rem); margin-inline: auto; }
+[data-v3-screen="shop-legacy"] :is(.payment-status, .payment-success) { padding: clamp(16px, 4vw, 32px); }
+[data-v3-screen="shop-legacy"] .payment-qr-container { box-shadow: none; }
+[data-v3-screen="shop-legacy"] :is(.btn, .btn-add-cart, .btn-buy-now, .cart-item-qty button, .qty-selector button, .admin-tab, .admin-btn-action, .form-input) { min-height: 44px; border-radius: 10px; }
+[data-v3-screen="shop-legacy"] .form-input {
+  background: var(--meemon-app-raised);
+  color: var(--meemon-app-text);
+  font-size: 1rem;
+}
+[data-v3-screen="shop-legacy"] :is(.btn-primary, .btn-accent, .btn-buy-now) {
+  background: var(--meemon-app-accent);
+  color: var(--meemon-app-accent-ink);
+  box-shadow: none;
+}
+[data-v3-screen="shop-legacy"] :is(.nav-item, .auth-tab) { min-height: 44px; color: var(--meemon-app-muted); }
+[data-v3-screen="shop-legacy"] .nav-item span { font-size: .8125rem; }
+[data-v3-screen="shop-legacy"] .nav-item.active :is(i, span) { color: var(--meemon-app-accent); }
+[data-v3-screen="shop-legacy"] :is(.admin-tab.active, .auth-tab.active) { color: var(--meemon-app-accent); }
+[data-v3-screen="shop-legacy"] .modal-content {
+  max-width: min(100%, 34rem);
+  max-height: min(88vh, 56rem);
+  border: 1px solid var(--meemon-app-line);
+  background: var(--meemon-app-surface);
+  color: var(--meemon-app-text);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .22);
+}
+[data-v3-screen="shop-legacy"] .modal-title {
+  font-size: 1.625rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+[data-v3-screen="shop-legacy"] .modal-handle { background: var(--meemon-app-line); }
+[data-v3-screen="shop-legacy"] .modal-close {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+
+@media (min-width: 760px) {
+  [data-v3-screen="shop-legacy"] .modal-overlay { align-items: center; padding: 16px; }
+  [data-v3-screen="shop-legacy"] .modal-content { border-radius: 20px; }
+}
+
+@media (max-width: 900px) {
+  [data-v3-screen="shop-legacy"] .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  [data-v3-screen="shop-legacy"] .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  [data-v3-screen="shop-legacy"] :is(.category-name, .nav-item span) { font-size: .75rem; }
+  [data-v3-screen="shop-legacy"] .nav-item { padding-inline: 5px; }
+  [data-v3-screen="shop-legacy"] .header-logo .logo-text { font-size: .875rem; }
+  [data-v3-screen="shop-legacy"] .header-actions { gap: 4px; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  [data-v3-screen="shop-legacy"] :is(#main-header, #bottom-nav, .product-detail-actions) {
+    background: var(--meemon-app-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-v3-screen^="account-"] :is(button, .tile-btn),
+  [data-v3-screen="shop-legacy"] :is(.view, .modal-overlay, .modal-content, .product-card, .flash-sale-item),
+  [data-v3-screen="incense"] :is(.view-section, button, #stars-container .star) {
+    animation: none;
+    transition: none;
+  }
+  [data-v3-screen="incense"] #stars-container .star { opacity: .3; }
+}

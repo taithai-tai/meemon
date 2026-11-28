@@ -140,12 +140,12 @@ const StarBackground = () => {
 
 // --- View Components ---
 const HomeView = ({ onNavigate, playSound }: any) => (
-  <div className="w-full flex flex-col gap-6 animate-fade-in">
-    <div className="mystic-panel p-8 text-center relative overflow-hidden group border border-yellow-500/20 rounded-2xl bg-black/40 backdrop-blur-md">
-      <div className="w-56 h-56 mx-auto mb-6 drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+  <div className="v3-card-react-home">
+    <div className="v3-card-react-intro">
+      <div className="v3-card-react-mark">
         <img src={LOGO_URL} className="w-full h-full object-contain" alt="Logo" />
       </div>
-      <h2 className="text-2xl font-bold text-yellow-100 mb-2 font-cinzel tracking-wider">ยินดีต้อนรับสู่ MEEMON</h2>
+      <h2 className="text-2xl font-bold text-yellow-100 mb-2 font-cinzel tracking-wider">เลือกสิ่งที่อยากเปิดดู</h2>
       <p className="text-sm text-gray-400 font-light leading-relaxed">ดวงชะตาฟ้าลิขิต หรือจิตท่านกำหนด</p>
     </div>
     <div className="space-y-4">
@@ -176,7 +176,7 @@ const FortuneView = ({ onBack, playSound }: any) => {
   return (
     <div className="w-full flex flex-col items-center">
       <button onClick={() => { playSound('click'); onBack(); }} className="self-start mb-6 flex items-center text-xs text-yellow-500/70 hover:text-yellow-400 uppercase tracking-widest transition-colors"><ArrowLeft className="w-4 h-4 mr-2" /> Back</button>
-      <div className="perspective-1000 w-64 h-96 cursor-pointer group mb-4" onClick={flipCard}>
+      <div className="v3-card-react-oracle perspective-1000 w-64 h-96 cursor-pointer group mb-4" role="button" tabIndex={0} aria-label="เปิดคำทำนาย" onClick={flipCard} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flipCard(); } }}>
         <div className={`card-inner w-full h-full relative text-center transition-transform duration-700 preserve-3d ${isFlipped ? 'rotate-y-180' : ''}`}>
           <div className="card-front absolute w-full h-full backface-hidden bg-[#1a1a1a] border-2 border-[#d4af37] rounded-xl flex items-center justify-center shadow-2xl">
             <div className="w-[85%] h-[85%] border border-yellow-500/30 flex items-center justify-center relative">
@@ -278,22 +278,20 @@ function App() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-between p-4 min-h-screen relative z-0">
+    <div className="v3-card-react-layout">
       <StarBackground />
-      <header className="w-full text-center py-6 z-10">
+      <header className="v3-card-react-header">
         <div className="inline-flex items-center gap-3 mb-2">
-            <img src={LOGO_URL} className="w-16 h-16 object-contain" alt="Logo" />
-            <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#ffd700] to-[#b8860b] font-cinzel tracking-widest mt-2">MEEMON</h1>
-            <img src={LOGO_URL} className="w-16 h-16 object-contain" alt="Logo" />
+            <img src={LOGO_URL} className="w-12 h-12 object-contain" alt="" />
+            <h1>บัตรมู Meemon</h1>
         </div>
-        <p className="text-[10px] tracking-[0.2em] text-yellow-100 uppercase opacity-60 font-light">Destiny & Faith</p>
       </header>
-      <main className="w-full max-w-md flex-grow flex flex-col items-center justify-center z-10">
+      <main className="v3-card-react-main">
         {currentView === 'home' && <HomeView onNavigate={setCurrentView} playSound={playSound} />}
         {currentView === 'fortune' && <FortuneView onBack={() => setCurrentView('home')} playSound={playSound} />}
         {currentView === 'wallpaper' && <WallpaperView onBack={() => setCurrentView('home')} playSound={playSound} />}
       </main>
-      <footer className="mt-8 text-center pb-4 opacity-20 text-[10px] tracking-[0.3em] uppercase z-10">MEEMON Card</footer>
+      <footer className="v3-card-react-footer">MEEMON Card</footer>
     </div>
   );
 }

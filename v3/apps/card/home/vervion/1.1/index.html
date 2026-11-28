@@ -338,9 +338,10 @@
     </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/lifestyle-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body class="flex flex-col items-center justify-between p-4">
+<body data-meemon-lifestyle="card-archive" class="flex flex-col items-center justify-between p-4">
 
     <!-- Ambient Background -->
     <div class="fog-container" id="stars-container"></div>
@@ -362,9 +363,8 @@
     <!-- Header -->
     <header class="w-full text-center py-6 z-10">
         <div class="inline-flex items-center gap-3 mb-2">
-            <img src="/v3/apps/Picture/logo.png" alt="Logo" class="w-16 h-16 object-contain drop-shadow-md">
-            <h1 class="text-5xl font-bold tracking-widest text-gold-gradient drop-shadow-md mt-2">MEEMON</h1>
-            <img src="/v3/apps/Picture/logo.png" alt="Logo" class="w-16 h-16 object-contain drop-shadow-md">
+            <img src="/v3/apps/Picture/logo.png" alt="" class="w-12 h-12 object-contain">
+            <h1>บัตรมู Meemon</h1>
         </div>
         <div class="flex items-center justify-center gap-2 opacity-60">
             <div class="h-[1px] w-8 bg-gradient-to-r from-transparent to-yellow-500"></div>
@@ -382,10 +382,10 @@
             <div class="mystic-panel p-8 text-center relative overflow-hidden group">
                 <div class="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent pointer-events-none"></div>
                 <div class="relative z-10">
-                    <div class="w-56 h-56 mx-auto mb-6 drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+                    <div class="v3-card-archive-mark">
                         <img src="/v3/apps/Picture/logo.png" class="w-full h-full object-contain">
                     </div>
-                    <h2 class="text-2xl font-bold text-yellow-100 mb-2">ยินดีต้อนรับสู่ MEEMON</h2>
+                    <h2 class="text-2xl font-bold text-yellow-100 mb-2">เลือกสิ่งที่อยากเปิดดู</h2>
                     <p class="text-sm text-gray-400 font-light leading-relaxed">ดวงชะตาฟ้าลิขิต หรือจิตท่านกำหนด</p>
                 </div>
             </div>
@@ -410,7 +410,7 @@
         <!-- FORTUNE PAGE -->
         <div id="fortune-view" class="w-full hidden flex-col items-center">
             <button onclick="playSound(clickSound); goHome()" class="self-start mb-6 flex items-center text-xs text-yellow-500/70 hover:text-yellow-400 uppercase tracking-widest"><i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back</button>
-            <div class="perspective-1000 w-64 h-96 cursor-pointer group mb-4" onclick="flipCard()">
+            <div class="perspective-1000 w-64 h-96 cursor-pointer group mb-4" role="button" tabindex="0" aria-label="เปิดคำทำนาย" onclick="flipCard()" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();flipCard()}">
                 <div id="the-card" class="card-inner">
                     <div class="card-front">
                         <div class="card-symbol">

@@ -65,6 +65,7 @@
     </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/fortune-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 <body class="selection:bg-indigo-500/30">
@@ -273,7 +274,7 @@
                     <button onclick="renderDetail('${day.id}')"
                         class="group relative w-full bg-slate-900/60 hover:bg-slate-800/80 p-4 rounded-xl backdrop-blur-md border border-white/10 hover:border-indigo-400/50 transition-all duration-300 flex items-center justify-between text-left shadow-lg overflow-hidden mb-4 last:mb-0">
                         
-                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                        <div data-fortune-ambient class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
                         
                         <div class="flex items-center space-x-4 relative z-10">
                             <div class="p-3 rounded-lg bg-black/40 border border-white/10 ${day.accent} shadow-inner">
@@ -289,10 +290,10 @@
             });
 
             appContainer.innerHTML = `
-                <div class="max-w-md mx-auto min-h-screen px-6 py-12 flex flex-col relative animate-fade-in-up">
+                <div data-fortune-calendar class="max-w-md mx-auto min-h-screen px-6 py-12 flex flex-col relative animate-fade-in-up">
                     <header class="mb-10 relative">
                         <div class="flex items-center space-x-2 mb-4">
-                            <div class="h-[2px] w-10 bg-indigo-500 shadow-[0_0_10px_#6366f1]"></div>
+                            <div data-fortune-ambient class="h-[2px] w-10 bg-indigo-500 shadow-[0_0_10px_#6366f1]"></div>
                             <p class="text-[10px] font-bold tracking-[0.3em] text-indigo-300 uppercase">Daily Guidance</p>
                         </div>
                         <h1 class="text-4xl font-light text-white leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
@@ -305,7 +306,7 @@
                         </div>
                     </header>
 
-                    <div class="pb-10">
+                    <div data-fortune-days class="pb-10">
                         ${buttonsHtml}
                     </div>
                     
@@ -328,7 +329,7 @@
                 const bgImage = patterns[item.pattern] || patterns.lines;
                 
                 cardsHtml += `
-                <div class="group relative h-56 w-full cursor-pointer perspective-1000" onclick="toggleFlip(this)">
+                <div data-fortune-flip class="group relative h-56 w-full cursor-pointer perspective-1000" role="button" tabindex="0" aria-pressed="false" aria-label="ดูคำทำนายสีมงคล ${item.label}" onclick="toggleFlip(this)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleFlip(this); }">
                     <div class="flip-inner relative h-full w-full transition-all duration-700 transform-style-3d">
                         
                         <!-- FRONT -->
@@ -351,17 +352,17 @@
                         </div>
 
                         <!-- BACK -->
-                        <div class="absolute inset-0 h-full w-full backface-hidden rotate-y-180 rounded-2xl overflow-hidden shadow-xl border border-white/20 bg-slate-900 z-20">
-                           <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#312e81_0%,_#020617_100%)] opacity-100"></div>
+                        <div data-fortune-card-back class="absolute inset-0 h-full w-full backface-hidden rotate-y-180 rounded-2xl overflow-hidden shadow-xl border border-white/20 bg-slate-900 z-20">
+                           <div data-fortune-ambient class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#312e81_0%,_#020617_100%)] opacity-100"></div>
                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
-                           <div class="absolute inset-1 border border-indigo-500/30 rounded-xl pointer-events-none"></div>
+                           <div data-fortune-ambient class="absolute inset-1 border border-indigo-500/30 rounded-xl pointer-events-none"></div>
 
                            <div class="absolute inset-0 p-5 flex flex-col justify-center items-center text-center z-30">
                               <div class="mb-3">
                                  <h4 class="text-xl font-bold text-white drop-shadow-md tracking-wide">
                                    ${item.label}
                                  </h4>
-                                 <div class="h-0.5 w-10 bg-indigo-500 mx-auto mt-2 rounded-full shadow-[0_0_8px_#6366f1]"></div>
+                                 <div data-fortune-ambient class="h-0.5 w-10 bg-indigo-500 mx-auto mt-2 rounded-full shadow-[0_0_8px_#6366f1]"></div>
                               </div>
                               <p class="text-sm text-indigo-100/90 font-light leading-relaxed">
                                 ${item.desc}
@@ -378,12 +379,12 @@
             });
 
             appContainer.innerHTML = `
-                <div class="max-w-md mx-auto min-h-screen flex flex-col relative animate-fade-in-up">
+                <div data-fortune-palette class="max-w-md mx-auto min-h-screen flex flex-col relative animate-fade-in-up">
                     <!-- Dynamic BG Gradient -->
-                    <div class="absolute top-0 inset-x-0 h-[70vh] bg-gradient-to-b ${dayData.bgGradient} transition-colors duration-700 pointer-events-none opacity-50"></div>
+                    <div data-fortune-ambient class="absolute top-0 inset-x-0 h-[70vh] bg-gradient-to-b ${dayData.bgGradient} transition-colors duration-700 pointer-events-none opacity-50"></div>
 
                     <nav class="px-6 pt-12 pb-4 flex justify-between items-center sticky top-0 z-50">
-                        <button onclick="renderHome()" class="p-2 -ml-2 rounded-full bg-black/20 hover:bg-white/10 backdrop-blur-md border border-white/10 text-slate-200 transition-all active:scale-95">
+                        <button data-fortune-back type="button" aria-label="กลับไปเลือกวันเกิด" onclick="renderHome()" class="p-2 -ml-2 rounded-full bg-black/20 hover:bg-white/10 backdrop-blur-md border border-white/10 text-slate-200 transition-all active:scale-95">
                             <i data-lucide="arrow-left" class="w-5 h-5"></i>
                         </button>
                         <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400">Lucky Colors</span>
@@ -399,8 +400,8 @@
                             <p class="text-xs text-slate-400 tracking-widest uppercase">${dayData.enName}</p>
                         </div>
 
-                        <div class="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl p-5 mb-8 shadow-2xl relative overflow-hidden">
-                            <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+                        <div data-fortune-panel class="bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl p-5 mb-8 shadow-2xl relative overflow-hidden">
+                            <div data-fortune-ambient class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
                             <div class="flex items-start space-x-4 relative z-10">
                                 <div class="bg-black/40 border border-white/10 text-indigo-300 p-2 rounded-xl mt-1 shrink-0">
                                     <i data-lucide="info" class="w-[18px] h-[18px]"></i>
@@ -425,7 +426,7 @@
                                 <span class="text-[10px] text-slate-500 animate-pulse">แตะที่ไพ่เพื่อดูคำทำนาย</span>
                             </div>
                             
-                            <div class="grid grid-cols-2 gap-4">
+                            <div data-fortune-colors class="grid grid-cols-2 gap-4">
                                 ${cardsHtml}
                             </div>
                         </div>
@@ -439,7 +440,7 @@
         // Toggle Flip Card
         window.toggleFlip = function(element) {
             const inner = element.querySelector('.flip-inner');
-            inner.classList.toggle('rotate-y-180');
+            element.setAttribute('aria-pressed', String(inner.classList.toggle('rotate-y-180')));
         }
 
         // Initialize App

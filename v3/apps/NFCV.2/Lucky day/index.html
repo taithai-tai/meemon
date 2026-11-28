@@ -31,6 +31,7 @@
     </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/fortune-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 <body class="min-h-screen bg-[#0f0c29] bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e] text-white flex flex-col items-center p-4 overflow-y-auto">
@@ -39,7 +40,7 @@
     <div id="screen-home" class="flex flex-col items-center justify-center min-h-[80vh] w-full max-w-md text-center space-y-8">
         <div class="space-y-4">
             <div class="flex justify-center mb-6 relative">
-                <div class="absolute inset-0 bg-yellow-400 blur-3xl opacity-20 animate-pulse rounded-full"></div>
+                <div data-fortune-decor class="absolute inset-0 bg-yellow-400 blur-3xl opacity-20 animate-pulse rounded-full"></div>
                 <i data-lucide="sparkles" class="w-20 h-20 text-yellow-300 relative z-10"></i>
             </div>
             <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 to-amber-500">
@@ -51,7 +52,7 @@
             </div>
         </div>
 
-        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/10 shadow-2xl w-full">
+        <div data-fortune-panel class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/10 shadow-2xl w-full">
             <h2 class="text-xl mb-6 font-semibold text-white/90">เลือกวันเกิดของคุณ</h2>
             <div class="grid grid-cols-2 gap-4" id="day-buttons">
                 <!-- ปุ่มจะถูกสร้างด้วย JS -->
@@ -63,8 +64,8 @@
     <div id="screen-horoscope" class="hidden flex-col items-center w-full max-w-md space-y-6 pb-12">
         
         <!-- Header -->
-        <div class="w-full flex justify-between items-center mb-2 pt-4 px-2">
-            <button onclick="resetApp()" class="text-gray-400 hover:text-white flex items-center gap-2 text-sm transition-colors py-2 px-3 rounded-lg hover:bg-white/10">
+        <div data-fortune-forecast-header class="w-full flex justify-between items-center mb-2 pt-4 px-2">
+            <button data-fortune-back onclick="resetApp()" class="text-gray-400 hover:text-white flex items-center gap-2 text-sm transition-colors py-2 px-3 rounded-lg hover:bg-white/10">
                 ← เปลี่ยนวันเกิด
             </button>
             <div class="text-right">
@@ -78,16 +79,16 @@
         </div>
 
         <!-- Status Box -->
-        <div class="bg-gradient-to-r from-purple-900/50 to-blue-900/50 backdrop-blur border border-white/10 rounded-2xl p-6 text-center min-h-[100px] flex items-center justify-center shadow-lg w-full relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-50"></div>
-            <div id="status-text" class="space-y-1">
+        <div data-fortune-panel data-fortune-status class="bg-gradient-to-r from-purple-900/50 to-blue-900/50 backdrop-blur border border-white/10 rounded-2xl p-6 text-center min-h-[100px] flex items-center justify-center shadow-lg w-full relative overflow-hidden">
+            <div data-fortune-decor class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-50"></div>
+            <div id="status-text" class="space-y-1" role="status">
                 <p class="text-lg font-medium text-white">พร้อมทำนายดวงชะตาหรือยัง?</p>
                 <p class="text-sm text-purple-300">กดปุ่มด้านล่างเพื่อหมุนวงล้อทักษา</p>
             </div>
         </div>
 
         <!-- The Grid -->
-        <div class="bg-black/40 p-4 rounded-3xl border border-white/10 shadow-[0_0_50px_rgba(139,92,246,0.15)] relative w-full">
+        <div data-fortune-panel data-fortune-chart class="bg-black/40 p-4 rounded-3xl border border-white/10 shadow-[0_0_50px_rgba(139,92,246,0.15)] relative w-full">
             <div id="grid-container" class="grid grid-cols-3 gap-3 relative z-10">
                 <!-- Grid Cells จะถูกสร้างด้วย JS -->
             </div>
@@ -119,13 +120,13 @@
                         <i data-lucide="star" class="w-8 h-8"></i>
                     </div>
                 </div>
-                <div class="bg-black/30 backdrop-blur-sm rounded-xl p-5 mb-4 border border-white/5 relative z-10">
+                <div data-fortune-panel class="bg-black/30 backdrop-blur-sm rounded-xl p-5 mb-4 border border-white/5 relative z-10">
                     <p id="result-meaning" class="text-lg leading-relaxed text-gray-100 font-light">-</p>
                 </div>
                 <div id="result-ref" class="text-xs opacity-50 text-center font-mono"></div>
             </div>
 
-            <div class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 text-sm shadow-xl">
+            <div data-fortune-panel class="bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10 text-sm shadow-xl">
                 <h4 class="font-bold text-lg text-yellow-400 mb-3 flex items-center gap-2">
                     <span class="w-1 h-6 bg-yellow-400 rounded-full inline-block"></span>
                     คำแนะนำประจำวัน

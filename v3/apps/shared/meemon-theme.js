@@ -39,7 +39,7 @@
     if (event.key === preferenceKey || event.key === null) applyTheme();
   });
 
-  if (!document.body || /\/token\.html$/.test(path)) return;
+  if (!document.body) return;
 
   const sky = document.createElement("div");
   sky.className = "meemon-v3-legacy-sky";

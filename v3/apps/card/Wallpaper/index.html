@@ -80,9 +80,10 @@
     </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/lifestyle-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-<body class="flex flex-col min-h-screen">
+<body data-meemon-lifestyle="wallpapers" class="flex flex-col min-h-screen">
 
     <!-- Navbar -->
     <nav class="w-full py-4 px-6 flex justify-between items-center z-20 bg-black/40 backdrop-blur-md border-b border-white/5 sticky top-0">
@@ -98,8 +99,8 @@
 
     <!-- Hero Section -->
     <header class="text-center py-10 px-4 relative">
-        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Sacred Collection</h1>
-        <p class="text-sm text-gray-400 font-light">คลังภาพวอลเปเปอร์มงคล เสริมดวง พลิกชะตา</p>
+        <h1>วอลเปเปอร์มงคล</h1>
+        <p class="text-sm text-gray-400 font-light">เลือกภาพเพื่อดูความหมายและดาวน์โหลดวอลเปเปอร์</p>
     </header>
 
     <!-- Main Grid Content -->
@@ -111,29 +112,28 @@
     </main>
 
     <!-- Product Detail Modal -->
-    <div id="product-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="modal-content glass-card w-full max-w-2xl bg-[#0f0a1e] rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row relative max-h-[90vh]">
             
             <!-- Close Button -->
-            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-black/50 p-2 rounded-full text-white hover:bg-red-500/50 transition-colors">
+            <button id="close-wallpaper-modal" aria-label="ปิดรายละเอียด" type="button" onclick="closeModal()" class="absolute top-4 right-4 z-10 bg-black/50 p-2 rounded-full text-white hover:bg-red-500/50 transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
             <!-- Modal Image -->
-            <div class="w-full md:w-1/2 bg-black flex items-center justify-center p-4 relative">
+            <div class="v3-wallpaper-modal-image w-full md:w-1/2 bg-black flex items-center justify-center p-4 relative">
                 <img id="modal-img" src="" alt="Wallpaper Preview" class="w-auto h-full max-h-[50vh] md:max-h-full object-contain rounded-lg shadow-lg border border-yellow-500/20">
                 <div class="absolute bottom-4 right-4 bg-black/70 px-2 py-1 rounded text-[10px] text-gray-300">Preview</div>
             </div>
 
             <!-- Modal Details -->
-            <div class="w-full md:w-1/2 p-6 flex flex-col overflow-y-auto">
+            <div class="v3-wallpaper-modal-copy w-full md:w-1/2 p-6 flex flex-col overflow-y-auto">
                 <!-- Header -->
                 <div class="mb-4 border-b border-white/10 pb-4">
                     <div class="flex flex-wrap gap-2 mb-2" id="modal-tags">
                         <!-- Tags injected here -->
                     </div>
                     <h2 id="modal-title" class="text-2xl font-bold text-white mb-1">Title</h2>
-                    <p class="text-xs text-gray-400 uppercase tracking-widest">Meemon Exclusive</p>
                 </div>
 
                 <!-- Description -->
@@ -236,21 +236,20 @@
                 else badgeClass = 'badge-day'; // default
 
                 html += `
-                <div class="glass-card rounded-xl overflow-hidden relative group cursor-pointer" onclick="openModal(${item.id})">
+                <article class="glass-card v3-wallpaper-card">
+                    <button type="button" class="v3-wallpaper-open" onclick="openModal(${item.id})">
                     <!-- Image Wrapper -->
-                    <div class="aspect-[9/16] w-full bg-black/50 overflow-hidden relative">
+                    <span class="v3-wallpaper-card-image">
                         <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
                         
                         <!-- Overlay Text -->
-                        <div class="absolute bottom-0 left-0 p-3 w-full">
-                            <h3 class="text-white font-bold text-lg leading-tight mb-1 truncate">${item.title}</h3>
-                            <div class="flex flex-wrap gap-1">
-                                <span class="text-[10px] px-2 py-0.5 rounded-full ${badgeClass}">${item.categoryLabel}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </span>
+                    <span class="v3-wallpaper-card-copy">
+                        <strong>${item.title}</strong>
+                        <span class="v3-wallpaper-category ${badgeClass}">${item.categoryLabel}</span>
+                    </span>
+                    </button>
+                </article>
                 `;
             });
 
@@ -260,6 +259,8 @@
         // ---------------------------------------------------------
         // LOGIC: Modal
         // ---------------------------------------------------------
+        let wallpaperTrigger;
+
         function openModal(id) {
             const item = wallpaperData.find(w => w.id === id);
             if (!item) return;
@@ -285,19 +286,26 @@
             `;
             document.getElementById('modal-tags').innerHTML = tagsHtml;
 
+            wallpaperTrigger = document.activeElement;
             // Show Modal
             document.getElementById('product-modal').classList.add('active');
             document.body.style.overflow = 'hidden'; // Prevent scrolling bg
+            document.getElementById('close-wallpaper-modal').focus();
         }
 
         function closeModal() {
             document.getElementById('product-modal').classList.remove('active');
             document.body.style.overflow = 'auto';
+            wallpaperTrigger?.focus();
         }
 
         // Close when clicking outside
         document.getElementById('product-modal').addEventListener('click', (e) => {
             if (e.target.id === 'product-modal') closeModal();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && document.getElementById('product-modal').classList.contains('active')) closeModal();
         });
 
         // Init

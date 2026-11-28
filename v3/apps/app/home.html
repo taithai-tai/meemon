@@ -48,15 +48,18 @@
   </style>
 
 <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+<link rel="stylesheet" href="/v3/apps/shared/account-shop-screens.css">
 <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
 
-<body class="px-4 py-6">
+<body class="px-4 py-6" data-v3-screen="account-hub">
+<main class="v3-account-hub" aria-labelledby="account-title">
+<h1 id="account-title">บัญชี Meemon</h1>
 
 <!-- ===== Header ===== -->
-<div class="glass p-4 flex items-center justify-between mb-6">
+<div class="glass p-4 flex items-center justify-between mb-6 v3-account-profile">
   <div class="flex items-center gap-3">
-    <div class="w-12 h-12 rounded-full bg-purple-700 flex items-center justify-center text-xl font-bold">
+    <div class="v3-account-avatar">
       <span id="avatar">U</span>
     </div>
     <div class="min-w-0">
@@ -66,36 +69,36 @@
   </div>
 
   <button onclick="logout()" class="text-sm text-red-300">
-    <i class="fa-solid fa-right-from-bracket"></i> ออก
+    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> ออกจากระบบ
   </button>
 </div>
 
 <!-- ===== Wallet ===== -->
-<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="grid grid-cols-2 gap-4 mb-6 v3-account-wallet">
   <div class="glass p-4 text-center">
-    <div class="text-3xl mb-1">💰</div>
+    <i class="fa-solid fa-coins" aria-hidden="true"></i>
     <div class="text-xs muted">แต้มบุญ</div>
     <div id="points" class="text-2xl font-bold text-yellow-300">0</div>
   </div>
 
   <div class="glass p-4 text-center">
-    <div class="text-3xl mb-1">🕯️</div>
+    <i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i>
     <div class="text-xs muted">ธูปคงเหลือ</div>
     <div id="incense" class="text-2xl font-bold">0</div>
   </div>
 </div>
 
 <!-- ===== Main Actions ===== -->
-<div class="space-y-4">
+<div class="v3-account-menu">
 
   <!-- 🔥 Ritual -->
   <button class="btn-gold" onclick="goRitual()">
-    🔥 จุดธูปขอเลข
+    <i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i> จุดธูปขอเลข
   </button>
 
   <!-- 💰 Topup -->
-  <button class="btn-gold" onclick="goTopup()">
-    💰 เติมแต้มบุญ
+  <button class="btn-outline" onclick="goTopup()">
+    <i class="fa-solid fa-coins" aria-hidden="true"></i> เติมแต้มบุญ
   </button>
 
   <!-- 🛒 Shop -->
@@ -132,6 +135,7 @@
 <div class="text-center text-xs text-white/40 mt-10">
   Meemon © 2025
 </div>
+</main>
 
 <script src="config.js">
 /* ================= CONFIG ================= */
