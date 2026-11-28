@@ -6,8 +6,8 @@
 :root[data-meemon-legacy] {
   color-scheme: dark;
   --meemon-app-font: "IBM Plex Sans Thai Looped", "Thonburi", system-ui, sans-serif;
-  --meemon-app-bg: #000;
-  --meemon-app-sky: radial-gradient(circle at 50% -10%, rgb(89 46 140 / 8%), transparent 34rem);
+  --meemon-app-bg: #0e0a15;
+  --meemon-app-sky: radial-gradient(circle at 50% -10%, rgb(89 46 140 / 11%), transparent 34rem);
   --meemon-app-surface: #1e1629;
   --meemon-app-raised: #2a2036;
   --meemon-app-text: #f7f0fc;

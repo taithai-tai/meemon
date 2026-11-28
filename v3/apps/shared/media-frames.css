@@ -40,6 +40,26 @@
   transform: none;
 }
 
+.site-shell .featured-products .product-card > .product-image {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.site-shell .featured-products .product-card .product-image > img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: clamp(16px, 2vw, 22px);
+}
+
 .site-shell .home-section .featured-products .product-card,
 .site-shell .content-section .product-grid .product-card,
 .site-shell .wallpaper-grid > article {
