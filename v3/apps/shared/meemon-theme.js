@@ -106,8 +106,21 @@
 
   addGroup("ความสว่าง", preferenceKey, appearanceOptions, appearance, (value) => { appearance = value; });
   addGroup("คู่สี", paletteKey, paletteOptions, palette, (value) => { palette = value; });
+
+  function dismissOutside(event) {
+    if (!settings.contains(event.target)) settings.open = false;
+  }
+
+  settings.addEventListener("toggle", () => {
+    if (settings.open) document.addEventListener("pointerdown", dismissOutside);
+    else document.removeEventListener("pointerdown", dismissOutside);
+  });
+  settings.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !settings.contains(event.relatedTarget)) settings.open = false;
+  });
   settings.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && settings.open) {
+      event.preventDefault();
       event.stopPropagation();
       settings.open = false;
       summary.focus();

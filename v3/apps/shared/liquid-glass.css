@@ -4,41 +4,91 @@ html[data-meemon-legacy][data-palette][data-theme] {
 
 html[data-meemon-legacy][data-palette][data-theme] :is(
   .top-bar, .main-header, .bottom-nav, .bottom-area, .fortune-navigation-bar,
-  header.sticky, body > nav, .meemon-app-theme-panel
+  header.sticky, body > nav, #main-header, #bottom-nav, .product-detail-actions,
+  .archive-linked-nav, .meemon-app-theme-panel
 ) {
   --glass-control-filter: none;
 }
 
+/* Shared material for actual UI surfaces. Art, card backs and semantic badges keep their own colors. */
+html[data-meemon-legacy][data-palette][data-theme] #mainApp #resultCard,
 html[data-meemon-legacy][data-palette][data-theme] :is(
   .top-bar, .main-header, .bottom-nav, .bottom-area, .fortune-navigation-bar,
-  header.sticky, body > nav, .meemon-app-theme-panel, dialog, .modal-content, .v3-horse-dialog-panel
-) {
+  header.sticky, body > nav, #main-header, #bottom-nav, .product-detail-actions,
+  .archive-linked-nav, .meemon-app-theme-panel, dialog, .modal-content, .modal-backdrop > .modal,
+  .v3-horse-dialog-panel, .app > .card:has(.shake-box), .app:has(> .app-inner .throw-area),
+  .meemon-utility-panel, .archive-linked-panel, .v3-contact-shell, .v3-card-react-intro,
+  .hero-card, .feature-card, .glass-panel, .mystic-panel, .result-frame, .result-card,
+  .v3-guide-chant > div:last-child, .v3-horse-prep, .v3-horse-chant-block,
+  .v3-wallpaper-card, .circle-wrapper, [data-fortune-panel], #result-box,
+  .tarot-results, .tarot-card-detail, .mu-oracle-reading,
+  body[data-meemon-lifestyle="wallet-day"] > #mainApp,
+  .v3-auth-card, .v3-line-card, .v3-account-profile, .v3-account-wallet > .glass, .v3-topup-summary > div,
+  .product-card, .flash-sale-item, .cart-item, .checkout-section, .cart-summary, .profile-header-card,
+  .order-card, .admin-tabs, .admin-item-card, .payment-status, .payment-success, .payment-modal
+):where(:not(a[href], button, [role="button"], .tarot-art)) {
   --glass-fill: var(--meemon-app-surface);
   background: var(--glass-fill);
-  background-color: color-mix(in srgb, var(--glass-fill) var(--glass-menu-opacity), transparent);
+  background-color: color-mix(in srgb, var(--glass-fill) var(--glass-surface-opacity, var(--glass-menu-opacity)), transparent);
   background-image: var(--glass-glint);
-  color: var(--meemon-app-text);
   border-color: var(--glass-edge);
-  box-shadow: var(--glass-rim), var(--glass-panel-shadow);
-  -webkit-backdrop-filter: var(--glass-menu-filter);
-  backdrop-filter: var(--glass-menu-filter);
+  box-shadow: var(--glass-surface-rim), var(--glass-surface-shadow);
+  -webkit-backdrop-filter: var(--glass-surface-filter, var(--glass-menu-filter));
+  backdrop-filter: var(--glass-surface-filter, var(--glass-menu-filter));
 }
 
-/* Restrict the material to controls. The card backs, images and reading copy keep their own surfaces. */
+html[data-meemon-legacy][data-palette][data-theme] .meemon-app-theme-panel {
+  --glass-surface-opacity: var(--glass-popover-opacity);
+}
+
+html[data-meemon-legacy][data-palette][data-theme] #mainApp #resultCard,
+html[data-meemon-legacy][data-palette][data-theme] :is(
+  .modal-content, .modal-backdrop > .modal, dialog, .v3-horse-dialog-panel, .tarot-results, .tarot-card-detail,
+  .mu-oracle-reading, .result-card, [data-fortune-panel], #result-box,
+  .v3-guide-chant > div:last-child, .v3-horse-prep, .v3-horse-chant-block,
+  body[data-meemon-lifestyle="wallet-day"] > #mainApp,
+  .result-frame, .v3-auth-card, .v3-topup-summary > div,
+  .checkout-section, .cart-summary, .order-card, .payment-status, .payment-success, .payment-modal
+) {
+  --glass-surface-opacity: var(--glass-reading-opacity);
+}
+
+/* Repeated cards transmit what is behind them without adding a blur pass per item. */
+html[data-meemon-legacy][data-palette][data-theme] :is(
+  .feature-card, .v3-wallpaper-card, .product-card, .flash-sale-item, .tarot-card-detail,
+  .cart-item, .order-card, .admin-item-card
+) {
+  --glass-surface-filter: none;
+}
+
+html[data-meemon-legacy][data-palette][data-theme] .v3-wallpaper-card {
+  --glass-control-filter: none;
+}
+
+html[data-meemon-legacy][data-palette][data-theme] :is(
+  input:is(:not([type]), [type="text"], [type="email"], [type="password"], [type="tel"],
+    [type="number"], [type="search"], [type="url"], [type="date"], [type="file"]),
+  select, textarea, .v3-auth-card #slipFile
+):where(:not(:disabled, [aria-disabled="true"])) {
+  background-color: var(--meemon-app-raised);
+  background-color: color-mix(in srgb, var(--meemon-app-raised) var(--glass-reading-opacity), transparent);
+  box-shadow: var(--glass-surface-rim);
+}
+
 html[data-meemon-legacy][data-palette][data-theme] :is(
   button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"],
   .btn, .btn-primary, .btn-gold, .btn-outline, .btn-main, .btn-arcane, .btn-ghost, .btn-mystic,
   .btn-accent, .btn-add-cart, .btn-buy-now, .profile-menu-item, .tile-btn, .category-icon,
-  .hero-main-btn, .go, .back-btn, .nav-btn, .nav-item, .social-btn, .contact-item,
+  .hero-main-btn, .go, .back-btn, .nav-btn, .nav-item, .social-btn, .contact-item, .wallpaper-finder,
   .search-btn, .see-all, .auth-tab, .admin-tab, .v3-auth-primary, .v3-auth-secondary,
   .archive-linked-primary, .archive-linked-back, .archive-linked-choice, .fortune-navigation,
-  .icon-button, .menu-card, .selection-card, .day-card-btn, .day-anyday, .v3-horse-choice,
+  .icon-button, .menu-card, .selection-card, .day-card, .day-card-btn, .day-anyday, .v3-horse-choice,
   .v3-horse-close, .modal-close-btn, .modal-close, .dl-btn, .v3-wallpaper-open,
-  button.glass-card, .draw-btn, [data-fortune-back], [data-fortune-days] button,
+  .draw-btn, [data-fortune-back], [data-fortune-days] button,
   .meemon-app-theme > summary, .meemon-utility-actions > a,
   .tarot-restart, .tarot-card-disclosure > summary, .tarot-card-dialog button,
   #shuffleBtn, #cutBtn, #submitBtn, #drawBtn, #oracle-reset, #btnAgain, #btnLogin,
-  #play-btn, #modal-download-btn, #close-wallpaper-modal
+  #play-btn, #modal-download-btn, #close-wallpaper-modal, .product-card:where(a[href]), .feature-card:where(a[href])
 ):where(:not(.card, .tarot-art, .perspective-1000, .btn-day, :disabled, [aria-disabled="true"])) {
   --glass-fill: var(--meemon-app-surface);
   background: var(--glass-fill);
@@ -52,6 +102,16 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
   backdrop-filter: var(--glass-control-filter);
 }
 
+html[data-meemon-legacy][data-palette][data-theme] .wallpaper-finder {
+  padding-inline: .75rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+}
+
+html[data-meemon-legacy="fortune-day"][data-palette][data-theme] #day-buttons button {
+  border-inline-start-color: var(--day-accent, var(--meemon-app-accent));
+}
+
 html[data-meemon-legacy][data-palette][data-theme] :is(
   .btn-primary, .btn-gold, .hero-main-btn, .v3-auth-primary, .archive-linked-primary, .dl-btn,
   .btn-accent, .btn-buy-now,
@@ -62,7 +122,8 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
 }
 
 html[data-meemon-legacy][data-palette][data-theme] :is(
-  .nav-btn, .nav-item, .auth-tab, .admin-tab, .day-card-btn, .day-anyday, .archive-linked-choice, .v3-horse-choice
+  .nav-btn, .nav-item, .auth-tab, .admin-tab, .day-card, .day-card-btn, .day-anyday, .archive-linked-choice, .v3-horse-choice,
+  button:where([aria-pressed], [aria-selected])
 ):is(.active, .selected, [aria-current="page"], [aria-pressed="true"], [aria-selected="true"]),
 html[data-meemon-legacy][data-palette][data-theme] .meemon-app-theme[open] > summary {
   --glass-fill: var(--meemon-app-raised);
@@ -70,13 +131,8 @@ html[data-meemon-legacy][data-palette][data-theme] .meemon-app-theme[open] > sum
   color: var(--meemon-app-text);
 }
 
-html[data-meemon-legacy][data-palette][data-theme] :is(.banner-slide, .product-detail-gallery) {
+html[data-meemon-legacy][data-palette][data-theme] :is(.banner-slide, .product-detail-gallery, #close-wallpaper-modal) {
   --glass-control-opacity: var(--glass-over-media-opacity);
-}
-
-html[data-meemon-legacy][data-palette][data-theme] :is(.tarot-card-dialog, .payment-modal, .v3-horse-dialog-panel) {
-  --glass-menu-opacity: 100%;
-  --glass-menu-filter: none;
 }
 
 @media (hover: hover) {
