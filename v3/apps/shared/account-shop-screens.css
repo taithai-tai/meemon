@@ -584,7 +584,7 @@ body[data-v3-screen="shop-legacy"] {
   [data-v3-screen="shop-legacy"] .header-actions { gap: 4px; }
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   [data-v3-screen="shop-legacy"] :is(#main-header, #bottom-nav, .product-detail-actions) {
     background: var(--meemon-app-surface);
     backdrop-filter: none;

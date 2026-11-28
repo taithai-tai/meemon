@@ -161,9 +161,3 @@ html[data-meemon-legacy][data-palette][data-theme] :is(button, input:is([type="b
     outline-color: Highlight;
   }
 }
-
-@media (prefers-contrast: more) {
-  html[data-meemon-legacy][data-palette][data-theme] {
-    --glass-edge: var(--meemon-app-muted);
-  }
-}

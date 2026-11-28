@@ -322,7 +322,7 @@
   .envelope.open .paper { animation: none; }
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+@media (prefers-reduced-transparency: reduce) {
   .archive-linked-nav,
   .archive-linked-panel {
     background: var(--meemon-app-surface);

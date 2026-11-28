@@ -416,7 +416,7 @@
   }
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root[data-meemon-legacy] :is(.top-bar, .main-header, .bottom-nav, header.sticky, .bottom-area) {
     background: var(--meemon-app-surface);
     backdrop-filter: none;

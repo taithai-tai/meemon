@@ -37,11 +37,13 @@
   }
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+@media (prefers-contrast: more) {
+  /* Increase the opacity behind longer text while retaining the navigation and control rims. */
+  :root { --glass-reading-opacity: 96%; }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root {
-    --glass-border-opacity: revert;
-    --glass-strong-border-opacity: revert;
-    --glass-accent-edge-opacity: 100%;
     --glass-control-opacity: 100%;
     --glass-menu-opacity: 100%;
     --glass-popover-opacity: 100%;
@@ -49,13 +51,12 @@
     --glass-over-media-opacity: 100%;
     --glass-control-filter: none;
     --glass-menu-filter: none;
-    --glass-glint: none;
-    --glass-surface-rim: inset 0 1px rgb(255 255 255 / 24%);
   }
 }
 
 @media (forced-colors: active) {
   :root {
+    --glass-glint: none;
     --glass-surface-rim: 0 0 transparent;
     --glass-surface-shadow: 0 0 transparent;
     --glass-shadow: 0 0 transparent;

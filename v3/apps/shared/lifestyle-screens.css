@@ -338,6 +338,6 @@
   :root body[data-meemon-lifestyle="card-app"] #bg-canvas { display: none; }
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+@media (prefers-reduced-transparency: reduce) {
   :root body[data-meemon-lifestyle="wallpapers"] > nav { background: var(--life-paper); backdrop-filter: none; }
 }
