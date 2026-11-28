@@ -1,29 +1,90 @@
+@import url("/v3/assets/fonts/ibm-plex-sans-thai-looped.css");
+
 :root[data-meemon-legacy] {
   color-scheme: dark;
-  --meemon-app-bg: #110e12;
-  --meemon-app-surface: #1b171c;
-  --meemon-app-raised: #272126;
-  --meemon-app-text: #f6f0e8;
-  --meemon-app-muted: #c8bdba;
-  --meemon-app-accent: #e9c582;
+  --meemon-app-font: "IBM Plex Sans Thai Looped", "Thonburi", system-ui, sans-serif;
+  --meemon-app-bg: #140f1d;
+  --meemon-app-surface: #1e1629;
+  --meemon-app-raised: #2a2036;
+  --meemon-app-text: #f7f0fc;
+  --meemon-app-muted: #cfc1d8;
+  --meemon-app-accent: #f3d18d;
   --meemon-app-accent-ink: #24170d;
-  --meemon-app-line: #f7e3d32b;
-  --meemon-app-rim: #fff2d432;
-  --meemon-app-star: #f0d09f;
+  --meemon-app-line: #e5d4f140;
+  --meemon-app-rim: #eadbff36;
+  --meemon-app-star: #f3d18d;
+  --meemon-app-swatch: #f3d18d;
 }
 
 :root[data-meemon-legacy][data-meemon-theme="light"] {
   color-scheme: light;
-  --meemon-app-bg: #f7f3ee;
-  --meemon-app-surface: #fffdf9;
-  --meemon-app-raised: #eee8df;
-  --meemon-app-text: #2b2221;
-  --meemon-app-muted: #635755;
-  --meemon-app-accent: #805217;
+  --meemon-app-bg: #f7f3fa;
+  --meemon-app-surface: #fffcff;
+  --meemon-app-raised: #efe7f5;
+  --meemon-app-text: #291d35;
+  --meemon-app-muted: #60536c;
+  --meemon-app-accent: #754b0e;
   --meemon-app-accent-ink: #fffdf6;
-  --meemon-app-line: #563c352e;
-  --meemon-app-rim: #ffffffb3;
-  --meemon-app-star: #987038;
+  --meemon-app-line: #54376e33;
+  --meemon-app-rim: #fffcffdc;
+  --meemon-app-star: #936318;
+}
+
+:root[data-meemon-legacy][data-palette="purple-orange"] {
+  --meemon-app-swatch: #ffb283;
+}
+
+:root[data-meemon-legacy][data-palette="purple-orange"]:not([data-meemon-theme="light"]) {
+  --meemon-app-bg: #19101f;
+  --meemon-app-surface: #24182e;
+  --meemon-app-raised: #35243f;
+  --meemon-app-accent: #ffb283;
+  --meemon-app-accent-ink: #2d190f;
+  --meemon-app-star: #ffb283;
+}
+
+:root[data-meemon-legacy][data-palette="purple-orange"][data-meemon-theme="light"] {
+  --meemon-app-bg: #fbf2f7;
+  --meemon-app-surface: #fffaf8;
+  --meemon-app-raised: #f4e8ee;
+  --meemon-app-accent: #8e3817;
+  --meemon-app-accent-ink: #fffaf8;
+  --meemon-app-star: #b35433;
+}
+
+:root[data-meemon-legacy][data-palette="purple-white"] {
+  --meemon-app-swatch: #f7f0ff;
+}
+
+:root[data-meemon-legacy][data-palette="purple-white"]:not([data-meemon-theme="light"]) {
+  --meemon-app-bg: #17112a;
+  --meemon-app-surface: #231b38;
+  --meemon-app-raised: #312747;
+  --meemon-app-accent: #f7f0ff;
+  --meemon-app-accent-ink: #33204d;
+  --meemon-app-star: #efe4ff;
+}
+
+:root[data-meemon-legacy][data-palette="purple-white"][data-meemon-theme="light"] {
+  --meemon-app-bg: #faf8ff;
+  --meemon-app-surface: #fff;
+  --meemon-app-raised: #ece7f6;
+  --meemon-app-accent: #604278;
+  --meemon-app-accent-ink: #fff;
+  --meemon-app-star: #795a95;
+}
+
+:root[data-meemon-legacy],
+:root[data-meemon-legacy] :is(body, h1, h2, h3, h4, button, summary, input, select, textarea, .title-main, .title-sub, .font-serif, .thai-serif, .menu-card-title, .day-name, .a-name, .result-badge, .step-lbl) {
+  font-family: var(--meemon-app-font) !important;
+}
+
+:root[data-meemon-legacy] {
+  background: var(--meemon-app-bg);
+}
+
+:root[data-meemon-legacy="wood"] :where(body *) {
+  font-family: inherit;
 }
 
 :root[data-meemon-legacy] body {
@@ -50,6 +111,111 @@
   opacity: .28;
   background: var(--meemon-app-star);
   animation: meemon-v3-legacy-twinkle var(--star-period) var(--star-delay) ease-in-out infinite;
+}
+
+:root[data-meemon-legacy] .meemon-app-theme {
+  box-sizing: border-box;
+  align-self: stretch;
+  justify-self: end;
+  grid-column: 1 / -1;
+  width: min(100%, 23rem);
+  margin: 0 0 12px auto;
+  color: var(--meemon-app-text);
+  font: 400 .9375rem/1.5 var(--meemon-app-font);
+  text-align: start;
+}
+
+:root[data-meemon-legacy] body > .meemon-app-theme {
+  width: min(calc(100% - 32px), 23rem);
+  margin: 12px max(16px, calc((100% - 65rem) / 2)) 12px auto;
+}
+
+:root[data-meemon-legacy] .meemon-app-theme > summary {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 10px;
+  background: var(--meemon-app-surface);
+  color: var(--meemon-app-text);
+  font-size: .875rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.meemon-app-theme > summary::-webkit-details-marker { display: none; }
+.meemon-app-theme > summary::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 50%;
+  background: linear-gradient(90deg, #765bab 50%, var(--meemon-app-swatch) 50%);
+}
+
+.meemon-app-theme > summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-inline-start: 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.meemon-app-theme[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+
+.meemon-app-theme-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--meemon-app-line);
+  border-radius: 14px;
+  background: var(--meemon-app-surface);
+}
+
+.meemon-app-theme-panel fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.meemon-app-theme-panel legend { margin-block-end: 4px; color: var(--meemon-app-muted); }
+.meemon-app-theme-choices { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+
+.meemon-app-theme-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--meemon-app-text);
+  cursor: pointer;
+}
+
+.meemon-app-theme-choices label:hover,
+.meemon-app-theme-choices label:has(input:checked) {
+  background: var(--meemon-app-raised);
+  border-color: var(--meemon-app-line);
+}
+
+:root[data-meemon-legacy] .meemon-app-theme-choices input[type="radio"] {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--meemon-app-accent);
+}
+
+:root[data-meemon-legacy] .meemon-app-theme > summary:focus-visible {
+  outline: 2px solid var(--meemon-app-accent);
+  outline-offset: 3px;
 }
 
 @keyframes meemon-v3-legacy-twinkle {
@@ -251,6 +417,7 @@
 }
 
 @media print {
+  :root[data-meemon-legacy] .meemon-app-theme,
   .meemon-v3-legacy-sky { display: none; }
   :root[data-meemon-legacy] body { background: white !important; color: black !important; }
 }

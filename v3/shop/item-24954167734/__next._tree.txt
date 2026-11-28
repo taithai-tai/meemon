@@ -1,3 +1,5 @@
-:HL["/v3/_next/static/chunks/10oc6pyte~m8k.css","style"]
-:HL["/v3/_next/static/chunks/0daxf6wyex03t.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"shop","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"item-24954167734","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"CFsIohJZ1TmC-Lg4JaA6C"}
+:HL["/v3/_next/static/chunks/0ts.031_ce9tn.css","style"]
+:HL["/v3/_next/static/chunks/002frsm14wya1.css","style"]
+:HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
+:HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"shop","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"item-24954167734","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"zuBPHDisDO5m4BIkkWymL"}

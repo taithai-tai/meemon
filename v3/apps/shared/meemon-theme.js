@@ -4,6 +4,9 @@
 
   const root = document.documentElement;
   const preferenceKey = "meemon:v3:theme";
+  const paletteKey = "meemon:v3:palette";
+  const appearanceOptions = { system: "ตามระบบ", light: "สว่าง", dark: "มืด" };
+  const paletteOptions = { "purple-gold": "ม่วง–เหลือง", "purple-orange": "ม่วง–ส้ม", "purple-white": "ม่วง–ขาว" };
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const standaloneApps = [
     ["/color2026/", "calendar"],
@@ -21,25 +24,104 @@
   const section = standaloneApps.find(([prefix]) => path.startsWith(`/v3/apps${prefix}`));
   root.dataset.meemonLegacy = section ? section[1] : "app";
 
-  function applyTheme() {
-    let preference;
+  function readPreference(key, options, fallback, current = fallback) {
     try {
-      preference = localStorage.getItem(preferenceKey);
+      const saved = localStorage.getItem(key);
+      return Object.hasOwn(options, saved) ? saved : fallback;
     } catch {
-      // Some embedded webviews disable localStorage.
+      return current;
     }
-    root.dataset.meemonTheme = preference === "light" || preference === "dark"
-      ? preference
+  }
+
+  let appearance = readPreference(preferenceKey, appearanceOptions, "system");
+  let palette = readPreference(paletteKey, paletteOptions, "purple-gold");
+  function applyTheme() {
+    root.dataset.theme = appearance;
+    root.dataset.palette = palette;
+    root.dataset.meemonTheme = appearance !== "system"
+      ? appearance
       : systemTheme.matches ? "dark" : "light";
   }
 
   applyTheme();
-  systemTheme.addEventListener?.("change", applyTheme);
-  window.addEventListener("storage", (event) => {
-    if (event.key === preferenceKey || event.key === null) applyTheme();
-  });
+  if (systemTheme.addEventListener) systemTheme.addEventListener("change", applyTheme);
+  else systemTheme.addListener?.(applyTheme);
 
   if (!document.body) return;
+
+  const settings = document.createElement("details");
+  settings.className = "meemon-app-theme";
+  const summary = document.createElement("summary");
+  summary.textContent = "ธีม";
+  settings.appendChild(summary);
+  const panel = document.createElement("div");
+  panel.className = "meemon-app-theme-panel";
+  settings.appendChild(panel);
+
+  function addGroup(title, key, options, current, select) {
+    const group = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = title;
+    group.appendChild(legend);
+    const choices = document.createElement("div");
+    choices.className = "meemon-app-theme-choices";
+    group.appendChild(choices);
+    for (const [value, text] of Object.entries(options)) {
+      const label = document.createElement("label");
+      const control = document.createElement("input");
+      control.type = "radio";
+      control.name = key;
+      control.value = value;
+      control.checked = value === current;
+      control.addEventListener("change", () => {
+        if (!control.checked) return;
+        select(value);
+        applyTheme();
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // The current page still updates in webviews without storage.
+        }
+      });
+      label.append(control, document.createTextNode(text));
+      choices.appendChild(label);
+    }
+    panel.appendChild(group);
+  }
+
+  addGroup("ความสว่าง", preferenceKey, appearanceOptions, appearance, (value) => { appearance = value; });
+  addGroup("คู่สี", paletteKey, paletteOptions, palette, (value) => { palette = value; });
+  settings.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && settings.open) {
+      event.stopPropagation();
+      settings.open = false;
+      summary.focus();
+    }
+  });
+
+  function refreshSettings() {
+    appearance = readPreference(preferenceKey, appearanceOptions, "system", appearance);
+    palette = readPreference(paletteKey, paletteOptions, "purple-gold", palette);
+    applyTheme();
+    for (const control of panel.querySelectorAll("input")) {
+      control.checked = control.value === (control.name === preferenceKey ? appearance : palette);
+    }
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === preferenceKey || event.key === paletteKey || event.key === null) refreshSettings();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) refreshSettings();
+  });
+
+  const stableShells = [
+    ".meemon-utility-panel", ".app-shell", ".page", ".app", ".archive-linked-shell",
+    ".v3-auth-card", ".v3-line-card", ".v3-account-hub", ".v3-contact-shell",
+    ".v3-guide-layout", ".fortune-navigation-bar", "header",
+  ];
+  const shell = document.querySelector("body > :is(" + stableShells.join(", ") + ")")
+    || (document.body.dataset.meemonLifestyle === "card-app" ? document.getElementById("app") : null);
+  (shell || document.body).prepend(settings);
 
   const sky = document.createElement("div");
   sky.className = "meemon-v3-legacy-sky";
