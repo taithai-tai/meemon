@@ -1,5 +1,6 @@
 @import url("/v3/assets/fonts/ibm-plex-sans-thai-looped.css");
 @import url("/v3/apps/shared/liquid-glass.css");
+@import url("/v3/apps/shared/theme-picker.css");
 
 :root[data-meemon-legacy] {
   color-scheme: dark;
@@ -32,16 +33,17 @@
 }
 
 :root[data-meemon-legacy][data-palette="purple-black"] {
-  --meemon-app-swatch: #100a19;
+  --meemon-app-swatch: #08050f;
 }
 
 :root[data-meemon-legacy][data-palette="purple-black"][data-meemon-theme="dark"] {
-  --meemon-app-bg: #100a19;
-  --meemon-app-surface: #1e142b;
-  --meemon-app-raised: #2d1d40;
+  --meemon-app-bg: #08050f;
+  --meemon-app-surface: #170e23;
+  --meemon-app-raised: #241635;
   --meemon-app-accent: #c9a8ef;
   --meemon-app-accent-ink: #241530;
   --meemon-app-star: #e2c8ff;
+  --meemon-app-sky: radial-gradient(ellipse at 50% -12%, rgb(89 46 140 / 16%), transparent 36rem);
 }
 
 :root[data-meemon-legacy][data-palette="purple-black"][data-meemon-theme="light"] {
@@ -51,25 +53,26 @@
 }
 
 :root[data-meemon-legacy][data-palette="purple-orange"] {
-  --meemon-app-swatch: #ffb283;
+  --meemon-app-swatch: #f37021;
+  --meemon-app-sky: radial-gradient(ellipse at 94% 5%, rgb(243 112 33 / 9%), transparent 29rem);
 }
 
 :root[data-meemon-legacy][data-palette="purple-orange"]:not([data-meemon-theme="light"]) {
   --meemon-app-bg: #19101f;
   --meemon-app-surface: #24182e;
   --meemon-app-raised: #35243f;
-  --meemon-app-accent: #ffb283;
+  --meemon-app-accent: #f37021;
   --meemon-app-accent-ink: #2d190f;
-  --meemon-app-star: #ffb283;
+  --meemon-app-star: #f37021;
 }
 
 :root[data-meemon-legacy][data-palette="purple-orange"][data-meemon-theme="light"] {
   --meemon-app-bg: #fbf2f7;
   --meemon-app-surface: #fffaf8;
   --meemon-app-raised: #f4e8ee;
-  --meemon-app-accent: #8e3817;
+  --meemon-app-accent: #a23c00;
   --meemon-app-accent-ink: #fffaf8;
-  --meemon-app-star: #b35433;
+  --meemon-app-star: #a23c00;
 }
 
 :root[data-meemon-legacy][data-palette="purple-white"] {
@@ -109,7 +112,7 @@
 
 :root[data-meemon-legacy] body {
   isolation: isolate;
-  background: var(--meemon-app-bg) !important;
+  background: var(--meemon-app-sky, none) var(--meemon-app-bg) !important;
   color: var(--meemon-app-text) !important;
 }
 
@@ -192,45 +195,11 @@
 .meemon-app-theme[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 .meemon-app-theme-panel {
-  display: grid;
-  gap: 10px;
   margin-top: 8px;
   padding: 12px;
   border: 1px solid var(--meemon-app-line);
   border-radius: 14px;
   background: var(--meemon-app-surface);
-}
-
-.meemon-app-theme-panel fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.meemon-app-theme-panel legend { margin-block-end: 4px; color: var(--meemon-app-muted); }
-.meemon-app-theme-choices { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-
-.meemon-app-theme-choices label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  color: var(--meemon-app-text);
-  cursor: pointer;
-}
-
-.meemon-app-theme-choices label:hover,
-.meemon-app-theme-choices label:has(input:checked) {
-  background: var(--meemon-app-raised);
-  border-color: var(--meemon-app-line);
-}
-
-:root[data-meemon-legacy] .meemon-app-theme-choices input[type="radio"] {
-  appearance: auto;
-  width: 16px;
-  height: 16px;
-  flex: none;
-  margin: 0;
-  padding: 0;
-  accent-color: var(--meemon-app-accent);
 }
 
 :root[data-meemon-legacy] .meemon-app-theme > summary:focus-visible {

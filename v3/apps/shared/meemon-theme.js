@@ -55,7 +55,7 @@
   summary.textContent = "ธีม";
   settings.appendChild(summary);
   const panel = document.createElement("div");
-  panel.className = "meemon-app-theme-panel";
+  panel.className = "meemon-app-theme-panel theme-picker-panel";
   settings.appendChild(panel);
 
   function addGroup(title, key, options, current, select) {
@@ -64,10 +64,13 @@
     legend.textContent = title;
     group.appendChild(legend);
     const choices = document.createElement("div");
-    choices.className = "meemon-app-theme-choices";
+    const isPalette = key === paletteKey;
+    choices.className = isPalette ? "theme-picker-options theme-picker-pairs" : "theme-picker-options";
     group.appendChild(choices);
     for (const [value, text] of Object.entries(options)) {
       const label = document.createElement("label");
+      label.className = "theme-choice";
+      label.dataset[isPalette ? "paletteOption" : "appearanceOption"] = value;
       const control = document.createElement("input");
       control.type = "radio";
       control.name = key;
@@ -83,7 +86,19 @@
           // The current page still updates in webviews without storage.
         }
       });
-      label.append(control, document.createTextNode(text));
+      const surface = document.createElement("span");
+      surface.className = "theme-choice-surface";
+      const mark = document.createElement("span");
+      mark.className = "theme-choice-mark";
+      mark.setAttribute("aria-hidden", "true");
+      const caption = document.createElement("span");
+      caption.className = "theme-choice-label";
+      caption.textContent = text;
+      const check = document.createElement("span");
+      check.className = "theme-choice-check";
+      check.setAttribute("aria-hidden", "true");
+      surface.append(mark, caption, check);
+      label.append(control, surface);
       choices.appendChild(label);
     }
     panel.appendChild(group);
