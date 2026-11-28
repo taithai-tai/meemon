@@ -245,3 +245,18 @@
     forced-color-adjust: none;
   }
 }
+
+.meemon-language-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: 600 .8125rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}

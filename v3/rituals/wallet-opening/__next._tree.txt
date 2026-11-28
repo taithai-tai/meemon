@@ -6,4 +6,4 @@
 :HL["/v3/apps/shared/media-frames.css","style"]
 :HL["/v3/apps/shared/motion.css","style"]
 :HL["/v3/apps/shared/app-launch.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"rituals","param":null,"prefetchHints":0,"slots":{"children":{"name":"wallet-opening","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"q1MRyiezRkPSpW04QzWbX"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"rituals","param":null,"prefetchHints":0,"slots":{"children":{"name":"wallet-opening","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}}}},"staleTime":300,"buildId":"XQ8bHlDaOAnEM67V3_DyM"}

@@ -6,9 +6,8 @@
 :HL["/v3/apps/shared/media-frames.css","style"]
 :HL["/v3/apps/shared/motion.css","style"]
 :HL["/v3/apps/shared/app-launch.css","style"]
-:HL["/v3/assets/app-icons/incense.png","image"]
 :HL["/v3/assets/app-icons/wallet-opening.png","image"]
 :HL["/v3/assets/app-icons/wallet-guide.png","image"]
 :HL["/v3/assets/app-icons/horse.png","image"]
 :HL["/v3/assets/app-icons/thai-enamel/raised/wallpaper.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"rituals","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"q1MRyiezRkPSpW04QzWbX"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"rituals","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"XQ8bHlDaOAnEM67V3_DyM"}

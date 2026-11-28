@@ -284,16 +284,18 @@
             renderGrid();
         };
 
+        function renderCurrentDate(today = new Date()) {
+            const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'th-TH';
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('home-date-display').textContent = today.toLocaleDateString(locale, options);
+        }
+        window.addEventListener('meemonlanguagechange', () => renderCurrentDate());
+
         // --- REAL TIME CALCULATION ---
         function initDateAndMoon() {
             const today = new Date();
-            
-            // 1. Show Today's Date in Thai
-            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
-            const thaiDate = today.toLocaleDateString('th-TH', options);
-            document.getElementById('home-date-display').innerText = thaiDate;
+            renderCurrentDate(today);
 
-            // 2. Calculate Moon Phase
             currentMoonPhase = calculateMoonPhase(today);
             
             // Update UI

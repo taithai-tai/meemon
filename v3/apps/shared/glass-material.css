@@ -16,6 +16,17 @@
   --glass-panel-shadow: var(--glass-surface-shadow);
 }
 
+/* Controls without an existing radius use the same rounded geometry as the glass panels. */
+:where(.site-shell, html[data-meemon-legacy]) :where(button, summary, [role="button"], .button, .primary-button, .btn,
+  select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="color"])) {
+  border-radius: 12px;
+}
+
+:where(.site-shell, html[data-meemon-legacy]) :where(dialog, [role="dialog"], .modal-content,
+  .glass-panel, .mystic-panel, .result-frame, .result-card) {
+  border-radius: 16px;
+}
+
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in srgb, black, white)) {
   :root {
     --glass-control-opacity: 43%;

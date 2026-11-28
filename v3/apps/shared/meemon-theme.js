@@ -3,12 +3,12 @@
   if (!path.startsWith("/v3/apps/")) return;
 
   const root = document.documentElement;
-  const preferenceKey = "meemon:v3:theme";
   const paletteKey = "meemon:v3:palette";
   const defaultPalette = "purple-orange";
-  const appearanceOptions = { system: "ตามระบบ", light: "สว่าง", dark: "มืด" };
+  const languageKey = "meemon:v3:language";
   const paletteOptions = { "purple-black": "ม่วง–ดำ", "purple-gold": "ม่วง–เหลือง", "purple-orange": "ม่วง–ส้ม", "purple-white": "ม่วง–ขาว" };
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const languages = { th: "ไทย", en: "English" };
+  const englishPalettes = { "purple-black": "Purple–Black", "purple-gold": "Purple–Gold", "purple-orange": "Purple–Orange", "purple-white": "Purple–White" };
   const standaloneApps = [
     ["/color2026/", "calendar"],
     ["/how%20to/", "guide"],
@@ -34,19 +34,12 @@
     }
   }
 
-  let appearance = readPreference(preferenceKey, appearanceOptions, "dark");
   let palette = readPreference(paletteKey, paletteOptions, defaultPalette);
-  function applyTheme() {
-    root.dataset.theme = appearance;
-    root.dataset.palette = palette;
-    root.dataset.meemonTheme = appearance !== "system"
-      ? appearance
-      : systemTheme.matches ? "dark" : "light";
-  }
-
-  applyTheme();
-  if (systemTheme.addEventListener) systemTheme.addEventListener("change", applyTheme);
-  else systemTheme.addListener?.(applyTheme);
+  let language = readPreference(languageKey, languages, "th");
+  root.dataset.theme = "dark";
+  root.dataset.meemonTheme = "dark";
+  root.dataset.palette = palette;
+  root.lang = language;
 
   if (!document.body) return;
 
@@ -59,54 +52,110 @@
   panel.className = "meemon-app-theme-panel theme-picker-panel";
   settings.appendChild(panel);
 
-  function addGroup(title, key, options, current, select) {
-    const group = document.createElement("fieldset");
-    const legend = document.createElement("legend");
-    legend.textContent = title;
-    group.appendChild(legend);
-    const choices = document.createElement("div");
-    const isPalette = key === paletteKey;
-    choices.className = isPalette ? "theme-picker-options theme-picker-pairs" : "theme-picker-options";
-    group.appendChild(choices);
-    for (const [value, text] of Object.entries(options)) {
-      const label = document.createElement("label");
-      label.className = "theme-choice";
-      label.dataset[isPalette ? "paletteOption" : "appearanceOption"] = value;
-      const control = document.createElement("input");
-      control.type = "radio";
-      control.name = key;
-      control.value = value;
-      control.checked = value === current;
-      control.addEventListener("change", () => {
-        if (!control.checked) return;
-        select(value);
-        applyTheme();
-        try {
-          localStorage.setItem(key, value);
-        } catch {
-          // The current page still updates in webviews without storage.
-        }
-      });
-      const surface = document.createElement("span");
-      surface.className = "theme-choice-surface";
-      const mark = document.createElement("span");
-      mark.className = "theme-choice-mark";
-      mark.setAttribute("aria-hidden", "true");
-      const caption = document.createElement("span");
-      caption.className = "theme-choice-label";
-      caption.textContent = text;
-      const check = document.createElement("span");
-      check.className = "theme-choice-check";
-      check.setAttribute("aria-hidden", "true");
-      surface.append(mark, caption, check);
-      label.append(control, surface);
-      choices.appendChild(label);
+  const group = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = "คู่สี";
+  const choices = document.createElement("div");
+  choices.className = "theme-picker-options theme-picker-pairs";
+  for (const [value, text] of Object.entries(paletteOptions)) {
+    const label = document.createElement("label");
+    label.className = "theme-choice";
+    label.dataset.paletteOption = value;
+    const control = document.createElement("input");
+    control.type = "radio";
+    control.name = paletteKey;
+    control.value = value;
+    control.checked = value === palette;
+    control.addEventListener("change", () => {
+      if (!control.checked) return;
+      palette = value;
+      root.dataset.palette = value;
+      try {
+        localStorage.setItem(paletteKey, value);
+      } catch {
+        // The current page still updates in webviews without storage.
+      }
+    });
+    const surface = document.createElement("span");
+    surface.className = "theme-choice-surface";
+    const mark = document.createElement("span");
+    mark.className = "theme-choice-mark";
+    mark.setAttribute("aria-hidden", "true");
+    const caption = document.createElement("span");
+    caption.className = "theme-choice-label";
+    caption.textContent = text;
+    const check = document.createElement("span");
+    check.className = "theme-choice-check";
+    check.setAttribute("aria-hidden", "true");
+    surface.append(mark, caption, check);
+    label.append(control, surface);
+    choices.appendChild(label);
+  }
+  group.append(legend, choices);
+  panel.append(group);
+
+  const languageButton = document.createElement("button");
+  languageButton.type = "button";
+  languageButton.className = "meemon-language-button meemon-app-language";
+  const controls = document.createElement("div");
+  controls.className = "meemon-app-settings";
+  controls.setAttribute("translate", "no");
+  controls.append(settings, languageButton);
+
+  let translator;
+  let languageRequest;
+  let languageRevision = 0;
+
+  function renderLanguageControls() {
+    const english = language === "en";
+    languageButton.textContent = english ? "TH" : "EN";
+    languageButton.lang = english ? "th" : "en";
+    languageButton.setAttribute("aria-label", english ? "Switch to Thai" : "เปลี่ยนเป็นภาษาอังกฤษ");
+    summary.textContent = english ? "Theme" : "ธีม";
+    legend.textContent = english ? "Color palette" : "คู่สี";
+    for (const choice of choices.children) {
+      const id = choice.dataset.paletteOption;
+      choice.querySelector(".theme-choice-label").textContent = english ? englishPalettes[id] : paletteOptions[id];
     }
-    panel.appendChild(group);
   }
 
-  addGroup("ความสว่าง", preferenceKey, appearanceOptions, appearance, (value) => { appearance = value; });
-  addGroup("คู่สี", paletteKey, paletteOptions, palette, (value) => { palette = value; });
+  window.MeemonLegacyLanguage = {
+    t: (text) => language === "en" ? translator?.translate(text) ?? text : text,
+  };
+
+  async function changeLanguage(next, save = false) {
+    const revision = ++languageRevision;
+    if (next === "en" && !translator) {
+      languageButton.disabled = true;
+      try {
+        translator = await (languageRequest ??= import("./legacy-language.js").then(async (module) => {
+          await module.loadSharedPhrases();
+          return module;
+        }));
+      } catch {
+        languageRequest = undefined;
+        next = "th";
+      }
+      if (revision !== languageRevision) return;
+    }
+
+    language = next;
+    root.lang = language;
+    languageButton.disabled = false;
+    renderLanguageControls();
+    translator?.applyLanguage(language);
+    if (save) {
+      try {
+        localStorage.setItem(languageKey, language);
+      } catch {
+        // Locale changes still work when browser storage is unavailable.
+      }
+    }
+    window.dispatchEvent(new CustomEvent("meemonlanguagechange", { detail: { language } }));
+  }
+
+  languageButton.addEventListener("click", () => changeLanguage(language === "en" ? "th" : "en", true));
+  renderLanguageControls();
 
   function dismissOutside(event) {
     if (!settings.contains(event.target)) settings.open = false;
@@ -129,15 +178,16 @@
   });
 
   function refreshSettings() {
-    appearance = readPreference(preferenceKey, appearanceOptions, "dark", appearance);
     palette = readPreference(paletteKey, paletteOptions, defaultPalette, palette);
-    applyTheme();
+    root.dataset.palette = palette;
     for (const control of panel.querySelectorAll("input")) {
-      control.checked = control.value === (control.name === preferenceKey ? appearance : palette);
+      control.checked = control.value === palette;
     }
+    const savedLanguage = readPreference(languageKey, languages, "th", language);
+    if (savedLanguage !== language) changeLanguage(savedLanguage);
   }
   window.addEventListener("storage", (event) => {
-    if (event.key === preferenceKey || event.key === paletteKey || event.key === null) refreshSettings();
+    if (event.key === languageKey || event.key === paletteKey || event.key === null) refreshSettings();
   });
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refreshSettings();
@@ -150,7 +200,7 @@
   ];
   const shell = document.querySelector("body > :is(" + stableShells.join(", ") + ")")
     || (document.body.dataset.meemonLifestyle === "card-app" ? document.getElementById("app") : null);
-  (shell || document.body).prepend(settings);
+  (shell || document.body).prepend(controls);
 
   function addAppIdentity() {
     let route = path.slice("/v3/apps".length).replace(/^\/meemon\//, "/");
@@ -271,4 +321,12 @@
     sky.appendChild(star);
   }
   document.body.appendChild(sky);
+  if (language === "en") changeLanguage(language);
+  for (const link of document.querySelectorAll("a[href]")) {
+    const destination = new URL(link.href, location.href);
+    if (destination.origin === location.origin &&
+        ["/v3/apps/app/test1.html", "/v3/rituals/incense"].includes(destination.pathname.replace(/\/$/, ""))) {
+      link.hidden = true;
+    }
+  }
 })();

@@ -14,6 +14,9 @@
   --fortune-meta: var(--meemon-app-muted, #cfc1d8);
   --fortune-gold: var(--meemon-app-accent, #d0b3f1);
   --fortune-rule: var(--meemon-app-line, #e5d4f140);
+  --tarot-detail-radius: 16px;
+  --tarot-art-radius: calc(var(--tarot-detail-radius) - 1px);
+  --tarot-detail-inset: clamp(12px, 2.2vw, 20px);
   width: min(100%, 65rem);
   margin-inline: auto;
   text-align: center;
@@ -124,7 +127,16 @@
 }
 
 .tarot-overview-copy { max-width: 65ch; }
-.tarot-restart { min-height: 44px; white-space: nowrap; }
+[data-tarot-draw] :is(.tarot-restart, .tarot-card-disclosure summary, .tarot-card-dialog button) {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--fortune-rule);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+[data-tarot-draw] :is(.tarot-restart, .tarot-card-dialog button) { appearance: none; }
+.tarot-restart { white-space: nowrap; }
 .tarot-reading-details { margin-block-start: 22px; }
 
 .tarot-results-grid {
@@ -140,9 +152,9 @@
   min-width: 0;
   align-items: start;
   gap: 12px;
-  padding: clamp(12px, 2.2vw, 20px);
+  padding: var(--tarot-detail-inset);
   border: 1px solid var(--fortune-rule);
-  border-radius: 14px;
+  border-radius: var(--tarot-detail-radius);
   background: var(--fortune-quiet);
 }
 
@@ -151,12 +163,12 @@
   display: block;
   width: min(100%, 13rem);
   min-width: 0;
-  aspect-ratio: 2 / 3;
   justify-self: center;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--fortune-rule);
-  border-radius: 9px;
+  border: 0;
+  border-radius: var(--tarot-art-radius);
+  appearance: none;
   background: transparent;
   color: inherit;
   cursor: zoom-in;
@@ -165,8 +177,7 @@
 .tarot-card-detail .tarot-art img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
 }
 
 .tarot-card-detail .tarot-art-revealing {
@@ -181,7 +192,19 @@
   pointer-events: none;
 }
 
-[data-tarot-draw="1"] .tarot-art { width: min(100%, 18rem); }
+[data-tarot-draw="1"] .tarot-card-detail {
+  padding: 0;
+  gap: 0;
+}
+
+[data-tarot-draw="1"] .tarot-card-detail .tarot-art {
+  width: 100%;
+  align-self: start;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+[data-tarot-draw="1"] .tarot-card-meta { padding: var(--tarot-detail-inset); }
 
 [data-tarot-draw="3"] .tarot-card-detail {
   grid-template-columns: minmax(0, min(32%, 7.25rem)) minmax(0, 1fr);
@@ -192,6 +215,7 @@
 }
 
 .tarot-card-detail .tarot-art:focus-visible,
+.tarot-restart:focus-visible,
 .tarot-card-disclosure summary:focus-visible,
 .tarot-card-dialog button:focus-visible {
   outline: 2px solid var(--fortune-gold);
@@ -209,7 +233,7 @@
 .tarot-position { margin-block-end: 4px; }
 .tarot-english-name { margin-block-start: 2px; }
 .tarot-card-disclosure { margin-block-start: 8px; }
-.tarot-card-disclosure summary { width: fit-content; min-height: 44px; padding: 9px 12px; cursor: pointer; }
+.tarot-card-disclosure summary { width: fit-content; cursor: pointer; }
 .tarot-card-disclosure .tarot-card-copy { margin-block-start: 8px; }
 .tarot-results-note { margin: 18px 0 0; color: var(--fortune-meta); font-size: .875rem; line-height: 1.65; }
 
@@ -220,6 +244,11 @@
     align-items: center;
     gap: clamp(16px, 4vw, 36px);
   }
+  [data-tarot-draw="1"] .tarot-card-detail .tarot-art {
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--tarot-art-radius);
+  }
+  [data-tarot-draw="1"] .tarot-card-meta { padding-inline-start: 0; }
 }
 
 @media (min-width: 760px) {
@@ -245,7 +274,6 @@
 .tarot-card-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 10px; }
 .tarot-card-dialog header h2 { min-inline-size: 0; overflow-wrap: anywhere; }
 .tarot-card-dialog header form { flex-shrink: 0; margin: 0; }
-.tarot-card-dialog header button { min-height: 44px; }
 .tarot-card-dialog img {
   display: block;
   place-self: center;
@@ -254,7 +282,7 @@
   max-inline-size: 100%;
   max-block-size: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--tarot-art-radius);
 }
 
 @media (prefers-reduced-motion: reduce) {

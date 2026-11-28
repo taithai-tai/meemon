@@ -1,4 +1,4 @@
-const tarotPositions = {
+const tarotPositionsThai = {
   1: ["คำแนะนำหลัก"],
   3: ["แนวโน้ม", "ปัจจุบัน", "อดีต"],
   10: [
@@ -15,18 +15,80 @@ const tarotPositions = {
   ],
 };
 
-function tarotOverview(cards) {
-  if (cards.length === 1) return cards[0].guidance;
+const tarotPositionsEnglish = {
+  1: ["Key advice"],
+  3: ["What lies ahead", "Present", "Past"],
+  10: [
+    "Current situation", "Challenge", "Subconscious", "Recent past", "Goal",
+    "What comes next", "Inner self", "Surroundings", "Hopes and fears", "Overall outcome",
+  ],
+};
 
-  if (cards.length === 3) {
-    const [next, present, past] = cards;
+const tarotInstructionsEnglish = {
+  1: "Choose one card from the circle, then select Reveal reading for today's guidance.",
+  3: "Choose three cards from the circle, then select Reveal reading. The first card looks ahead, the second represents the present, and the third looks back.",
+  10: "Choose ten cards from the circle, then select Reveal reading to read the meaning of each position.",
+};
+
+function tarotIsEnglish() {
+  return document.documentElement.lang === "en";
+}
+
+function setupTarotPageLanguage(page, count, deck, buttons) {
+  const title = count === 1 ? "One-card tarot" : `${count}-card tarot`;
+  const englishLabels = {
+    ".tarot-nav-label": "Choose a spread",
+    "#tarot-title": title,
+    "#tarot-controls-note": "Use the arrow keys to move through the cards, then press Enter to select.",
+    "#shuffleBtn": "Shuffle",
+    "#cutBtn": "Cut the deck",
+    "#submitBtn": "Reveal reading",
+    "#tarot-result-heading": "Reading overview",
+    ".tarot-restart": "Draw again",
+    "#tarot-details-heading": "Card meanings",
+    ".tarot-results-note": "Use this reading as a prompt for reflection and make the choices that fit your circumstances.",
+    ".tarot-card-dialog button": "Close image",
+  };
+  const labels = Object.entries(englishLabels).map(([selector, english]) => {
+    const element = page.querySelector(selector);
+    return { element, english, thai: element.textContent };
+  });
+  const subtitle = page.querySelector(".subtitle");
+  const thaiSubtitle = Array.from(subtitle.childNodes);
+  const englishSubtitle = document.createTextNode(tarotInstructionsEnglish[count]);
+  const thaiTitle = document.title;
+
+  return function localizePage() {
+    const english = tarotIsEnglish();
+    for (const label of labels) label.element.textContent = english ? label.english : label.thai;
+    subtitle.replaceChildren(...(english ? [englishSubtitle] : thaiSubtitle));
+    document.title = english ? `Meemon | ${title}` : thaiTitle;
+    deck.setAttribute("aria-label", english ? "Tarot card circle" : "วงไพ่ทาโรต์");
+    buttons.forEach((button, index) => {
+      button.setAttribute("aria-label", english ? `Card ${index + 1}` : `ไพ่ใบที่ ${index + 1}`);
+    });
+  };
+}
+
+function tarotOverview(cards, english) {
+  const meanings = english ? cards.map(({ en }) => en) : cards;
+  if (meanings.length === 1) return meanings[0].guidance;
+
+  if (meanings.length === 3) {
+    const [next, present, past] = meanings;
+    if (english) {
+      return `Looking back, ${past.theme} may help explain your perspective today. For the present, pay attention to ${present.theme}. Looking ahead, consider how ${next.theme} could help you choose a direction.`;
+    }
     return `เมื่อมองย้อนกลับไป เรื่อง${past.theme}อาจช่วยอธิบายมุมมองของคุณในวันนี้ ปัจจุบันไพ่ชวนให้ใส่ใจ${present.theme} ส่วนระยะถัดไป ลองพิจารณาว่า${next.theme}จะช่วยให้คุณเลือกทิศทางได้อย่างไร`;
   }
 
-  const current = cards[0];
-  const obstacle = cards[1];
-  const goal = cards[4];
-  const outcome = cards[9];
+  const current = meanings[0];
+  const obstacle = meanings[1];
+  const goal = meanings[4];
+  const outcome = meanings[9];
+  if (english) {
+    return `This reading centers on ${current.theme}. Consider ${obstacle.theme} alongside it. Think about how ${goal.theme} might inform your goals, and leave room for ${outcome.theme}.`;
+  }
   return `เรื่องหลักในช่วงนี้คือ${current.theme} โดยมี${obstacle.theme}เป็นประเด็นที่ต้องพิจารณาควบคู่กัน ลองใช้${goal.theme}เป็นมุมมองประกอบการกำหนดเป้าหมาย และเปิดพื้นที่ให้กับความเป็นไปได้ในเรื่อง${outcome.theme}`;
 }
 
@@ -46,12 +108,18 @@ function setTarotImage(image, card, size) {
 
 function renderTarotResults(section, draw) {
   const cards = draw.map(({ card }) => card);
-  section.querySelector(".tarot-overview-copy").textContent = tarotOverview(cards);
-  const positions = tarotPositions[cards.length];
+  const overview = section.querySelector(".tarot-overview-copy");
   const dialog = section.querySelector(".tarot-card-dialog");
   const dialogName = dialog.querySelector("h2");
   const dialogImage = dialog.querySelector("img");
   const template = section.querySelector("template");
+  let enlargedCard;
+
+  function labelDialog(english) {
+    const name = english ? enlargedCard.name : enlargedCard.thai;
+    dialogName.textContent = name;
+    dialogImage.alt = english ? `Tarot card: ${name}` : `หน้าไพ่${name}`;
+  }
 
   const entries = draw.map((entry, index) => ({ ...entry, index }));
   if (cards.length === 3) entries.reverse();
@@ -62,28 +130,45 @@ function renderTarotResults(section, draw) {
     const image = art.querySelector("img");
     image.loading = "eager";
     setTarotImage(image, card, 480);
-    art.setAttribute("aria-label", `ดูภาพไพ่${card.thai}ขนาดใหญ่`);
     art.addEventListener("click", () => {
-      dialogName.textContent = card.thai;
+      enlargedCard = card;
+      labelDialog(tarotIsEnglish());
       setTarotImage(dialogImage, card, 960);
-      dialogImage.alt = `หน้าไพ่${card.thai}`;
       dialog.showModal();
     });
 
-    detail.querySelector(".tarot-position").textContent = cards.length === 10
-      ? `ใบที่ ${index + 1} · ${positions[index]}`
-      : positions[index];
-    detail.querySelector("h3").textContent = card.thai;
-    detail.querySelector(".tarot-english-name").textContent = card.name;
-    detail.querySelector(".tarot-card-copy").textContent = cards.length === 1
-      ? `ไพ่ใบนี้สื่อถึง${card.theme}`
-      : card.guidance;
-    detail.querySelector("summary")?.setAttribute("aria-label", `อ่านความหมายไพ่${card.thai}`);
-    return { detail, start };
+    return { detail, art, start, card, index };
   });
 
+  function localize() {
+    const english = tarotIsEnglish();
+    const positions = (english ? tarotPositionsEnglish : tarotPositionsThai)[cards.length];
+    overview.textContent = tarotOverview(cards, english);
+    for (const { detail, art, card, index } of details) {
+      const name = english ? card.name : card.thai;
+      const position = positions[index];
+      art.setAttribute("aria-label", english ? `Enlarge ${name} card` : `ดูภาพไพ่${name}ขนาดใหญ่`);
+      detail.querySelector(".tarot-position").textContent = cards.length !== 10 ? position
+        : english ? `Card ${index + 1} · ${position}` : `ใบที่ ${index + 1} · ${position}`;
+      detail.querySelector("h3").textContent = name;
+      const englishName = detail.querySelector(".tarot-english-name");
+      englishName.hidden = english;
+      englishName.textContent = card.name;
+      const meaning = english ? card.en : card;
+      detail.querySelector(".tarot-card-copy").textContent = cards.length !== 1 ? meaning.guidance
+        : english ? `This card points to ${meaning.theme}.` : `ไพ่ใบนี้สื่อถึง${meaning.theme}`;
+      const summary = detail.querySelector("summary");
+      if (summary) {
+        summary.textContent = english ? "Read meaning" : "อ่านความหมาย";
+        summary.setAttribute("aria-label", english ? `Read the meaning of ${name}` : `อ่านความหมายไพ่${name}`);
+      }
+    }
+    if (dialog.open && enlargedCard) labelDialog(english);
+  }
+
+  localize();
   section.querySelector(".tarot-results-grid").replaceChildren(...details.map(({ detail }) => detail));
-  return details;
+  return { details, localize };
 }
 
 function measureTarotBack(button, viewportOffset) {
@@ -180,11 +265,13 @@ function setupTarotReading(page, count) {
   let selected = [];
   let busy = false;
   let radius = 0;
+  let localizeReading;
 
   page.style.setProperty("--tarot-back", `url("${tarotBack}")`);
   deck.style.setProperty("--tarot-shuffle-duration", `${shuffleDuration}ms`);
   const buttons = cards.map((index) => deckControls.createCard(index, false));
   deck.replaceChildren(...buttons);
+  const localizePage = setupTarotPageLanguage(page, count, deck, buttons);
 
   function shuffleOrder() {
     for (let index = order.length - 1; index > 0; index--) {
@@ -242,7 +329,9 @@ function setupTarotReading(page, count) {
   }
 
   function updateCount() {
-    countLabel.textContent = `เลือกแล้ว ${selected.length} จาก ${count} ใบ`;
+    countLabel.textContent = tarotIsEnglish()
+      ? `Selected ${selected.length} of ${count}`
+      : `เลือกแล้ว ${selected.length} จาก ${count} ใบ`;
     submit.disabled = busy || selected.length !== count;
   }
 
@@ -262,6 +351,7 @@ function setupTarotReading(page, count) {
 
   function startAgain() {
     cancelReveal();
+    localizeReading = undefined;
     result.hidden = true;
     result.querySelector(".tarot-results-grid").replaceChildren();
     picker.hidden = false;
@@ -339,7 +429,8 @@ function setupTarotReading(page, count) {
       card: TAROT_CARDS[order[Number(button.dataset.position)]],
       start: canAnimate ? measureTarotBack(button, viewportOffset) : null,
     }));
-    const details = renderTarotResults(result, draw);
+    const { details, localize } = renderTarotResults(result, draw);
+    localizeReading = localize;
     picker.hidden = true;
     result.hidden = false;
     result.querySelector("#tarot-result-heading").focus({ preventScroll: true });
@@ -351,6 +442,7 @@ function setupTarotReading(page, count) {
   result.addEventListener("pointerdown", cancelReveal);
   result.addEventListener("keydown", cancelReveal);
   window.addEventListener("resize", cancelReveal);
+  window.addEventListener("meemonlanguagechange", updateLanguage);
   reducedMotion.addEventListener?.("change", cancelReveal);
   if (typeof ResizeObserver === "function") {
     const observer = new ResizeObserver(positionCards);
@@ -360,7 +452,15 @@ function setupTarotReading(page, count) {
     window.addEventListener("resize", positionCards);
   }
   shuffleOrder();
+  updateLanguage();
   positionCards();
+
+  function updateLanguage() {
+    cancelReveal();
+    localizePage();
+    localizeReading?.();
+    updateCount();
+  }
 }
 
 const tarotPage = document.querySelector("[data-tarot-draw]");

@@ -155,11 +155,17 @@
   animation: meemon-v3-legacy-twinkle var(--star-period) var(--star-delay) ease-in-out infinite;
 }
 
-:root[data-meemon-legacy] .meemon-app-theme {
+:root[data-meemon-legacy] .meemon-app-settings {
   box-sizing: border-box;
   align-self: stretch;
   justify-self: end;
   grid-column: 1 / -1;
+  position: relative;
+  z-index: 12;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
   width: min(100%, 23rem);
   margin: 0 0 12px auto;
   color: var(--meemon-app-text);
@@ -167,7 +173,7 @@
   text-align: start;
 }
 
-:root[data-meemon-legacy] body > .meemon-app-theme {
+:root[data-meemon-legacy] body > .meemon-app-settings {
   width: min(calc(100% - 32px), 23rem);
   margin: 12px max(16px, calc((100% - 65rem) / 2)) 12px auto;
 }
@@ -214,6 +220,10 @@
 .meemon-app-theme[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 
 .meemon-app-theme-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  width: 100%;
   margin-top: 8px;
   padding: 12px;
   border: 1px solid var(--meemon-app-line);
@@ -425,7 +435,7 @@
 }
 
 @media print {
-  :root[data-meemon-legacy] .meemon-app-theme,
+  :root[data-meemon-legacy] .meemon-app-settings,
   .meemon-v3-legacy-sky { display: none; }
   :root[data-meemon-legacy] body { background: white !important; color: black !important; }
 }
