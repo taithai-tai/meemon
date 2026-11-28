@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-12:I[42761,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default",1]
+16:I[42761,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default",1]
 :HL["/v3/_next/static/chunks/03-tq0po-7~jg.css","style"]
-:HL["/v3/_next/static/chunks/0szn24vmzv.p-.css","style"]
+:HL["/v3/_next/static/chunks/00.-lls4va8km.css","style"]
 2:T7cd,
 html[data-meemon-intro],
 html[data-meemon-intro] body {
@@ -72,11 +72,16 @@ html[data-meemon-intro] .meemon-intro-poster {
 @media (prefers-reduced-motion: reduce) {
   #meemon-home-intro[data-phase="fade"] { animation-duration: 240ms !important; }
 }
-3:T471,(function() {
+3:T5c4,(function() {
   if (location.pathname !== "/v3" && location.pathname !== "/v3/") return;
   var navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if ((navigation && navigation.type === "back_forward") ||
       (!navigation && performance.navigation && performance.navigation.type === 2)) return;
+  var isReload = navigation ? navigation.type === "reload" : performance.navigation && performance.navigation.type === 1;
+  if (document.referrer && !isReload) {
+    var previous = new URL(document.referrer);
+    if (previous.origin === location.origin && (previous.pathname === "/v3" || previous.pathname.startsWith("/v3/"))) return;
+  }
   var root = document.documentElement;
   root.dataset.meemonIntro = "boot";
   var timer = window.setTimeout(releaseBoot, 2400);
@@ -98,45 +103,138 @@ html[data-meemon-intro] .meemon-intro-poster {
     window.removeEventListener("keydown", stopBootOnEscape);
     window.removeEventListener("pagehide", releaseBoot);
   }
-})();0:{"P":null,"c":["","v3","legacy",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["legacy",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0szn24vmzv.p-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/06anc~0d-kimd.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb"]}],"$Lc"]}]]}],{"children":["$Ld",{"children":["$Le",{"children":["$Lf",{},null,false,null]},null,false,"$@10"]},null,false,"$@10"]},null,false,null],"$L11",false]],"m":"$undefined","G":["$12",["$L13","$L14"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"X6bx4v43QvU5MmKy7SdVx"}
-15:I[39029,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"HomeIntro"]
-16:I[68943,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"CartProvider"]
-17:I[64287,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"PwaRegister"]
-18:I[25045,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"AppShell"]
-19:I[76555,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-1a:I[8821,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
-1b:I[76314,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-1c:I[62484,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],""]
-22:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"ViewportBoundary"]
-24:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"MetadataBoundary"]
-25:"$Sreact.suspense"
+})();0:{"P":null,"c":["","v3","legacy",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["legacy",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00.-lls4va8km.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0.u_1699wa-u3.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/v3/_next/static/chunks/0_2~be84loaov.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf"]}],"$L10"]}]]}],{"children":["$L11",{"children":["$L12",{"children":["$L13",{},null,false,null]},null,false,"$@14"]},null,false,"$@14"]},null,false,null],"$L15",false]],"m":"$undefined","G":["$16",["$L17","$L18"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Zpjb5MI78RGSoG1T9_8oQ"}
+1a:I[39029,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"HomeIntro"]
+1b:I[68943,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"CartProvider"]
+1c:I[64287,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"PwaRegister"]
+1d:I[16271,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"RouteMotion"]
+1e:I[25045,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"AppShell"]
+1f:I[76555,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
+20:I[8821,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
+21:I[76314,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
+22:I[62484,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],""]
+23:I[25045,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"AppLaunchHeadingIcon"]
+29:I[99674,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"ViewportBoundary"]
+2b:I[99674,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"MetadataBoundary"]
+2c:"$Sreact.suspense"
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
 :HL["/v3/apps/shared/theme-picker.css","style"]
 :HL["/v3/apps/shared/media-frames.css","style"]
-4:["$","link",null,{"rel":"preload","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
-5:["$","link",null,{"rel":"stylesheet","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped.css"}]
-6:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/theme-picker.css"}]
-7:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/media-frames.css"}]
-8:["$","meta",null,{"name":"color-scheme","content":"light dark"}]
-9:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#f5f5f7"}]
-a:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#0e0a15"}]
-b:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n              try {\n                var theme = localStorage.getItem(\"meemon:v3:theme\");\n                var palette = localStorage.getItem(\"meemon:v3:palette\");\n                var root = document.documentElement;\n                if ([\"light\", \"dark\", \"system\"].includes(theme)) root.dataset.theme = theme;\n                if ([\"purple-black\", \"purple-gold\", \"purple-orange\", \"purple-white\"].includes(palette)) root.dataset.palette = palette;\n              } catch {}\n            })();"}}]
-c:["$","body",null,{"children":[["$","$L15",null,{"media":{"desktop":{"src":"/v3/assets/intro/meemon-opening.mp4","impactAt":5.466666666666667},"portrait":{"src":"/v3/assets/intro/meemon-opening-mobile.mp4","impactAt":5.466666666666667},"portraitQuery":"(max-aspect-ratio: 4/3)"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n  if (document.documentElement.dataset.meemonIntro !== \"boot\" ||\n      matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  var media = {\"desktop\":{\"src\":\"/v3/assets/intro/meemon-opening.mp4\",\"impactAt\":5.466666666666667},\"portrait\":{\"src\":\"/v3/assets/intro/meemon-opening-mobile.mp4\",\"impactAt\":5.466666666666667},\"portraitQuery\":\"(max-aspect-ratio: 4/3)\"};\n  var clip = matchMedia(media.portraitQuery).matches ? (media.portrait || media.desktop) : media.desktop;\n  var video = document.querySelector(\".meemon-intro-video\");\n  if (clip && video) video.src = clip.src;\n})();"}}],["$","div",null,{"id":"meemon-site-content","children":["$","$L16",null,{"children":[["$","$L17",null,{}],["$","$L18",null,{"children":["$","$L19",null,{"parallelRouterKey":"children","error":"$1a","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/v3/_next/static/chunks/0.1bjjl_eful_.js","async":true}]],"template":["$","$L1b",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"system-state-page","children":[["$","span",null,{"className":"system-state-icon","children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,[["$","circle",null,{"cx":"10.7","cy":"10.7","r":"6.7"}],["$","path",null,{"d":"m15.8 15.8 4.2 4.2"}]]]}]}],["$","h1",null,{"children":"ไม่พบหน้าที่คุณกำลังหา"}],["$","p",null,{"children":"ลิงก์นี้อาจถูกพิมพ์ไม่ครบ หรือหน้านั้นไม่มีอยู่ใน Meemon V3"}],["$","div",null,{"children":[["$","$L1c",null,{"className":"button button-gold","href":"/v3/","children":"กลับหน้าแรก"}],["$","$L1c",null,{"className":"button button-ghost","href":"/v3/shop","children":"เปิดร้านค้า"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}]
-d:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-e:["$","$1","c",{"children":[null,["$","$L19",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1b",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-f:["$","$1","c",{"children":[[["$","section",null,{"className":"page-hero","children":[null,["$","h1",null,{"children":"คลังแอป Meemon เวอร์ชันเดิม"}],["$","p",null,{"children":"ค้นหาทางเข้าแอปและหน้าของ Meemon จากเวอร์ชันก่อน"}],null]}],["$","section",null,{"className":"content-section","children":["$","div",null,{"className":"legacy-grid","children":[["$","section","วันเปิดกระเป๋า",{"className":"legacy-group","children":[["$","h2",null,{"children":"ปฏิทินวันเปิดกระเป๋า"}],["$","div",null,{"children":[["$","a","วันเปิดกระเป๋า/index.html",{"href":"/v3/apps/%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%9B%E0%B9%8B%E0%B8%B2/index.html","children":"เปิดปฏิทินวันมงคล"}]]}]]}],["$","section","app",{"className":"legacy-group","children":[["$","h2",null,{"children":"บัญชีและแอป Meemon"}],["$","div",null,{"children":[["$","a","app/home.html",{"href":"/v3/apps/app/home.html","children":"หน้าบัญชีของฉัน"}],["$","a","app/index.html",{"href":"/v3/apps/app/index.html","children":"หน้าแรก Meemon App"}],["$","a","app/login.html",{"href":"/v3/apps/app/login.html","children":"เข้าสู่ระบบ"}],["$","a","app/register.html",{"href":"/v3/apps/app/register.html","children":"สมัครสมาชิก"}],["$","a","app/test1.html",{"href":"/v3/apps/app/test1.html","children":"test1"}],["$","a","app/topup.html",{"href":"/v3/apps/app/topup.html","children":"สถานะการเติมเครดิต"}],["$","a","app/verify-otp.html",{"href":"/v3/apps/app/verify-otp.html","children":"ยืนยันรหัส OTP"}]]}]]}],["$","section","card",{"className":"legacy-group","children":[["$","h2",null,{"children":"วอลเปเปอร์และการ์ดมงคล"}],["$","div",null,{"children":[["$","a","card/home/index.html",{"href":"/v3/apps/card/home/index.html","children":"home"}],["$","a","card/home/meemon.html",{"href":"/v3/apps/card/home/meemon.html","children":"meemon"}],["$","a","card/home/old1.html",{"href":"/v3/apps/card/home/old1.html","children":"วอลเปเปอร์เวอร์ชันเดิม"}],["$","a","card/home/vervion/1.1/index.html",{"href":"/v3/apps/card/home/vervion/1.1/index.html","children":"1.1"}],["$","a","card/home/vervion/1.2/index.html",{"href":"/v3/apps/card/home/vervion/1.2/index.html","children":"1.2"}],["$","a","card/Wallpaper/index.html",{"href":"/v3/apps/card/Wallpaper/index.html","children":"เลือกวอลเปเปอร์"}]]}]]}],["$","section","Color2026",{"className":"legacy-group","children":[["$","h2",null,{"children":"สีมงคล 2026"}],["$","div",null,{"children":[["$","a","Color2026/Index.html",{"href":"/v3/apps/Color2026/Index.html","children":"Color2026"}]]}]]}],["$","section","Contact",{"className":"legacy-group","children":[["$","h2",null,{"children":"ช่องทางติดต่อ"}],["$","div",null,{"children":[["$","a","Contact/Contact.html",{"href":"/v3/apps/Contact/Contact.html","children":"Contact"}],["$","a","Contact/index.html",{"href":"/v3/apps/Contact/index.html","children":"Contact"}]]}]]}],["$","section","home",{"className":"legacy-group","children":[["$","h2",null,{"children":"หน้าแรกเวอร์ชันเดิม"}],["$","div",null,{"children":[["$","a","home/css/css.html",{"href":"/v3/apps/home/css/css.html","children":"css"}],["$","a","home/index.html",{"href":"/v3/apps/home/index.html","children":"home"}]]}]]}],["$","section","How to",{"className":"legacy-group","children":[["$","h2",null,{"children":"คู่มือและคาถา"}],["$","div",null,{"children":[["$","a","How to/index.html",{"href":"/v3/apps/How%20to/index.html","children":"How to"}],["$","a","How to/Index.html",{"href":"/v3/apps/How%20to/index.html","children":"How to"}]]}]]}],["$","section","lucky draw",{"className":"legacy-group","children":[["$","h2",null,{"children":"จับรางวัล"}],["$","div",null,{"children":[["$","a","lucky draw/draw.html",{"href":"/v3/apps/lucky%20draw/draw.html","children":"ทดลองสุ่มจับรางวัล"}],["$","a","lucky draw/index.html",{"href":"/v3/apps/lucky%20draw/index.html","children":"หน้าจับรางวัล"}],["$","a","lucky draw/login.html",{"href":"/v3/apps/lucky%20draw/login.html","children":"เข้าสู่ระบบ LINE"}]]}]]}],["$","section","meemon",{"className":"legacy-group","children":[["$","h2",null,{"children":"เมนูดูดวงรุ่นแรก"}],["$","div",null,{"children":[["$","a","meemon/NFCV.2/home/index.html",{"href":"/v3/apps/meemon/NFCV.2/home/token.html","children":"เปิดเมนูดูดวงรุ่นแรก"}]]}]]}],["$","section","NFCV.2",{"className":"legacy-group","children":[["$","h2",null,{"children":"ดูดวงและเสี่ยงทาย"}],"$L1d"]}],"$L1e","$L1f"]}]}]],null,"$L20"]}]
-21:[]
-10:"$W21"
-11:["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","div",null,{"hidden":true,"children":["$","$L24",null,{"children":["$","$25",null,{"name":"Next.Metadata","children":"$L26"}]}]}],null]}]
-13:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-14:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0szn24vmzv.p-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-27:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"OutletBoundary"]
-1d:["$","div",null,{"children":[["$","a","NFCV.2/home/index.html",{"href":"/v3/apps/NFCV.2/home/token.html","children":"ศูนย์รวมดูดวง"}],["$","a","NFCV.2/home/Vbata1.1.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.1","children":"Vbata1.1"}],["$","a","NFCV.2/home/Vbata1.2.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.2","children":"Vbata1.2"}],["$","a","NFCV.2/home/Vbata1.3.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.3","children":"Vbata1.3"}],["$","a","NFCV.2/home/Vbata1.4.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.4","children":"Vbata1.4"}],["$","a","NFCV.2/Lucky day/index.html",{"href":"/v3/apps/NFCV.2/Lucky%20day/index.html","children":"ดวงประจำวัน"}],["$","a","NFCV.2/number/index.html",{"href":"/v3/apps/NFCV.2/number/token.html","children":"เลขมงคล"}],["$","a","NFCV.2/Seimsee/bataV1.1.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.1.html","children":"bataV1.1"}],["$","a","NFCV.2/Seimsee/bataV1.2.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.2.html","children":"bataV1.2"}],["$","a","NFCV.2/Seimsee/bataV1.3.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.3.html","children":"bataV1.3"}],["$","a","NFCV.2/Seimsee/bataV1.4.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.4.html","children":"bataV1.4"}],["$","a","NFCV.2/Seimsee/bataV1.5.html",{"href":"/v3/apps/NFCV.2/Seimsee/token.html?preview=1.5","children":"bataV1.5"}],["$","a","NFCV.2/Seimsee/bataV3.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV3.html","children":"bataV3"}],["$","a","NFCV.2/Seimsee/index.html",{"href":"/v3/apps/NFCV.2/Seimsee/token.html","children":"เซียมซี"}],["$","a","NFCV.2/taro/10/bata1.3.html",{"href":"/v3/apps/NFCV.2/taro/10/bata1.3.html","children":"bata1.3"}],["$","a","NFCV.2/taro/10/index.html",{"href":"/v3/apps/NFCV.2/taro/10/token.html","children":"ไพ่ทาโรต์ 10 ใบ"}],["$","a","NFCV.2/taro/10/taro.html",{"href":"/v3/apps/NFCV.2/taro/10/taro.html","children":"ไพ่ทาโรต์ 10 ใบ รุ่นก่อน"}],["$","a","NFCV.2/taro/10/V.bata1.1.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.1.html","children":"V.bata1.1"}],["$","a","NFCV.2/taro/10/V.bata1.2.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.2.html","children":"V.bata1.2"}],["$","a","NFCV.2/taro/10/V.bata1.3.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.3.html","children":"V.bata1.3"}],["$","a","NFCV.2/taro/10/V.bata1.4.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.4.html","children":"V.bata1.4"}],["$","a","NFCV.2/taro/10/Vbata1.4.html",{"href":"/v3/apps/NFCV.2/taro/10/Vbata1.4.html","children":"Vbata1.4"}],["$","a","NFCV.2/taro/10/V.bata1.5.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.5.html","children":"V.bata1.5"}],["$","a","NFCV.2/taro/1/index.html",{"href":"/v3/apps/NFCV.2/taro/1/token.html","children":"ไพ่ทาโรต์ 1 ใบ"}],["$","a","NFCV.2/taro/3/index.html",{"href":"/v3/apps/NFCV.2/taro/3/token.html","children":"ไพ่ทาโรต์ 3 ใบ"}],["$","a","NFCV.2/Wood/index.html",{"href":"/v3/apps/NFCV.2/Wood/token.html","children":"ไม้เซ้งปวย"}],["$","a","NFCV.2/Wood/Vbata1.1.html",{"href":"/v3/apps/NFCV.2/Wood/Vbata1.1.html","children":"Vbata1.1"}],["$","a","NFCV.2/Wood/Vbata1.2.html",{"href":"/v3/apps/NFCV.2/Wood/Vbata1.2.html","children":"Vbata1.2"}],["$","a","NFCV.2/Wood/Vbata1.3.html",{"href":"/v3/apps/NFCV.2/Wood/Vbata1.3.html","children":"Vbata1.3"}]]}]
-1e:["$","section","openday",{"className":"legacy-group","children":[["$","h2",null,{"children":"ฤกษ์เปิดกระเป๋า"}],["$","div",null,{"children":[["$","a","openday/index.html",{"href":"/v3/apps/openday/index.html","children":"openday"}]]}]]}]
-1f:["$","section","pony",{"className":"legacy-group","children":[["$","h2",null,{"children":"คาถาอัศวินพาหนะ"}],["$","div",null,{"children":[["$","a","pony/index.html",{"href":"/v3/apps/pony/index.html","children":"pony"}]]}]]}]
-20:["$","$L27",null,{"children":["$","$25",null,{"name":"Next.MetadataOutlet","children":"$@28"}]}]
-23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-29:I[36144,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"IconMark"]
-26:[["$","title","0",{"children":"คลังแอปเดิม | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L29","13",{}]]
-28:null
+:HL["/v3/apps/shared/motion.css","style"]
+:HL["/v3/apps/shared/app-launch.css","style"]
+19:Taea,(function () {
+  const storageKey = "meemon:v3:app-launch";
+  const root = document.documentElement;
+  const aliases = {
+    "/v3/wallpapers": "/v3/apps/card/wallpaper",
+    "/v3/fortune/seimsee": "/v3/apps/nfcv.2/seimsee",
+    "/v3/fortune/jiaobei": "/v3/apps/nfcv.2/wood",
+    "/v3/fortune/lucky-number": "/v3/apps/nfcv.2/number",
+    "/v3/fortune/daily": "/v3/apps/nfcv.2/lucky day",
+    "/v3/fortune/colors-2026": "/v3/apps/color2026",
+    "/v3/rituals/wallet-opening": "/v3/apps/openday",
+    "/v3/rituals/horse-chant": "/v3/apps/pony",
+    "/v3/rituals/incense": "/v3/apps/app/test1.html",
+    "/v3/rituals/wallet-guide": "/v3/apps/how to",
+    "/v3/contact": "/v3/apps/contact",
+  };
+
+  function routeKey(pathname) {
+    try {
+      const key = decodeURIComponent(pathname).toLowerCase().replace(/\/$/, "")
+        .replace(/\/(?:index|token)\.html$/, "");
+      return aliases[key] || key;
+    } catch {
+      return "";
+    }
+  }
+
+  function iconPath(value) {
+    try {
+      const url = new URL(value, location.href);
+      const allowed = /^\/v3\/(?:assets\/app-icons\/|apps\/nfcv\.2\/pictures\/)[a-z0-9_./-]+\.(?:webp|png|svg)$/i;
+      return url.origin === location.origin && allowed.test(url.pathname) ? url.pathname : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function peek() {
+    try {
+      const entry = JSON.parse(sessionStorage.getItem(storageKey));
+      const age = Date.now() - entry?.issued;
+      if (!entry || !(age >= 0 && age < 6500) ||
+          !entry.route?.startsWith("/v3/") || !iconPath(entry.icon) ||
+          typeof entry.label !== "string" || !entry.label.trim() || entry.label.length > 96) return null;
+      return entry;
+    } catch {
+      return null;
+    }
+  }
+
+  function read(pathname = location.pathname) {
+    const entry = peek();
+    return entry?.route === routeKey(pathname) ? entry : null;
+  }
+
+  function clearCover() {
+    delete root.dataset.meemonAppLaunch;
+    delete root.dataset.meemonLaunchLabel;
+    root.style.removeProperty("--meemon-launch-image");
+  }
+
+  function forget() {
+    try { sessionStorage.removeItem(storageKey); } catch {}
+  }
+
+  function store(entry) {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(entry)); } catch {}
+  }
+
+  window.MeemonAppGate = { read, peek, store, forget, clearCover, routeKey, iconPath };
+  const entry = read();
+  if (!entry) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    forget();
+    return;
+  }
+
+  root.dataset.meemonAppLaunch = "boot";
+  root.dataset.meemonLaunchLabel = entry.label;
+  root.style.setProperty("--meemon-launch-image", `url("${entry.icon}")`);
+  window.setTimeout(() => {
+    if (root.dataset.meemonAppLaunch === "boot") clearCover();
+  }, 1550);
+  window.addEventListener("pagehide", clearCover, { once: true });
+})();
+4:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$19"}}]
+5:["$","script",null,{"defer":true,"src":"/v3/apps/shared/app-launch.js"}]
+6:["$","link",null,{"rel":"preload","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
+7:["$","link",null,{"rel":"stylesheet","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped.css"}]
+8:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/theme-picker.css"}]
+9:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/media-frames.css"}]
+a:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/motion.css"}]
+b:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/app-launch.css"}]
+c:["$","meta",null,{"name":"color-scheme","content":"light dark"}]
+d:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#f5f5f7"}]
+e:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#0e0a15"}]
+f:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n              try {\n                var theme = localStorage.getItem(\"meemon:v3:theme\");\n                var palette = localStorage.getItem(\"meemon:v3:palette\");\n                var root = document.documentElement;\n                if ([\"light\", \"dark\", \"system\"].includes(theme)) root.dataset.theme = theme;\n                if ([\"purple-black\", \"purple-gold\", \"purple-orange\", \"purple-white\"].includes(palette)) root.dataset.palette = palette;\n              } catch {}\n            })();"}}]
+10:["$","body",null,{"children":[["$","$L1a",null,{"media":{"desktop":{"src":"/v3/assets/intro/meemon-opening.mp4","impactAt":5.466666666666667},"portrait":{"src":"/v3/assets/intro/meemon-opening-mobile.mp4","impactAt":5.466666666666667},"portraitQuery":"(max-aspect-ratio: 4/3)"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n  if (document.documentElement.dataset.meemonIntro !== \"boot\" ||\n      matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  var media = {\"desktop\":{\"src\":\"/v3/assets/intro/meemon-opening.mp4\",\"impactAt\":5.466666666666667},\"portrait\":{\"src\":\"/v3/assets/intro/meemon-opening-mobile.mp4\",\"impactAt\":5.466666666666667},\"portraitQuery\":\"(max-aspect-ratio: 4/3)\"};\n  var clip = matchMedia(media.portraitQuery).matches ? (media.portrait || media.desktop) : media.desktop;\n  var video = document.querySelector(\".meemon-intro-video\");\n  if (clip && video) video.src = clip.src;\n})();"}}],["$","div",null,{"id":"meemon-site-content","children":["$","$L1b",null,{"children":[["$","$L1c",null,{}],["$","$L1d",null,{}],["$","$L1e",null,{"children":["$","$L1f",null,{"parallelRouterKey":"children","error":"$20","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/v3/_next/static/chunks/0.1bjjl_eful_.js","async":true}]],"template":["$","$L21",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"system-state-page","children":[["$","span",null,{"className":"system-state-icon","children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,[["$","circle",null,{"cx":"10.7","cy":"10.7","r":"6.7"}],["$","path",null,{"d":"m15.8 15.8 4.2 4.2"}]]]}]}],["$","h1",null,{"children":"ไม่พบหน้าที่คุณกำลังหา"}],["$","p",null,{"children":"ลิงก์นี้อาจถูกพิมพ์ไม่ครบ หรือหน้านั้นไม่มีอยู่ใน Meemon V3"}],["$","div",null,{"children":[["$","$L22",null,{"className":"button button-gold","href":"/v3/","children":"กลับหน้าแรก"}],["$","$L22",null,{"className":"button button-ghost","href":"/v3/shop","children":"เปิดร้านค้า"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}]
+11:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L21",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+12:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L21",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+13:["$","$1","c",{"children":[[["$","section",null,{"className":"page-hero","children":[["$","$L23",null,{}],null,["$","h1",null,{"children":"คลังแอป Meemon เวอร์ชันเดิม"}],["$","p",null,{"children":"ค้นหาทางเข้าแอปและหน้าของ Meemon จากเวอร์ชันก่อน"}],null]}],["$","section",null,{"className":"content-section","children":["$","div",null,{"className":"legacy-grid","children":[["$","section","วันเปิดกระเป๋า",{"className":"legacy-group","children":[["$","h2",null,{"children":"ปฏิทินวันเปิดกระเป๋า"}],["$","div",null,{"children":[["$","a","วันเปิดกระเป๋า/index.html",{"href":"/v3/apps/%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%9B%E0%B9%8B%E0%B8%B2/index.html","children":"เปิดปฏิทินวันมงคล"}]]}]]}],["$","section","app",{"className":"legacy-group","children":[["$","h2",null,{"children":"บัญชีและแอป Meemon"}],["$","div",null,{"children":[["$","a","app/home.html",{"href":"/v3/apps/app/home.html","children":"หน้าบัญชีของฉัน"}],["$","a","app/index.html",{"href":"/v3/apps/app/index.html","children":"หน้าแรก Meemon App"}],["$","a","app/login.html",{"href":"/v3/apps/app/login.html","children":"เข้าสู่ระบบ"}],["$","a","app/register.html",{"href":"/v3/apps/app/register.html","children":"สมัครสมาชิก"}],["$","a","app/test1.html",{"href":"/v3/apps/app/test1.html","children":"test1"}],["$","a","app/topup.html",{"href":"/v3/apps/app/topup.html","children":"สถานะการเติมเครดิต"}],["$","a","app/verify-otp.html",{"href":"/v3/apps/app/verify-otp.html","children":"ยืนยันรหัส OTP"}]]}]]}],["$","section","card",{"className":"legacy-group","children":[["$","h2",null,{"children":"วอลเปเปอร์และการ์ดมงคล"}],["$","div",null,{"children":[["$","a","card/home/index.html",{"href":"/v3/apps/card/home/index.html","children":"home"}],["$","a","card/home/meemon.html",{"href":"/v3/apps/card/home/meemon.html","children":"meemon"}],["$","a","card/home/old1.html",{"href":"/v3/apps/card/home/old1.html","children":"วอลเปเปอร์เวอร์ชันเดิม"}],["$","a","card/home/vervion/1.1/index.html",{"href":"/v3/apps/card/home/vervion/1.1/index.html","children":"1.1"}],["$","a","card/home/vervion/1.2/index.html",{"href":"/v3/apps/card/home/vervion/1.2/index.html","children":"1.2"}],["$","a","card/Wallpaper/index.html",{"href":"/v3/apps/card/Wallpaper/index.html","children":"เลือกวอลเปเปอร์"}]]}]]}],["$","section","Color2026",{"className":"legacy-group","children":[["$","h2",null,{"children":"สีมงคล 2026"}],["$","div",null,{"children":[["$","a","Color2026/Index.html",{"href":"/v3/apps/Color2026/Index.html","children":"Color2026"}]]}]]}],["$","section","Contact",{"className":"legacy-group","children":[["$","h2",null,{"children":"ช่องทางติดต่อ"}],["$","div",null,{"children":[["$","a","Contact/Contact.html",{"href":"/v3/apps/Contact/Contact.html","children":"Contact"}],["$","a","Contact/index.html",{"href":"/v3/apps/Contact/index.html","children":"Contact"}]]}]]}],["$","section","home",{"className":"legacy-group","children":[["$","h2",null,{"children":"หน้าแรกเวอร์ชันเดิม"}],["$","div",null,{"children":[["$","a","home/css/css.html",{"href":"/v3/apps/home/css/css.html","children":"css"}],["$","a","home/index.html",{"href":"/v3/apps/home/index.html","children":"home"}]]}]]}],["$","section","How to",{"className":"legacy-group","children":[["$","h2",null,{"children":"คู่มือและคาถา"}],["$","div",null,{"children":[["$","a","How to/index.html",{"href":"/v3/apps/How%20to/index.html","children":"How to"}],["$","a","How to/Index.html",{"href":"/v3/apps/How%20to/index.html","children":"How to"}]]}]]}],["$","section","lucky draw",{"className":"legacy-group","children":[["$","h2",null,{"children":"จับรางวัล"}],["$","div",null,{"children":[["$","a","lucky draw/draw.html",{"href":"/v3/apps/lucky%20draw/draw.html","children":"ทดลองสุ่มจับรางวัล"}],["$","a","lucky draw/index.html",{"href":"/v3/apps/lucky%20draw/index.html","children":"หน้าจับรางวัล"}],["$","a","lucky draw/login.html",{"href":"/v3/apps/lucky%20draw/login.html","children":"เข้าสู่ระบบ LINE"}]]}]]}],["$","section","meemon",{"className":"legacy-group","children":[["$","h2",null,{"children":"เมนูดูดวงรุ่นแรก"}],["$","div",null,{"children":[["$","a","meemon/NFCV.2/home/index.html",{"href":"/v3/apps/meemon/NFCV.2/home/token.html","children":"เปิดเมนูดูดวงรุ่นแรก"}]]}]]}],["$","section","NFCV.2",{"className":"legacy-group","children":[["$","h2",null,{"children":"ดูดวงและเสี่ยงทาย"}],"$L24"]}],"$L25","$L26"]}]}]],null,"$L27"]}]
+28:[]
+14:"$W28"
+15:["$","$1","h",{"children":[null,["$","$L29",null,{"children":"$L2a"}],["$","div",null,{"hidden":true,"children":["$","$L2b",null,{"children":["$","$2c",null,{"name":"Next.Metadata","children":"$L2d"}]}]}],null]}]
+17:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+18:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00.-lls4va8km.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+2e:I[99674,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"OutletBoundary"]
+24:["$","div",null,{"children":[["$","a","NFCV.2/home/index.html",{"href":"/v3/apps/NFCV.2/home/token.html","children":"ศูนย์รวมดูดวง"}],["$","a","NFCV.2/home/Vbata1.1.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.1","children":"Vbata1.1"}],["$","a","NFCV.2/home/Vbata1.2.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.2","children":"Vbata1.2"}],["$","a","NFCV.2/home/Vbata1.3.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.3","children":"Vbata1.3"}],["$","a","NFCV.2/home/Vbata1.4.html",{"href":"/v3/apps/NFCV.2/home/token.html?preview=1.4","children":"Vbata1.4"}],["$","a","NFCV.2/Lucky day/index.html",{"href":"/v3/apps/NFCV.2/Lucky%20day/index.html","children":"ดวงประจำวัน"}],["$","a","NFCV.2/number/index.html",{"href":"/v3/apps/NFCV.2/number/token.html","children":"เลขมงคล"}],["$","a","NFCV.2/Seimsee/bataV1.1.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.1.html","children":"bataV1.1"}],["$","a","NFCV.2/Seimsee/bataV1.2.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.2.html","children":"bataV1.2"}],["$","a","NFCV.2/Seimsee/bataV1.3.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.3.html","children":"bataV1.3"}],["$","a","NFCV.2/Seimsee/bataV1.4.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV1.4.html","children":"bataV1.4"}],["$","a","NFCV.2/Seimsee/bataV1.5.html",{"href":"/v3/apps/NFCV.2/Seimsee/token.html?preview=1.5","children":"bataV1.5"}],["$","a","NFCV.2/Seimsee/bataV3.html",{"href":"/v3/apps/NFCV.2/Seimsee/bataV3.html","children":"bataV3"}],["$","a","NFCV.2/Seimsee/index.html",{"href":"/v3/apps/NFCV.2/Seimsee/token.html","children":"เซียมซี"}],["$","a","NFCV.2/taro/10/bata1.3.html",{"href":"/v3/apps/NFCV.2/taro/10/bata1.3.html","children":"bata1.3"}],["$","a","NFCV.2/taro/10/index.html",{"href":"/v3/apps/NFCV.2/taro/10/token.html","children":"ไพ่ทาโรต์ 10 ใบ"}],["$","a","NFCV.2/taro/10/taro.html",{"href":"/v3/apps/NFCV.2/taro/10/taro.html","children":"ไพ่ทาโรต์ 10 ใบ รุ่นก่อน"}],["$","a","NFCV.2/taro/10/V.bata1.1.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.1.html","children":"V.bata1.1"}],["$","a","NFCV.2/taro/10/V.bata1.2.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.2.html","children":"V.bata1.2"}],["$","a","NFCV.2/taro/10/V.bata1.3.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.3.html","children":"V.bata1.3"}],["$","a","NFCV.2/taro/10/V.bata1.4.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.4.html","children":"V.bata1.4"}],["$","a","NFCV.2/taro/10/Vbata1.4.html",{"href":"/v3/apps/NFCV.2/taro/10/Vbata1.4.html","children":"Vbata1.4"}],["$","a","NFCV.2/taro/10/V.bata1.5.html",{"href":"/v3/apps/NFCV.2/taro/10/V.bata1.5.html","children":"V.bata1.5"}],["$","a","NFCV.2/taro/1/index.html",{"href":"/v3/apps/NFCV.2/taro/1/token.html","children":"ไพ่ทาโรต์ 1 ใบ"}],["$","a","NFCV.2/taro/3/index.html",{"href":"/v3/apps/NFCV.2/taro/3/token.html","children":"ไพ่ทาโรต์ 3 ใบ"}],["$","a","NFCV.2/Wood/index.html",{"href":"/v3/apps/NFCV.2/Wood/token.html","children":"ไม้เซ้งปวย"}],["$","a","NFCV.2/Wood/Vbata1.1.html",{"href":"/v3/apps/NFCV.2/Wood/Vbata1.1.html","children":"Vbata1.1"}],["$","a","NFCV.2/Wood/Vbata1.2.html",{"href":"/v3/apps/NFCV.2/Wood/Vbata1.2.html","children":"Vbata1.2"}],["$","a","NFCV.2/Wood/Vbata1.3.html",{"href":"/v3/apps/NFCV.2/Wood/Vbata1.3.html","children":"Vbata1.3"}]]}]
+25:["$","section","openday",{"className":"legacy-group","children":[["$","h2",null,{"children":"ฤกษ์เปิดกระเป๋า"}],["$","div",null,{"children":[["$","a","openday/index.html",{"href":"/v3/apps/openday/index.html","children":"openday"}]]}]]}]
+26:["$","section","pony",{"className":"legacy-group","children":[["$","h2",null,{"children":"คาถาอัศวินพาหนะ"}],["$","div",null,{"children":[["$","a","pony/index.html",{"href":"/v3/apps/pony/index.html","children":"pony"}]]}]]}]
+27:["$","$L2e",null,{"children":["$","$2c",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+2a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+30:I[36144,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"IconMark"]
+2d:[["$","title","0",{"children":"คลังแอปเดิม | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L30","13",{}]]
+2f:null

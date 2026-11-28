@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-2:I[76555,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-3:I[76314,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
+2:I[76555,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
+3:I[76314,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
 4:[]
-0:{"rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W4","buildId":"X6bx4v43QvU5MmKy7SdVx"}
+0:{"rsc":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"isPartial":false,"staleTime":300,"varyParams":"$W4","buildId":"Zpjb5MI78RGSoG1T9_8oQ"}

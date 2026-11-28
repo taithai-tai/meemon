@@ -1,0 +1,148 @@
+@keyframes legacy-panel-enter {
+  from { opacity: .42; translate: 0 .75rem; }
+}
+
+@keyframes legacy-result-enter {
+  from { opacity: 0; translate: 0 .625rem; }
+}
+
+@keyframes legacy-art-reveal {
+  from { opacity: .48; scale: .96; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Content enters without moving fixed navigation or its containing blocks. */
+  :root[data-meemon-legacy] :is(
+    .meemon-utility-panel > :is(h1, p, .meemon-utility-actions),
+    .v3-auth-card > :is(.v3-auth-heading, .v3-auth-field, .v3-auth-actions, .v3-auth-primary),
+    .v3-account-hub > :is(h1, .v3-account-profile, .v3-account-wallet, .v3-account-menu),
+    .v3-line-card > :is(.v3-line-brand, .v3-line-actions),
+    .v3-guide-heading, .v3-guide-intro, .v3-guide-steps > .glass-panel,
+    .v3-contact-shell > :is(header, .v3-contact-list),
+    .archive-linked-panel:not([hidden]),
+    [data-meemon-lifestyle="wallpapers"] > header,
+    [data-meemon-lifestyle="wallpapers"] .v3-wallpaper-card,
+    [data-meemon-lifestyle="wallet-day"] :is(#landingPage, #mainApp):not(.hidden),
+    [data-v3-screen="incense"] .view-section.active > :is(header, .glass-panel, h1, h2, form),
+    [data-v3-screen="shop-legacy"] .view.active :is(
+      .banner-section, .categories-section, .page-back-header, .search-results-header,
+      .product-detail-gallery, .product-detail-info, .products-grid > :nth-child(-n+4),
+      .cart-item:nth-child(-n+4), .checkout-section, .order-card:nth-child(-n+4), .profile-header-card
+    )
+  ),
+  :root:is([data-meemon-legacy="fortune-home"], [data-meemon-legacy="number"], [data-meemon-legacy="seimsee"], [data-meemon-legacy="wood"]) :is(
+    .hero-card, .app > header, .app > .card > .header, .app-inner > .header
+  ) {
+    animation: legacy-panel-enter var(--meemon-panel-time, 360ms) var(--meemon-reveal-ease, ease-out)
+      var(--legacy-enter-delay, 0ms) backwards;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .meemon-utility-panel > p, .v3-auth-card > .v3-auth-field,
+    .v3-line-actions, .v3-guide-intro,
+    [data-meemon-lifestyle="wallpapers"] .v3-wallpaper-card:nth-child(even),
+    .v3-guide-steps > .glass-panel:nth-child(2),
+    [data-v3-screen="shop-legacy"] .view.active .products-grid > :nth-child(2)
+  ) {
+    --legacy-enter-delay: 36ms;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .meemon-utility-actions, .v3-auth-card > .v3-auth-field + .v3-auth-field,
+    .v3-guide-steps > .glass-panel:nth-child(3),
+    [data-v3-screen="shop-legacy"] .view.active .products-grid > :nth-child(3)
+  ) {
+    --legacy-enter-delay: 72ms;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .v3-auth-card > .v3-auth-primary,
+    [data-v3-screen="shop-legacy"] .view.active .products-grid > :nth-child(4)
+  ) {
+    --legacy-enter-delay: 108ms;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .meemon-app-theme[open] > .meemon-app-theme-panel,
+    [data-meemon-lifestyle="card-app"] .view.active,
+    [data-fortune-calendar], [data-fortune-palette], #screen-horoscope:not(.hidden),
+    .modal-backdrop.show > .modal,
+    [data-v3-screen="shop-legacy"] .modal.show > .modal-content
+  ) {
+    animation: legacy-panel-enter var(--meemon-panel-time, 360ms) var(--meemon-reveal-ease, ease-out) backwards;
+  }
+
+  /* Results reveal only when their existing app state exposes them. */
+  :root[data-meemon-legacy] :is(
+    .mu-oracle-reading:has([data-mu-oracle-name]:not([hidden])) .mu-oracle-copy,
+    [data-meemon-lifestyle="wallet-day"] #resultCard.fade-in,
+    .archive-linked-panel .wallet-result:not([hidden]),
+    #screen-horoscope #result-card:not(.hidden),
+    [data-v3-screen="incense"] #result-controls:not(.hidden),
+    [data-v3-screen="shop-legacy"] .view.active :is(.payment-success, .payment-status)
+  ) {
+    animation: legacy-result-enter var(--meemon-reveal-time, 460ms) var(--meemon-reveal-ease, ease-out) backwards;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .mu-oracle-reading:has([data-mu-oracle-name]:not([hidden])) .mu-oracle-face img,
+    #product-modal.active .v3-wallpaper-modal-image img
+  ) {
+    animation: legacy-art-reveal var(--meemon-reveal-time, 460ms) var(--meemon-reveal-ease, ease-out) backwards;
+  }
+
+  :root[data-meemon-legacy] #product-modal.active .v3-wallpaper-modal-copy {
+    animation: legacy-result-enter var(--meemon-reveal-time, 460ms) var(--meemon-reveal-ease, ease-out) 45ms backwards;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .meemon-app-theme > summary, .theme-choice-surface,
+    .v3-wallpaper-open, .v3-horse-choice, .archive-linked-choice, .archive-linked-primary,
+    .fortune-navigation, .v3-auth-primary, .v3-auth-secondary, .v3-line-actions button,
+    .meemon-utility-actions > a, .contact-item, .draw-btn, .icon-button, .back-btn,
+    #day-buttons > button, [data-fortune-days] button, #go, #play-btn, #modal-download-btn,
+    [data-meemon-lifestyle="card-app"] :is(.menu-card, .btn-arcane, .day-card-btn),
+    [data-v3-screen="shop-legacy"] :is(.nav-item, .category-icon, .btn, .product-card),
+    [data-v3-screen="incense"] :is(.btn-gold, .btn-outline)
+  ):where(:not(:disabled, [aria-disabled="true"])) {
+    transition: color var(--meemon-press-time, 150ms), background-color var(--meemon-press-time, 150ms),
+      border-color var(--meemon-press-time, 150ms), box-shadow var(--meemon-press-time, 150ms),
+      translate var(--meemon-press-time, 150ms) var(--meemon-press-ease, ease-out);
+  }
+
+  :root[data-meemon-legacy] :is(
+    .meemon-app-theme > summary, .v3-wallpaper-open, .v3-horse-choice,
+    .fortune-navigation, .archive-linked-choice, .archive-linked-primary,
+    .v3-auth-primary, .v3-auth-secondary, .v3-line-actions button,
+    .meemon-utility-actions > a, .contact-item, .draw-btn, .icon-button, .back-btn,
+    #day-buttons > button, [data-fortune-days] button, #go, #play-btn, #modal-download-btn,
+    [data-meemon-lifestyle="card-app"] :is(.menu-card, .btn-arcane, .day-card-btn),
+    [data-v3-screen="shop-legacy"] :is(.nav-item, .category-icon, .btn, .product-card),
+    [data-v3-screen="incense"] :is(.btn-gold, .btn-outline)
+  ):where(:not(:disabled, [aria-disabled="true"])):active {
+    translate: 0 2px;
+    transition-duration: 70ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-meemon-legacy] :is(
+    [data-meemon-lifestyle="card-app"] .view,
+    [data-meemon-lifestyle="wallet-day"] :is(.fade-in, .slide-up),
+    .modal-backdrop.show, .modal-backdrop.show > .modal,
+    [data-v3-screen="shop-legacy"] :is(.view, .modal, .modal-content),
+    .digit.shake, #go.pop
+  ) {
+    animation: none;
+    transition: none;
+  }
+
+  :root[data-meemon-legacy] :is(
+    .v3-wallpaper-open, .archive-linked-choice, .archive-linked-primary,
+    .v3-auth-primary, .v3-auth-secondary, .fortune-navigation,
+    [data-v3-screen="shop-legacy"] :is(.product-card, .flash-sale-item, .btn),
+    [data-v3-screen="incense"] :is(.btn-gold, .btn-outline)
+  ):active {
+    transform: none;
+  }
+}

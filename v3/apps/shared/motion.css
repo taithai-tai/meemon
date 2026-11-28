@@ -1,0 +1,40 @@
+:root {
+  --meemon-press-time: 120ms;
+  --meemon-panel-time: 280ms;
+  --meemon-reveal-time: 420ms;
+  --meemon-reveal-ease: cubic-bezier(.16, 1, .3, 1);
+  --meemon-press-ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition { pointer-events: none; }
+
+  ::view-transition-old(root) {
+    animation: meemon-page-leave 190ms var(--meemon-press-ease) both;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: meemon-page-arrive 360ms var(--meemon-reveal-ease) both;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes meemon-page-leave {
+  to { opacity: 0; }
+}
+
+@keyframes meemon-page-arrive {
+  from { opacity: .68; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --meemon-press-time: 0ms;
+    --meemon-panel-time: 0ms;
+    --meemon-reveal-time: 0ms;
+  }
+}

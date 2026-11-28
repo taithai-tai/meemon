@@ -151,6 +151,104 @@
     || (document.body.dataset.meemonLifestyle === "card-app" ? document.getElementById("app") : null);
   (shell || document.body).prepend(settings);
 
+  function addAppIdentity() {
+    let route = path.slice("/v3/apps".length).replace(/^\/meemon\//, "/");
+    try {
+      route = decodeURI(route);
+    } catch {
+      // Keep the encoded pathname when its escapes are malformed.
+    }
+    if (/(?:^|\/)(?:token|recover)(?:\.html)?\/?$/.test(route) ||
+        route === "/lucky draw/login.html" || document.querySelector('meta[http-equiv="refresh" i]')) return;
+
+    const appIcons = [
+      ["/nfcv.2/taro/1/", "tarot-one.png"],
+      ["/nfcv.2/taro/3/", "tarot-three.png"],
+      ["/nfcv.2/taro/10/", "tarot-ten.png"],
+      ["/nfcv.2/seimsee/", "seimsee.png"],
+      ["/nfcv.2/wood/", "jiaobei.png"],
+      ["/nfcv.2/number/", "lucky-number.png"],
+      ["/nfcv.2/lucky day/", "daily.png"],
+      ["/nfcv.2/home/", "thai-enamel/raised/fortune.webp"],
+      ["/color2026/", "colors-2026.png"],
+      ["/how to/", "wallet-guide.png"],
+      ["/openday/", "wallet-opening.png"],
+      ["/วันเปิดกระเป๋า/", "wallet-opening.png"],
+      ["/pony/", "horse.png"],
+      ["/card/wallpaper/", "thai-enamel/raised/wallpaper.webp"],
+      ["/card/home/", "fortune.png"],
+      ["/contact/", "contact.png"],
+      ["/home/", "thai-enamel/raised/shop.webp"],
+      ["/lucky draw/", "archive.png"],
+    ];
+    const asset = route === "/app/test1.html" ? "incense.png" :
+      appIcons.find(([prefix]) => route.startsWith(prefix) || route === prefix.slice(0, -1))?.[1] ?? "archive.png";
+    const source = (route === "/app" || route.startsWith("/app/")) && route !== "/app/test1.html"
+      ? "/v3/assets/brand/mark.svg"
+      : `/v3/assets/app-icons/${asset}`;
+
+    function arrive() {
+      if (window.MeemonAppLaunch) window.MeemonAppLaunch.arrive(location.pathname);
+      else window.addEventListener("meemonapplaunchready", () => window.MeemonAppLaunch?.arrive(location.pathname), { once: true });
+    }
+
+    function findTitle(selector) {
+      return Array.from(document.querySelectorAll(selector)).find((title) =>
+        title.textContent.trim() && !title.closest('[hidden], [inert], [aria-hidden="true"]') &&
+        title.getClientRects().length && getComputedStyle(title).visibility === "visible");
+    }
+
+    function mountIdentity() {
+      const title = findTitle('h1, [role="heading"][aria-level="1"]') ?? findTitle(
+        '.title-main, .hero-title, .header-title, .view.active h2, .view-section.active h2, main header h2, #root h2, [data-v3-screen="shop-legacy"] .header-logo .logo-text',
+      );
+      if (!title) return false;
+      const previous = title.previousElementSibling;
+      const precedingImage = previous?.matches("img") ? previous : previous?.querySelector("img");
+      const matchingImage = precedingImage?.src === new URL(source, location.href).href;
+      const icon = matchingImage ? precedingImage : document.createElement("img");
+      icon.setAttribute("data-meemon-app-target", "");
+      if (!matchingImage) {
+        icon.className = "meemon-legacy-app-icon";
+        icon.classList.toggle("is-centered", getComputedStyle(title).textAlign === "center");
+        icon.src = source;
+        icon.alt = "";
+        icon.width = 64;
+        icon.height = 64;
+        icon.decoding = "async";
+        title.before(icon);
+      }
+      arrive();
+      return true;
+    }
+
+    if (mountIdentity()) return;
+    // A few apps render their first title from a deferred module or token check.
+    const observer = new MutationObserver(() => {
+      if (mountIdentity()) {
+        observer.disconnect();
+        clearTimeout(timeout);
+      }
+    });
+    const timeout = setTimeout(() => observer.disconnect(), 5000);
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+  }
+
+  addAppIdentity();
+  for (const link of document.querySelectorAll("a.icon-button[href], a.feature-card[href], a.archive-linked-choice[href]")) {
+    const image = link.querySelector("img");
+    if (!image) continue;
+    const destination = new URL(link.href, location.href);
+    const art = new URL(image.currentSrc || image.src, location.href);
+    if (destination.origin !== location.origin || art.origin !== location.origin ||
+        !destination.pathname.startsWith("/v3/") || destination.pathname === location.pathname ||
+        !/^\/v3\/(?:assets\/app-icons\/|apps\/NFCV\.2\/Pictures\/)/.test(art.pathname)) continue;
+    link.setAttribute("data-meemon-app-launch", "");
+    link.dataset.meemonAppIcon = art.pathname;
+    link.dataset.meemonAppLabel = (link.getAttribute("aria-label") || link.textContent || image.alt).trim().replace(/\s+/g, " ");
+    image.setAttribute("data-meemon-app-icon-image", "");
+  }
+
   const sky = document.createElement("div");
   sky.className = "meemon-v3-legacy-sky";
   sky.setAttribute("aria-hidden", "true");

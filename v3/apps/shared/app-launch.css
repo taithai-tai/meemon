@@ -1,0 +1,90 @@
+:root {
+  --meemon-launch-size: clamp(104px, 34vw, 164px);
+  --meemon-launch-center-y: calc(50% - 20px);
+  --meemon-launch-bg: var(--app-bg, var(--meemon-app-bg, #0e0a15));
+  --meemon-launch-text: var(--app-text, var(--meemon-app-text, #f7f0fc));
+}
+
+.meemon-app-target,
+[data-meemon-app-target] {
+  display: block;
+  inline-size: clamp(68px, 16vw, 100px);
+  block-size: auto;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  object-fit: contain;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.meemon-launch-target-hidden { visibility: hidden; }
+
+html[data-meemon-app-launch="boot"]::before,
+.meemon-launch-layer,
+.meemon-launch-shade {
+  position: fixed;
+  inset: 0;
+}
+
+html[data-meemon-app-launch="boot"]::before,
+.meemon-launch-shade { background: var(--meemon-launch-bg); }
+
+html[data-meemon-app-launch="boot"]::before {
+  z-index: 2147483630;
+  content: "";
+}
+
+html[data-meemon-app-launch="boot"]::after {
+  position: fixed;
+  z-index: 2147483631;
+  inset: calc(var(--meemon-launch-center-y) - var(--meemon-launch-size) / 2) auto auto 50%;
+  min-block-size: var(--meemon-launch-size);
+  inline-size: min(92vw, 24rem);
+  padding-block-start: calc(var(--meemon-launch-size) + 14px);
+  background: var(--meemon-launch-image) center top / var(--meemon-launch-size) no-repeat;
+  color: var(--meemon-launch-text);
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transform: translateX(-50%);
+  content: attr(data-meemon-launch-label);
+}
+
+.meemon-launch-layer {
+  isolation: isolate;
+  z-index: 2147483632;
+  pointer-events: auto;
+}
+
+.meemon-launch-icon {
+  position: fixed;
+  left: 50%;
+  top: var(--meemon-launch-center-y);
+  inline-size: var(--meemon-launch-size);
+  block-size: var(--meemon-launch-size);
+  object-fit: contain;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.meemon-launch-name {
+  position: fixed;
+  inset: calc(var(--meemon-launch-center-y) + var(--meemon-launch-size) / 2 + 14px) 0 auto;
+  margin: 0 auto;
+  inline-size: min(92vw, 24rem);
+  color: var(--meemon-launch-text);
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-meemon-app-launch="boot"]::before,
+  html[data-meemon-app-launch="boot"]::after,
+  .meemon-launch-layer { display: none; }
+  .meemon-launch-target-hidden { visibility: visible; }
+}

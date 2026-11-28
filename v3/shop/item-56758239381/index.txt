@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-13:I[42761,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default",1]
+17:I[42761,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default",1]
 :HL["/v3/_next/static/chunks/03-tq0po-7~jg.css","style"]
-:HL["/v3/_next/static/chunks/0szn24vmzv.p-.css","style"]
+:HL["/v3/_next/static/chunks/00.-lls4va8km.css","style"]
 2:T7cd,
 html[data-meemon-intro],
 html[data-meemon-intro] body {
@@ -72,11 +72,16 @@ html[data-meemon-intro] .meemon-intro-poster {
 @media (prefers-reduced-motion: reduce) {
   #meemon-home-intro[data-phase="fade"] { animation-duration: 240ms !important; }
 }
-3:T471,(function() {
+3:T5c4,(function() {
   if (location.pathname !== "/v3" && location.pathname !== "/v3/") return;
   var navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if ((navigation && navigation.type === "back_forward") ||
       (!navigation && performance.navigation && performance.navigation.type === 2)) return;
+  var isReload = navigation ? navigation.type === "reload" : performance.navigation && performance.navigation.type === 1;
+  if (document.referrer && !isReload) {
+    var previous = new URL(document.referrer);
+    if (previous.origin === location.origin && (previous.pathname === "/v3" || previous.pathname.startsWith("/v3/"))) return;
+  }
   var root = document.documentElement;
   root.dataset.meemonIntro = "boot";
   var timer = window.setTimeout(releaseBoot, 2400);
@@ -98,44 +103,136 @@ html[data-meemon-intro] .meemon-intro-poster {
     window.removeEventListener("keydown", stopBootOnEscape);
     window.removeEventListener("pagehide", releaseBoot);
   }
-})();0:{"P":null,"c":["","v3","shop","item-56758239381",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["shop",{"children":[["slug","item-56758239381","d",null],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0szn24vmzv.p-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/06anc~0d-kimd.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb"]}],"$Lc"]}]]}],{"children":["$Ld",{"children":["$Le",{"children":["$Lf",{"children":["$L10",{},null,false,null]},null,false,"$@11"]},null,false,"$@11"]},null,false,"$@11"]},null,false,null],"$L12",false]],"m":"$undefined","G":["$13",["$L14","$L15"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"X6bx4v43QvU5MmKy7SdVx"}
-16:I[39029,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"HomeIntro"]
-17:I[68943,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"CartProvider"]
-18:I[64287,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"PwaRegister"]
-19:I[25045,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"AppShell"]
-1a:I[76555,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-1b:I[8821,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
-1c:I[76314,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-1d:I[62484,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/15keawxb7wvec.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],""]
-1f:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"OutletBoundary"]
-20:"$Sreact.suspense"
-23:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"ViewportBoundary"]
-25:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"MetadataBoundary"]
+})();0:{"P":null,"c":["","v3","shop","item-56758239381",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["shop",{"children":[["slug","item-56758239381","d",null],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00.-lls4va8km.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0.u_1699wa-u3.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/v3/_next/static/chunks/0_2~be84loaov.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf"]}],"$L10"]}]]}],{"children":["$L11",{"children":["$L12",{"children":["$L13",{"children":["$L14",{},null,false,null]},null,false,"$@15"]},null,false,"$@15"]},null,false,"$@15"]},null,false,null],"$L16",false]],"m":"$undefined","G":["$17",["$L18","$L19"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Zpjb5MI78RGSoG1T9_8oQ"}
+1b:I[39029,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"HomeIntro"]
+1c:I[68943,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"CartProvider"]
+1d:I[64287,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"PwaRegister"]
+1e:I[16271,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"RouteMotion"]
+1f:I[25045,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js","/v3/_next/static/chunks/0bv~.z0-jfn-v.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],"AppShell"]
+20:I[76555,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
+21:I[8821,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
+22:I[76314,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
+23:I[62484,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js","/v3/_next/static/chunks/0bv~.z0-jfn-v.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],""]
+25:I[99674,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"OutletBoundary"]
+26:"$Sreact.suspense"
+29:I[99674,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"ViewportBoundary"]
+2b:I[99674,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"MetadataBoundary"]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
 :HL["/v3/apps/shared/theme-picker.css","style"]
 :HL["/v3/apps/shared/media-frames.css","style"]
-4:["$","link",null,{"rel":"preload","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
-5:["$","link",null,{"rel":"stylesheet","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped.css"}]
-6:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/theme-picker.css"}]
-7:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/media-frames.css"}]
-8:["$","meta",null,{"name":"color-scheme","content":"light dark"}]
-9:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#f5f5f7"}]
-a:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#0e0a15"}]
-b:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n              try {\n                var theme = localStorage.getItem(\"meemon:v3:theme\");\n                var palette = localStorage.getItem(\"meemon:v3:palette\");\n                var root = document.documentElement;\n                if ([\"light\", \"dark\", \"system\"].includes(theme)) root.dataset.theme = theme;\n                if ([\"purple-black\", \"purple-gold\", \"purple-orange\", \"purple-white\"].includes(palette)) root.dataset.palette = palette;\n              } catch {}\n            })();"}}]
-c:["$","body",null,{"children":[["$","$L16",null,{"media":{"desktop":{"src":"/v3/assets/intro/meemon-opening.mp4","impactAt":5.466666666666667},"portrait":{"src":"/v3/assets/intro/meemon-opening-mobile.mp4","impactAt":5.466666666666667},"portraitQuery":"(max-aspect-ratio: 4/3)"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n  if (document.documentElement.dataset.meemonIntro !== \"boot\" ||\n      matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  var media = {\"desktop\":{\"src\":\"/v3/assets/intro/meemon-opening.mp4\",\"impactAt\":5.466666666666667},\"portrait\":{\"src\":\"/v3/assets/intro/meemon-opening-mobile.mp4\",\"impactAt\":5.466666666666667},\"portraitQuery\":\"(max-aspect-ratio: 4/3)\"};\n  var clip = matchMedia(media.portraitQuery).matches ? (media.portrait || media.desktop) : media.desktop;\n  var video = document.querySelector(\".meemon-intro-video\");\n  if (clip && video) video.src = clip.src;\n})();"}}],["$","div",null,{"id":"meemon-site-content","children":["$","$L17",null,{"children":[["$","$L18",null,{}],["$","$L19",null,{"children":["$","$L1a",null,{"parallelRouterKey":"children","error":"$1b","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/v3/_next/static/chunks/0.1bjjl_eful_.js","async":true}]],"template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"system-state-page","children":[["$","span",null,{"className":"system-state-icon","children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,[["$","circle",null,{"cx":"10.7","cy":"10.7","r":"6.7"}],["$","path",null,{"d":"m15.8 15.8 4.2 4.2"}]]]}]}],["$","h1",null,{"children":"ไม่พบหน้าที่คุณกำลังหา"}],["$","p",null,{"children":"ลิงก์นี้อาจถูกพิมพ์ไม่ครบ หรือหน้านั้นไม่มีอยู่ใน Meemon V3"}],["$","div",null,{"children":[["$","$L1d",null,{"className":"button button-gold","href":"/v3/","children":"กลับหน้าแรก"}],["$","$L1d",null,{"className":"button button-ghost","href":"/v3/shop","children":"เปิดร้านค้า"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}]
-d:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-e:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-f:["$","$1","c",{"children":[null,["$","$L1a",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L1c",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-10:["$","$1","c",{"children":["$L1e",[["$","script","script-0",{"src":"/v3/_next/static/chunks/15keawxb7wvec.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/11btfwpg3vfbi.js","async":true,"nonce":"$undefined"}]],["$","$L1f",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]]}]
-22:[]
-11:"$W22"
-12:["$","$1","h",{"children":[null,["$","$L23",null,{"children":"$L24"}],["$","div",null,{"hidden":true,"children":["$","$L25",null,{"children":["$","$20",null,{"name":"Next.Metadata","children":"$L26"}]}]}],null]}]
-14:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-15:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0szn24vmzv.p-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-27:I[53136,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/15keawxb7wvec.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],"ProductDetailClient"]
-1e:["$","section",null,{"className":"page-shell","children":[["$","$L1d",null,{"href":"/v3/shop","className":"back-link","children":[["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,["$","path",null,{"d":"m14.5 5-7 7 7 7M8 12h11"}]]}],"กลับร้านค้า"]}],["$","$L27",null,{"product":{"id":"56758239381","slug":"item-56758239381","name":"เมล็ดข้าวเงินแท้ มีมนตร์ พกติดกระเป๋าเป็นมงคล ขนาดเท่าเมล็ดข้าวจริง สวยงาม เงินแท้","description":"เมล็ดข้าวสาร เงินแท้ สลักยันต์อักขระ พกติดกระเป๋าสตางค์เป็นมงคล ผลิตเพียงครั้งเดียว\n\n","category":"wallets","priceMin":599,"priceMax":2995,"originalPriceMin":null,"originalPriceMax":null,"rating":null,"reviewCount":0,"soldCount":0,"availability":"InStock","images":["/v3/assets/products/56758239381/01.webp","/v3/assets/products/56758239381/02.webp","/v3/assets/products/56758239381/03.webp","/v3/assets/products/56758239381/04.webp","/v3/assets/products/56758239381/05.webp"],"variants":[],"sourceUrl":"https://shopee.co.th/%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B9%81%E0%B8%97%E0%B9%89-%E0%B8%A1%E0%B8%B5%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B9%8C-%E0%B8%9E%E0%B8%81%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%9B%E0%B9%8B%E0%B8%B2%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%87%E0%B8%84%E0%B8%A5-%E0%B8%82%E0%B8%99%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87-%E0%B8%AA%E0%B8%A7%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%A1-%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B9%81%E0%B8%97%E0%B9%89-i.35401261.56758239381","capturedAt":"2026-07-29T04:19:21.926Z"}}]]}]
-24:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-28:I[36144,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"IconMark"]
-21:null
-26:[["$","title","0",{"children":"เมล็ดข้าวเงินแท้ มีมนตร์ พกติดกระเป๋าเป็นมงคล ขนาดเท่าเมล็ดข้าวจริง สวยงาม เงินแท้ | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L28","13",{}]]
+:HL["/v3/apps/shared/motion.css","style"]
+:HL["/v3/apps/shared/app-launch.css","style"]
+1a:Taea,(function () {
+  const storageKey = "meemon:v3:app-launch";
+  const root = document.documentElement;
+  const aliases = {
+    "/v3/wallpapers": "/v3/apps/card/wallpaper",
+    "/v3/fortune/seimsee": "/v3/apps/nfcv.2/seimsee",
+    "/v3/fortune/jiaobei": "/v3/apps/nfcv.2/wood",
+    "/v3/fortune/lucky-number": "/v3/apps/nfcv.2/number",
+    "/v3/fortune/daily": "/v3/apps/nfcv.2/lucky day",
+    "/v3/fortune/colors-2026": "/v3/apps/color2026",
+    "/v3/rituals/wallet-opening": "/v3/apps/openday",
+    "/v3/rituals/horse-chant": "/v3/apps/pony",
+    "/v3/rituals/incense": "/v3/apps/app/test1.html",
+    "/v3/rituals/wallet-guide": "/v3/apps/how to",
+    "/v3/contact": "/v3/apps/contact",
+  };
+
+  function routeKey(pathname) {
+    try {
+      const key = decodeURIComponent(pathname).toLowerCase().replace(/\/$/, "")
+        .replace(/\/(?:index|token)\.html$/, "");
+      return aliases[key] || key;
+    } catch {
+      return "";
+    }
+  }
+
+  function iconPath(value) {
+    try {
+      const url = new URL(value, location.href);
+      const allowed = /^\/v3\/(?:assets\/app-icons\/|apps\/nfcv\.2\/pictures\/)[a-z0-9_./-]+\.(?:webp|png|svg)$/i;
+      return url.origin === location.origin && allowed.test(url.pathname) ? url.pathname : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function peek() {
+    try {
+      const entry = JSON.parse(sessionStorage.getItem(storageKey));
+      const age = Date.now() - entry?.issued;
+      if (!entry || !(age >= 0 && age < 6500) ||
+          !entry.route?.startsWith("/v3/") || !iconPath(entry.icon) ||
+          typeof entry.label !== "string" || !entry.label.trim() || entry.label.length > 96) return null;
+      return entry;
+    } catch {
+      return null;
+    }
+  }
+
+  function read(pathname = location.pathname) {
+    const entry = peek();
+    return entry?.route === routeKey(pathname) ? entry : null;
+  }
+
+  function clearCover() {
+    delete root.dataset.meemonAppLaunch;
+    delete root.dataset.meemonLaunchLabel;
+    root.style.removeProperty("--meemon-launch-image");
+  }
+
+  function forget() {
+    try { sessionStorage.removeItem(storageKey); } catch {}
+  }
+
+  function store(entry) {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(entry)); } catch {}
+  }
+
+  window.MeemonAppGate = { read, peek, store, forget, clearCover, routeKey, iconPath };
+  const entry = read();
+  if (!entry) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    forget();
+    return;
+  }
+
+  root.dataset.meemonAppLaunch = "boot";
+  root.dataset.meemonLaunchLabel = entry.label;
+  root.style.setProperty("--meemon-launch-image", `url("${entry.icon}")`);
+  window.setTimeout(() => {
+    if (root.dataset.meemonAppLaunch === "boot") clearCover();
+  }, 1550);
+  window.addEventListener("pagehide", clearCover, { once: true });
+})();
+4:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$1a"}}]
+5:["$","script",null,{"defer":true,"src":"/v3/apps/shared/app-launch.js"}]
+6:["$","link",null,{"rel":"preload","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
+7:["$","link",null,{"rel":"stylesheet","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped.css"}]
+8:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/theme-picker.css"}]
+9:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/media-frames.css"}]
+a:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/motion.css"}]
+b:["$","link",null,{"rel":"stylesheet","href":"/v3/apps/shared/app-launch.css"}]
+c:["$","meta",null,{"name":"color-scheme","content":"light dark"}]
+d:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: light)","content":"#f5f5f7"}]
+e:["$","meta",null,{"name":"theme-color","media":"(prefers-color-scheme: dark)","content":"#0e0a15"}]
+f:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n              try {\n                var theme = localStorage.getItem(\"meemon:v3:theme\");\n                var palette = localStorage.getItem(\"meemon:v3:palette\");\n                var root = document.documentElement;\n                if ([\"light\", \"dark\", \"system\"].includes(theme)) root.dataset.theme = theme;\n                if ([\"purple-black\", \"purple-gold\", \"purple-orange\", \"purple-white\"].includes(palette)) root.dataset.palette = palette;\n              } catch {}\n            })();"}}]
+10:["$","body",null,{"children":[["$","$L1b",null,{"media":{"desktop":{"src":"/v3/assets/intro/meemon-opening.mp4","impactAt":5.466666666666667},"portrait":{"src":"/v3/assets/intro/meemon-opening-mobile.mp4","impactAt":5.466666666666667},"portraitQuery":"(max-aspect-ratio: 4/3)"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function() {\n  if (document.documentElement.dataset.meemonIntro !== \"boot\" ||\n      matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  var media = {\"desktop\":{\"src\":\"/v3/assets/intro/meemon-opening.mp4\",\"impactAt\":5.466666666666667},\"portrait\":{\"src\":\"/v3/assets/intro/meemon-opening-mobile.mp4\",\"impactAt\":5.466666666666667},\"portraitQuery\":\"(max-aspect-ratio: 4/3)\"};\n  var clip = matchMedia(media.portraitQuery).matches ? (media.portrait || media.desktop) : media.desktop;\n  var video = document.querySelector(\".meemon-intro-video\");\n  if (clip && video) video.src = clip.src;\n})();"}}],["$","div",null,{"id":"meemon-site-content","children":["$","$L1c",null,{"children":[["$","$L1d",null,{}],["$","$L1e",null,{}],["$","$L1f",null,{"children":["$","$L20",null,{"parallelRouterKey":"children","error":"$21","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/v3/_next/static/chunks/0.1bjjl_eful_.js","async":true}]],"template":["$","$L22",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"system-state-page","children":[["$","span",null,{"className":"system-state-icon","children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,[["$","circle",null,{"cx":"10.7","cy":"10.7","r":"6.7"}],["$","path",null,{"d":"m15.8 15.8 4.2 4.2"}]]]}]}],["$","h1",null,{"children":"ไม่พบหน้าที่คุณกำลังหา"}],["$","p",null,{"children":"ลิงก์นี้อาจถูกพิมพ์ไม่ครบ หรือหน้านั้นไม่มีอยู่ใน Meemon V3"}],["$","div",null,{"children":[["$","$L23",null,{"className":"button button-gold","href":"/v3/","children":"กลับหน้าแรก"}],["$","$L23",null,{"className":"button button-ghost","href":"/v3/shop","children":"เปิดร้านค้า"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}]
+11:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L22",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+12:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L22",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+13:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L22",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+14:["$","$1","c",{"children":["$L24",[["$","script","script-0",{"src":"/v3/_next/static/chunks/0bv~.z0-jfn-v.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/11btfwpg3vfbi.js","async":true,"nonce":"$undefined"}]],["$","$L25",null,{"children":["$","$26",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]]}]
+28:[]
+15:"$W28"
+16:["$","$1","h",{"children":[null,["$","$L29",null,{"children":"$L2a"}],["$","div",null,{"hidden":true,"children":["$","$L2b",null,{"children":["$","$26",null,{"name":"Next.Metadata","children":"$L2c"}]}]}],null]}]
+18:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+19:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00.-lls4va8km.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+2d:I[53136,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js","/v3/_next/static/chunks/0bv~.z0-jfn-v.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],"ProductDetailClient"]
+24:["$","section",null,{"className":"page-shell","children":[["$","$L23",null,{"href":"/v3/shop","className":"back-link","children":[["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,["$","path",null,{"d":"m14.5 5-7 7 7 7M8 12h11"}]]}],"กลับร้านค้า"]}],["$","$L2d",null,{"product":{"id":"56758239381","slug":"item-56758239381","name":"เมล็ดข้าวเงินแท้ มีมนตร์ พกติดกระเป๋าเป็นมงคล ขนาดเท่าเมล็ดข้าวจริง สวยงาม เงินแท้","description":"เมล็ดข้าวสาร เงินแท้ สลักยันต์อักขระ พกติดกระเป๋าสตางค์เป็นมงคล ผลิตเพียงครั้งเดียว\n\n","category":"wallets","priceMin":599,"priceMax":2995,"originalPriceMin":null,"originalPriceMax":null,"rating":null,"reviewCount":0,"soldCount":0,"availability":"InStock","images":["/v3/assets/products/56758239381/01.webp","/v3/assets/products/56758239381/02.webp","/v3/assets/products/56758239381/03.webp","/v3/assets/products/56758239381/04.webp","/v3/assets/products/56758239381/05.webp"],"variants":[],"sourceUrl":"https://shopee.co.th/%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B9%81%E0%B8%97%E0%B9%89-%E0%B8%A1%E0%B8%B5%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B9%8C-%E0%B8%9E%E0%B8%81%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%9B%E0%B9%8B%E0%B8%B2%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%87%E0%B8%84%E0%B8%A5-%E0%B8%82%E0%B8%99%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87-%E0%B8%AA%E0%B8%A7%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%A1-%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B9%81%E0%B8%97%E0%B9%89-i.35401261.56758239381","capturedAt":"2026-07-29T04:19:21.926Z"}}]]}]
+2a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2e:I[36144,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"IconMark"]
+27:null
+2c:[["$","title","0",{"children":"เมล็ดข้าวเงินแท้ มีมนตร์ พกติดกระเป๋าเป็นมงคล ขนาดเท่าเมล็ดข้าวจริง สวยงาม เงินแท้ | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L2e","13",{}]]

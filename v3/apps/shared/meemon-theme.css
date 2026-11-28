@@ -2,6 +2,9 @@
 @import url("/v3/apps/shared/liquid-glass.css");
 @import url("/v3/apps/shared/theme-picker.css");
 @import url("/v3/apps/shared/media-frames.css");
+@import url("/v3/apps/shared/motion.css");
+@import url("/v3/apps/shared/legacy-motion.css");
+@import url("/v3/apps/shared/app-launch.css");
 
 :root[data-meemon-legacy] {
   color-scheme: dark;
@@ -121,6 +124,20 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+:root[data-meemon-legacy] .meemon-legacy-app-icon {
+  display: block;
+  flex: none;
+  inline-size: clamp(2.75rem, 8vw, 4rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-block-end: .5rem;
+}
+
+:root[data-meemon-legacy] .meemon-legacy-app-icon.is-centered {
+  margin-inline: auto;
 }
 
 .meemon-v3-legacy-sky > i {
