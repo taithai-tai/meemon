@@ -50,7 +50,7 @@
 
   function enterControls(target) {
     if (motion.matches) return;
-    const scope = target.closest("main") || document.body;
+    const scope = target.closest("main") || target.closest(".site-shell")?.querySelector("main") || document.body;
     const items = scope.querySelectorAll(
       "h1, .hero-actions, .module-card, .product-card, " +
       ".back-link, .fortune-navigation, .tool-stage, .menu-card, .v3-wallpaper-card, [data-meemon-app-launch]"
@@ -69,15 +69,14 @@
     }
   }
 
-  function arrive(pathname = location.pathname) {
-    const entry = gate.read(pathname);
+  function arrive(pathname = location.pathname, entry = gate.read(pathname)) {
     if (!entry || active?.direction === "arriving" || nextFrame) return;
     if (motion.matches || typeof Element.prototype.animate !== "function") {
       gate.forget();
       stop();
       return;
     }
-    const target = document.querySelector("[data-meemon-app-target]");
+    const target = document.querySelector(entry.route === "/v3" ? "[data-meemon-home-target]" : "[data-meemon-app-target]");
     if (!target || target.closest(".legacy-forward") || document.querySelector(".legacy-forward")) return;
 
     nextFrame = requestAnimationFrame(() => {
@@ -127,8 +126,10 @@
     const icon = gate.iconPath(link.dataset.meemonAppIcon);
     const label = link.dataset.meemonAppLabel?.trim().slice(0, 96);
     const source = link.querySelector("[data-meemon-app-icon-image]");
-    if (url.origin !== location.origin || !route.startsWith("/v3/") ||
-        route === gate.routeKey(location.pathname) || !icon || !label || !source) return;
+    const sameRoute = route === gate.routeKey(location.pathname);
+    const animateHome = route === "/v3" && link.dataset.meemonAppLaunch === "home";
+    if (url.origin !== location.origin || !gate.isV3Route(route) ||
+        (sameRoute && !animateHome) || !icon || !label || !source) return;
     const rect = source.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     event.preventDefault();
@@ -146,6 +147,13 @@
       if (sent || active !== state) return;
       sent = true;
       clearTimeout(state.timer);
+      if (sameRoute) {
+        if (location.href !== url.href) history.replaceState(history.state, "", url.href);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        state.timer = setTimeout(stop, dockTime + 120);
+        arrive(url.pathname, entry);
+        return;
+      }
       entry.issued = Date.now();
       gate.store(entry);
       state.timer = setTimeout(() => { if (active === state) stop(); }, 4500);

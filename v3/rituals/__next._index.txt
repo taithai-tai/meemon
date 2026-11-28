@@ -1,15 +1,15 @@
 1:"$Sreact.fragment"
-12:I[39029,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"HomeIntro"]
-13:I[68943,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"CartProvider"]
-14:I[64287,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"PwaRegister"]
-15:I[16271,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"RouteMotion"]
-16:I[25045,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"AppShell"]
-17:I[76555,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
-18:I[8821,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
-19:I[76314,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],"default"]
-1a:I[62484,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0_2~be84loaov.js"],""]
+12:I[39029,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"HomeIntro"]
+13:I[68943,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"CartProvider"]
+14:I[64287,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"PwaRegister"]
+15:I[16271,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"RouteMotion"]
+16:I[25045,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"AppShell"]
+17:I[76555,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"default"]
+18:I[8821,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
+19:I[76314,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],"default"]
+1a:I[62484,["/v3/_next/static/chunks/0.u_1699wa-u3.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/084ib.oshm_2y.js"],""]
 :HL["/v3/_next/static/chunks/03-tq0po-7~jg.css","style"]
-:HL["/v3/_next/static/chunks/00.-lls4va8km.css","style"]
+:HL["/v3/_next/static/chunks/0v1-ps25xwkjf.css","style"]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
 :HL["/v3/apps/shared/theme-picker.css","style"]
@@ -86,39 +86,7 @@ html[data-meemon-intro] .meemon-intro-poster {
 @media (prefers-reduced-motion: reduce) {
   #meemon-home-intro[data-phase="fade"] { animation-duration: 240ms !important; }
 }
-3:T5c4,(function() {
-  if (location.pathname !== "/v3" && location.pathname !== "/v3/") return;
-  var navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-  if ((navigation && navigation.type === "back_forward") ||
-      (!navigation && performance.navigation && performance.navigation.type === 2)) return;
-  var isReload = navigation ? navigation.type === "reload" : performance.navigation && performance.navigation.type === 1;
-  if (document.referrer && !isReload) {
-    var previous = new URL(document.referrer);
-    if (previous.origin === location.origin && (previous.pathname === "/v3" || previous.pathname.startsWith("/v3/"))) return;
-  }
-  var root = document.documentElement;
-  root.dataset.meemonIntro = "boot";
-  var timer = window.setTimeout(releaseBoot, 2400);
-  window.addEventListener("keydown", stopBootOnEscape);
-  window.addEventListener("pagehide", releaseBoot);
-  function stopBootOnEscape(event) {
-    if (event.key === "Escape" && root.dataset.meemonIntro === "boot") releaseBoot();
-  }
-  function releaseBoot() {
-    if (root.dataset.meemonIntro === "boot") {
-      delete root.dataset.meemonIntro;
-      var video = document.querySelector(".meemon-intro-video[src]");
-      if (video) {
-        video.removeAttribute("src");
-        video.load();
-      }
-    }
-    window.clearTimeout(timer);
-    window.removeEventListener("keydown", stopBootOnEscape);
-    window.removeEventListener("pagehide", releaseBoot);
-  }
-})();0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00.-lls4va8km.css","precedence":"next"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0.u_1699wa-u3.js","async":true}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true}],["$","script","script-2",{"src":"/v3/_next/static/chunks/0_2~be84loaov.js","async":true}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf"]}],"$L10"]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"Zpjb5MI78RGSoG1T9_8oQ"}
-11:Taea,(function () {
+3:Tbaf,(function () {
   const storageKey = "meemon:v3:app-launch";
   const root = document.documentElement;
   const aliases = {
@@ -149,20 +117,26 @@ html[data-meemon-intro] .meemon-intro-poster {
     try {
       const url = new URL(value, location.href);
       const allowed = /^\/v3\/(?:assets\/app-icons\/|apps\/nfcv\.2\/pictures\/)[a-z0-9_./-]+\.(?:webp|png|svg)$/i;
-      return url.origin === location.origin && allowed.test(url.pathname) ? url.pathname : "";
+      return url.origin === location.origin &&
+        (url.pathname === "/v3/assets/brand/mark.svg" || allowed.test(url.pathname)) ? url.pathname : "";
     } catch {
       return "";
     }
+  }
+
+  function isV3Route(route) {
+    return route === "/v3" || (typeof route === "string" && route.startsWith("/v3/"));
   }
 
   function peek() {
     try {
       const entry = JSON.parse(sessionStorage.getItem(storageKey));
       const age = Date.now() - entry?.issued;
+      const icon = iconPath(entry?.icon);
       if (!entry || !(age >= 0 && age < 6500) ||
-          !entry.route?.startsWith("/v3/") || !iconPath(entry.icon) ||
+          !isV3Route(entry.route) || !icon ||
           typeof entry.label !== "string" || !entry.label.trim() || entry.label.length > 96) return null;
-      return entry;
+      return { ...entry, icon };
     } catch {
       return null;
     }
@@ -187,13 +161,10 @@ html[data-meemon-intro] .meemon-intro-poster {
     try { sessionStorage.setItem(storageKey, JSON.stringify(entry)); } catch {}
   }
 
-  window.MeemonAppGate = { read, peek, store, forget, clearCover, routeKey, iconPath };
+  window.MeemonAppGate = { read, peek, store, forget, clearCover, routeKey, isV3Route, iconPath };
   const entry = read();
   if (!entry) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    forget();
-    return;
-  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   root.dataset.meemonAppLaunch = "boot";
   root.dataset.meemonLaunchLabel = entry.label;
@@ -203,7 +174,40 @@ html[data-meemon-intro] .meemon-intro-poster {
   }, 1550);
   window.addEventListener("pagehide", clearCover, { once: true });
 })();
-4:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$11"}}]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0v1-ps25xwkjf.css","precedence":"next"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0.u_1699wa-u3.js","async":true}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true}],["$","script","script-2",{"src":"/v3/_next/static/chunks/084ib.oshm_2y.js","async":true}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-orange","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le","$Lf"]}],"$L10"]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"nb3x5y74wB2raCxQ3v26d"}
+11:T607,(function() {
+  if (location.pathname !== "/v3" && location.pathname !== "/v3/") return;
+  var navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if ((navigation && navigation.type === "back_forward") ||
+      (!navigation && performance.navigation && performance.navigation.type === 2)) return;
+  if (window.MeemonAppGate && window.MeemonAppGate.read()) return;
+  var isReload = navigation ? navigation.type === "reload" : performance.navigation && performance.navigation.type === 1;
+  if (document.referrer && !isReload) {
+    var previous = new URL(document.referrer);
+    if (previous.origin === location.origin && (previous.pathname === "/v3" || previous.pathname.startsWith("/v3/"))) return;
+  }
+  var root = document.documentElement;
+  root.dataset.meemonIntro = "boot";
+  var timer = window.setTimeout(releaseBoot, 2400);
+  window.addEventListener("keydown", stopBootOnEscape);
+  window.addEventListener("pagehide", releaseBoot);
+  function stopBootOnEscape(event) {
+    if (event.key === "Escape" && root.dataset.meemonIntro === "boot") releaseBoot();
+  }
+  function releaseBoot() {
+    if (root.dataset.meemonIntro === "boot") {
+      delete root.dataset.meemonIntro;
+      var video = document.querySelector(".meemon-intro-video[src]");
+      if (video) {
+        video.removeAttribute("src");
+        video.load();
+      }
+    }
+    window.clearTimeout(timer);
+    window.removeEventListener("keydown", stopBootOnEscape);
+    window.removeEventListener("pagehide", releaseBoot);
+  }
+})();4:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$11"}}]
 5:["$","script",null,{"defer":true,"src":"/v3/apps/shared/app-launch.js"}]
 6:["$","link",null,{"rel":"preload","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","as":"font","type":"font/ttf","crossOrigin":"anonymous"}]
 7:["$","link",null,{"rel":"stylesheet","href":"/v3/assets/fonts/ibm-plex-sans-thai-looped.css"}]

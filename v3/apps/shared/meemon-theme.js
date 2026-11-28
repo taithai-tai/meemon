@@ -5,6 +5,7 @@
   const root = document.documentElement;
   const preferenceKey = "meemon:v3:theme";
   const paletteKey = "meemon:v3:palette";
+  const defaultPalette = "purple-orange";
   const appearanceOptions = { system: "ตามระบบ", light: "สว่าง", dark: "มืด" };
   const paletteOptions = { "purple-black": "ม่วง–ดำ", "purple-gold": "ม่วง–เหลือง", "purple-orange": "ม่วง–ส้ม", "purple-white": "ม่วง–ขาว" };
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -34,7 +35,7 @@
   }
 
   let appearance = readPreference(preferenceKey, appearanceOptions, "dark");
-  let palette = readPreference(paletteKey, paletteOptions, "purple-black");
+  let palette = readPreference(paletteKey, paletteOptions, defaultPalette);
   function applyTheme() {
     root.dataset.theme = appearance;
     root.dataset.palette = palette;
@@ -129,7 +130,7 @@
 
   function refreshSettings() {
     appearance = readPreference(preferenceKey, appearanceOptions, "dark", appearance);
-    palette = readPreference(paletteKey, paletteOptions, "purple-black", palette);
+    palette = readPreference(paletteKey, paletteOptions, defaultPalette, palette);
     applyTheme();
     for (const control of panel.querySelectorAll("input")) {
       control.checked = control.value === (control.name === preferenceKey ? appearance : palette);
@@ -235,6 +236,14 @@
   }
 
   addAppIdentity();
+  for (const link of document.querySelectorAll('a[href="/v3/"], a[href^="/v3/#"]')) {
+    const image = link.querySelector('img[src="/v3/assets/brand/mark.svg"]');
+    if (!image) continue;
+    link.dataset.meemonAppLaunch = "home";
+    link.dataset.meemonAppIcon = "/v3/assets/brand/mark.svg";
+    link.dataset.meemonAppLabel = "Meemon";
+    image.setAttribute("data-meemon-app-icon-image", "");
+  }
   for (const link of document.querySelectorAll("a.icon-button[href], a.feature-card[href], a.archive-linked-choice[href]")) {
     const image = link.querySelector("img");
     if (!image) continue;

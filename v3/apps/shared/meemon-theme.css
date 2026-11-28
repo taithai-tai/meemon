@@ -17,7 +17,7 @@
   --meemon-app-muted: #cfc1d8;
   --meemon-app-accent: #f3d18d;
   --meemon-app-accent-ink: #24170d;
-  --meemon-app-line: #e5d4f140;
+  --meemon-app-line: rgb(231 219 236 / var(--glass-strong-border-opacity, 25%));
   --meemon-app-rim: #eadbff36;
   --meemon-app-star: #f3d18d;
   --meemon-app-swatch: #f3d18d;
@@ -33,7 +33,7 @@
   --meemon-app-muted: #60536c;
   --meemon-app-accent: #754b0e;
   --meemon-app-accent-ink: #fffdf6;
-  --meemon-app-line: #54376e33;
+  --meemon-app-line: rgb(84 55 110 / var(--glass-strong-border-opacity, 20%));
   --meemon-app-rim: #fffcffdc;
   --meemon-app-star: #936318;
 }
@@ -61,6 +61,9 @@
 }
 
 :root[data-meemon-legacy][data-palette="purple-orange"]:not([data-meemon-theme="light"]) {
+  --meemon-app-sky:
+    radial-gradient(ellipse at 94% 5%, rgb(243 112 33 / 7%), transparent 29rem),
+    radial-gradient(circle at 50% -10%, rgb(89 46 140 / 11%), transparent 34rem);
   --meemon-app-surface: #24182e;
   --meemon-app-raised: #35243f;
   --meemon-app-accent: #f37021;

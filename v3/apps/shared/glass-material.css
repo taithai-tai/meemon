@@ -28,8 +28,20 @@
   }
 }
 
+@media (max-width: 960px) {
+  :root {
+    --glass-border-opacity: 10%;
+    --glass-strong-border-opacity: 18%;
+    --glass-accent-edge-opacity: 44%;
+    --glass-surface-rim: inset 0 1px rgb(255 255 255 / 8%);
+  }
+}
+
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   :root {
+    --glass-border-opacity: revert;
+    --glass-strong-border-opacity: revert;
+    --glass-accent-edge-opacity: 100%;
     --glass-control-opacity: 100%;
     --glass-menu-opacity: 100%;
     --glass-popover-opacity: 100%;

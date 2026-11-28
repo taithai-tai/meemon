@@ -119,6 +119,7 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
 ):where(:not(.btn-day, :disabled, [aria-disabled="true"])) {
   --glass-fill: var(--meemon-app-raised);
   border-color: var(--meemon-app-accent);
+  border-color: color-mix(in srgb, var(--meemon-app-accent) var(--glass-accent-edge-opacity, 100%), transparent);
 }
 
 html[data-meemon-legacy][data-palette][data-theme] :is(
@@ -128,6 +129,7 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
 html[data-meemon-legacy][data-palette][data-theme] .meemon-app-theme[open] > summary {
   --glass-fill: var(--meemon-app-raised);
   border-color: var(--meemon-app-accent);
+  border-color: color-mix(in srgb, var(--meemon-app-accent) var(--glass-accent-edge-opacity, 100%), transparent);
   color: var(--meemon-app-text);
 }
 
