@@ -1,4 +1,4 @@
-const CACHE_NAME = "meemon-v3-home-shell-v3";
+const CACHE_NAME = "meemon-v3-home-shell-v4";
 const SHELL = [
   "/v3/",
   "/v3/assets/brand/logo.png",
