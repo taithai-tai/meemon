@@ -4,239 +4,41 @@
   <meta charset="UTF-8">
   <title>Meemon | ไพ่ทาโรต์ 10 ใบ</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <style>
-    :root {
-      --bg-main: radial-gradient(circle at top, #05081f, #02010b);
-      --accent: #fbbf24;
-      --accent-soft: #ffd93d;
-      --text-main: #f9fafb;
-      --text-soft: #9ca3af;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      text-align: center;
-      margin: 0;
-      padding: 16px 10px 24px;
-    }
-
-    .page {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      margin: 6px 0 4px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: 1rem;
-    }
-
-    .subtitle {
-      font-size: 0.85rem;
-      opacity: 0.85;
-      margin-bottom: 10px;
-      line-height: 1.4;
-    }
-    
-    #count {
-      margin: 6px 0 14px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    
-    .circle-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-top: 10px;
-      margin-bottom: 18px;
-    }
-
-    .circle {
-      width: 90vw;
-      height: 90vw;
-      max-width: 420px;
-      max-height: 420px;
-      position: relative;
-      margin: 0 auto;
-    }
-
-    /* ตอนกำลังเล่น animation ห้ามกดซ้ำ */
-    .circle.animating {
-      pointer-events: none;
-    }
-
-    .card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 16vw;
-      max-width: 70px;
-      min-width: 45px;
-      aspect-ratio: 7 / 12;
-      background-size: cover;
-      background-position: center;
-      border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
-      cursor: pointer;
-      filter: brightness(0.75);
-      transition:
-        transform 0.16s ease,
-        filter 0.16s ease,
-        box-shadow 0.16s ease,
-        outline-width 0.1s ease;
-    }
-
-    .card:hover {
-      filter: brightness(1);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.8);
-    }
-
-    .card.selected {
-      outline: 3px solid var(--accent-soft);
-      filter: brightness(1.15);
-      transform: translate(-50%, -50%) scale(1.12) !important;
-      z-index: 5;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      margin-top: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      flex: 1 1 30%;
-      min-width: 90px;
-      padding: 9px 10px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    #shuffleBtn,
-    #cutBtn {
-      background: #020617;
-      color: #e5e7eb;
-      border: 1px solid rgba(148,163,184,0.7);
-    }
-
-    #submitBtn {
-      background: var(--accent);
-      color: #111827;
-    }
-
-    #submitBtn:disabled {
-      background: #4b5563;
-      color: var(--text-soft);
-      cursor: not-allowed;
-    }
-
-    @media (min-width: 768px) {
-      body {
-        padding-top: 24px;
-      }
-      h1 {
-        font-size: 1.2rem;
-      }
-      .subtitle {
-        font-size: 0.9rem;
-      }
-      .circle {
-        width: 420px;
-        height: 420px;
-      }
-      .card {
-        width: 70px;
-      }
-    }
-
-    /* ========== Animation สำหรับสับไพ่ (หมุนวงไพ่) ========== */
-    /* เวลา JS ใส่ class="shuffle-anim" ให้กับ .circle วงไพ่ทั้งวงจะหมุน */
-    .circle.shuffle-anim {
-      animation: shuffleRotate 1.5s ease-in-out;
-    }
-    /* หมุนไป–กลับ 1 รอบ (0.8 วินาที) */
-    @keyframes shuffleRotate {
-      0%   { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  </style>
-
-<link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
-<link rel="stylesheet" href="/v3/apps/shared/fortune-screens.css">
-<link rel="stylesheet" href="/v3/apps/NFCV.2/taro/results.css">
-<script src="/v3/apps/shared/meemon-theme.js" defer></script>
+  <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+  <link rel="stylesheet" href="/v3/apps/shared/fortune-screens.css">
+  <link rel="stylesheet" href="/v3/apps/NFCV.2/taro/results.css">
+  <script src="/v3/apps/shared/meemon-theme.js" defer></script>
 </head>
-
 <body>
-  <script src="/v3/apps/shared/token.js"></script>
-    <script>
-      window.onload = () => {
-        Token.useOnce({
-          cleanUrl: false,
-
-          // ครั้งแรก → เงียบ ๆ แค่เปิดหน้าให้ดู
-          onFirstUse() {
-            document.body.style.display = "block";
-          },
-
-          // ถ้าใช้โทเคนเดิมเข้าใหม่ (เช่น refresh / ส่งลิงก์ให้เพื่อนในเครื่องเดียวกัน)
-          onAlreadyUsed() {
-            window.location.replace("/v3/apps/NFCV.2/recover.html?app=tarot10&reason=used");
-          },
-
-          // ถ้าไม่มีโทเคน หรือโทเคนไม่ถูกต้อง
-          onInvalid() {
-            window.location.replace("/v3/apps/NFCV.2/recover.html?app=tarot10&reason=invalid");
-          },
-        });
-      };
-    </script>
-  
-  <div class="page">
-    <a class="fortune-navigation" href="/v3/apps/NFCV.2/home/token.html"><span aria-hidden="true">‹</span> กลับไปเมนูดูดวง</a>
-    <h1>ไพ่ทาโรต์ 10 ใบ</h1>
-    <div class="subtitle">
-      แตะเลือกไพ่ <b>10 ใบ</b> จากวงไพ่ด้านล่าง แล้วกดปุ่ม “ทำนาย”
-    </div>
-    <div id="count" role="status">เลือกแล้ว: 0 / 10</div>
-
-    <div class="circle-wrapper">
-      <div class="circle" id="deck" role="group" aria-label="วงไพ่ทาโรต์" aria-describedby="tarot-controls-note"></div>
-    </div>
-
-    <p id="tarot-controls-note" class="tarot-controls-note">ใช้ปุ่มลูกศรเลื่อนไพ่ แล้วกด Enter เพื่อเลือก</p>
-
-    <div class="btn-row">
-      <button id="shuffleBtn">สับไพ่</button>
-      <button id="cutBtn">ตัดไพ่</button>
-      <button id="submitBtn" disabled>ทำนาย</button>
-    </div>
+  <main class="page" data-tarot-draw="10" hidden>
+    <a class="fortune-navigation" href="/v3/fortune/tarot/"><span aria-hidden="true">‹</span> กลับไปเลือกจำนวนไพ่</a>
+    <h1 id="tarot-title">ไพ่ทาโรต์ 10 ใบ</h1>
+    <section class="tarot-picker" aria-labelledby="tarot-title">
+      <p class="subtitle">เลือกไพ่ <strong>10 ใบ</strong> จากวงไพ่ แล้วกดทำนาย เพื่ออ่านความหมายตามตำแหน่งทั้งสิบ</p>
+      <p id="count" role="status">เลือกแล้ว 0 จาก 10 ใบ</p>
+      <div class="circle-wrapper">
+        <div class="circle" id="deck" role="group" aria-label="วงไพ่ทาโรต์" aria-describedby="tarot-controls-note"></div>
+      </div>
+      <p id="tarot-controls-note" class="tarot-controls-note">ใช้ปุ่มลูกศรเลื่อนไพ่ แล้วกด Enter เพื่อเลือก</p>
+      <div class="btn-row">
+        <button type="button" id="shuffleBtn">สับไพ่</button>
+        <button type="button" id="cutBtn">ตัดไพ่</button>
+        <button type="button" id="submitBtn" disabled>ทำนาย</button>
+      </div>
+    </section>
 
     <section id="resultSection" class="tarot-results" aria-labelledby="tarot-result-heading" hidden>
-      <div class="tarot-overview">
-        <h2 id="tarot-result-heading" tabindex="-1">ภาพรวมคำทำนาย</h2>
-        <p class="tarot-overview-copy"></p>
-      </div>
-      <div class="tarot-reading-details">
-        <h2>ความหมายรายใบ</h2>
+      <header class="tarot-overview">
+        <div>
+          <h2 id="tarot-result-heading" tabindex="-1">ภาพรวมคำทำนาย</h2>
+          <p class="tarot-overview-copy"></p>
+        </div>
+        <button type="button" class="tarot-restart">เปิดไพ่ใหม่</button>
+      </header>
+      <section class="tarot-reading-details" aria-labelledby="tarot-details-heading">
+        <h2 id="tarot-details-heading">ความหมายรายใบ</h2>
         <ol class="tarot-results-grid" role="list"></ol>
-      </div>
+      </section>
       <p class="tarot-results-note">ใช้คำทำนายเป็นแนวทางประกอบการพิจารณาและตัดสินใจในแบบที่เหมาะกับคุณ</p>
       <dialog class="tarot-card-dialog" aria-labelledby="tarot-dialog-heading">
         <header>
@@ -248,205 +50,27 @@
       <template>
         <li class="tarot-card-detail">
           <button type="button" class="tarot-art" aria-haspopup="dialog">
-            <img loading="lazy" alt="" width="825" height="1426">
+            <img loading="lazy" alt="" width="480" height="720">
           </button>
           <div class="tarot-card-meta">
             <p class="tarot-position"></p>
             <h3></h3>
             <p class="tarot-english-name" lang="en"></p>
-            <p class="tarot-card-copy"></p>
+            <details class="tarot-card-disclosure" name="tarot-card-reading">
+              <summary>อ่านความหมาย</summary>
+              <p class="tarot-card-copy"></p>
+            </details>
           </div>
         </li>
       </template>
     </section>
-  </div>
+  </main>
+  <noscript><p>เปิด JavaScript เพื่อใช้งานไพ่ทาโรต์ <a href="/v3/fortune/tarot/">กลับไปเลือกจำนวนไพ่</a></p></noscript>
 
+  <script src="/v3/apps/shared/token.js"></script>
   <script src="/v3/apps/NFCV.2/taro/keyboard.js"></script>
   <script src="/v3/apps/NFCV.2/taro/cards.js"></script>
+  <script src="/v3/assets/tarot/thai-dawn/deck.js"></script>
   <script src="/v3/apps/NFCV.2/taro/results.js"></script>
-  <script>
-    const IMAGE_BASE = "/v3/apps/NFCV.2/taro/Picture/PrintaciousCo/";
-    const CARD_BACK = "Back of the cards.png";
-
-    const deckEl = document.getElementById("deck");
-    const deckControls = setupTarotDeck(deckEl);
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const countEl = document.getElementById("count");
-    const shuffleBtn = document.getElementById("shuffleBtn");
-    const cutBtn = document.getElementById("cutBtn");
-    const submitBtn = document.getElementById("submitBtn");
-    const resultSection = document.getElementById("resultSection");
-    const MAX_PICK = 10;
-
-    let deckOrder = [];
-    let selected = [];
-
-    function initDeck() {
-      deckOrder = TAROT_CARDS.map((_, i) => i);
-      shuffleArray(deckOrder);
-      selected = [];
-      countEl.textContent = `เลือกแล้ว: 0 / ${MAX_PICK}`;
-      submitBtn.disabled = true;
-      resultSection.hidden = true;
-      placeCards();
-    }
-
-    function shuffleArray(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-    }
-
-    function computeRadius() {
-      return Math.max(
-        60,
-        Math.min(deckEl.offsetWidth, deckEl.offsetHeight) / 2 - 40
-      );
-    }
-
-    function placeCards() {
-      const restoreFocus = deckEl.contains(document.activeElement);
-      deckEl.innerHTML = "";
-      const n = deckOrder.length;
-      const radius = computeRadius();
-
-      for (let i = 0; i < n; i++) {
-        const angle = (360 / n) * i;
-        const rad = angle * (Math.PI / 180);
-
-        const cardIndex = deckOrder[i];
-        const card = deckControls.createCard(i, selected.includes(cardIndex));
-        card.style.backgroundImage = `url("${IMAGE_BASE + CARD_BACK}")`;
-
-        const x = Math.cos(rad) * radius;
-        const y = Math.sin(rad) * radius;
-        card.style.transform =
-          `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle + 90}deg)`;
-
-        card.dataset.cardIndex = cardIndex;
-        card.addEventListener("click", () => toggleSelect(card));
-        deckEl.appendChild(card);
-      }
-      if (restoreFocus) deckEl.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
-    }
-
-    function toggleSelect(cardEl) {
-      if (deckEl.classList.contains("animating")) return;
-
-      const cardIndex = Number(cardEl.dataset.cardIndex);
-
-      if (!cardEl.classList.contains("selected")) {
-        if (selected.length >= MAX_PICK) return;
-        deckControls.setSelected(cardEl, true);
-        selected.push(cardIndex);
-      } else {
-        deckControls.setSelected(cardEl, false);
-        selected = selected.filter(i => i !== cardIndex);
-      }
-
-      countEl.textContent = `เลือกแล้ว: ${selected.length} / ${MAX_PICK}`;
-      submitBtn.disabled = (selected.length !== MAX_PICK);
-    }
-
-    function resetSelectionUI() {
-      selected = [];
-      countEl.textContent = `เลือกแล้ว: 0 / ${MAX_PICK}`;
-      submitBtn.disabled = true;
-      resultSection.hidden = true;
-
-      deckEl.querySelectorAll(".card.selected")
-        .forEach(card => deckControls.setSelected(card, false));
-    }
-
-    // ⭐ สับไพ่: หมุนวงไพ่ → สุ่มสำรับ → วางใหม่
-    shuffleBtn.addEventListener("click", () => {
-      if (deckEl.classList.contains("animating")) return;
-
-      deckEl.classList.add("animating", "shuffle-anim");
-      resetSelectionUI();
-
-      setTimeout(() => {
-        shuffleArray(deckOrder);
-        placeCards();
-        deckEl.classList.remove("shuffle-anim", "animating");
-      }, 800); // ต้องตรงกับเวลา animation 0.8s
-    });
-
-    // ฟังก์ชันตัดไพ่แบบ "บนสุดซ้อนล่างสุด" 3 รอบ
-    function fancyCut(times = 3) {
-      for (let t = 0; t < times; t++) {
-        const tmp = [];
-        let left = 0;
-        let right = deckOrder.length - 1;
-        while (left <= right) {
-          if (left === right) {
-            tmp.push(deckOrder[left]);
-          } else {
-            tmp.push(deckOrder[left], deckOrder[right]);
-          }
-          left++;
-          right--;
-        }
-        deckOrder = tmp;
-      }
-    }
-
-    // 🐢 ตัดไพ่: รวบกอง → fancyCut → กระจายใหม่ (แบบช้าลง)
-    cutBtn.addEventListener("click", () => {
-      if (deckEl.classList.contains("animating")) return;
-      const cards = Array.from(deckEl.querySelectorAll(".card"));
-      if (!cards.length) return;
-
-      deckEl.classList.add("animating");
-      resetSelectionUI();
-
-      // 1) ไพ่ทุกใบวิ่งเข้ากลาง (ช้าลง)
-      cards.forEach(card => {
-        card.style.transition = "transform 0.6s ease";
-        card.style.transform = "translate(-50%, -50%) scale(1)";
-      });
-
-      // 2) ทำ fancyCut + กระจายออกใหม่ (ช้าลง)
-      setTimeout(() => {
-        fancyCut(3);
-        const n = deckOrder.length;
-        const radius = computeRadius();
-
-        cards.forEach((card, i) => {
-          const angle = (360 / n) * i;
-          const rad = angle * (Math.PI / 180);
-          const x = Math.cos(rad) * radius;
-          const y = Math.sin(rad) * radius;
-          const cardIndex = deckOrder[i];
-          card.dataset.cardIndex = cardIndex;
-          card.style.transform =
-            `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle + 90}deg)`;
-        });
-
-        setTimeout(() => {
-          cards.forEach(card => {
-            card.style.transition = "";
-          });
-          deckEl.classList.remove("animating");
-        }, 600);
-      }, 600);
-    });
-
-    submitBtn.addEventListener("click", () => {
-      if (selected.length !== MAX_PICK) return;
-      renderTarotResults(resultSection, selected.map((index) => TAROT_CARDS[index]), IMAGE_BASE);
-      resultSection.hidden = false;
-      document.getElementById("tarot-result-heading").focus({ preventScroll: true });
-      resultSection.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
-    });
-
-
-    window.addEventListener("resize", () => {
-      placeCards();
-    });
-
-    initDeck();
-  </script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   const preferenceKey = "meemon:v3:theme";
   const paletteKey = "meemon:v3:palette";
   const appearanceOptions = { system: "ตามระบบ", light: "สว่าง", dark: "มืด" };
-  const paletteOptions = { "purple-gold": "ม่วง–เหลือง", "purple-orange": "ม่วง–ส้ม", "purple-white": "ม่วง–ขาว" };
+  const paletteOptions = { "purple-black": "ม่วง–ดำ", "purple-gold": "ม่วง–เหลือง", "purple-orange": "ม่วง–ส้ม", "purple-white": "ม่วง–ขาว" };
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const standaloneApps = [
     ["/color2026/", "calendar"],
@@ -33,8 +33,8 @@
     }
   }
 
-  let appearance = readPreference(preferenceKey, appearanceOptions, "system");
-  let palette = readPreference(paletteKey, paletteOptions, "purple-gold");
+  let appearance = readPreference(preferenceKey, appearanceOptions, "dark");
+  let palette = readPreference(paletteKey, paletteOptions, "purple-black");
   function applyTheme() {
     root.dataset.theme = appearance;
     root.dataset.palette = palette;
@@ -100,8 +100,8 @@
   });
 
   function refreshSettings() {
-    appearance = readPreference(preferenceKey, appearanceOptions, "system", appearance);
-    palette = readPreference(paletteKey, paletteOptions, "purple-gold", palette);
+    appearance = readPreference(preferenceKey, appearanceOptions, "dark", appearance);
+    palette = readPreference(paletteKey, paletteOptions, "purple-black", palette);
     applyTheme();
     for (const control of panel.querySelectorAll("input")) {
       control.checked = control.value === (control.name === preferenceKey ? appearance : palette);

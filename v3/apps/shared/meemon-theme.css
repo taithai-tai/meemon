@@ -1,4 +1,5 @@
 @import url("/v3/assets/fonts/ibm-plex-sans-thai-looped.css");
+@import url("/v3/apps/shared/liquid-glass.css");
 
 :root[data-meemon-legacy] {
   color-scheme: dark;
@@ -28,6 +29,25 @@
   --meemon-app-line: #54376e33;
   --meemon-app-rim: #fffcffdc;
   --meemon-app-star: #936318;
+}
+
+:root[data-meemon-legacy][data-palette="purple-black"] {
+  --meemon-app-swatch: #100a19;
+}
+
+:root[data-meemon-legacy][data-palette="purple-black"][data-meemon-theme="dark"] {
+  --meemon-app-bg: #100a19;
+  --meemon-app-surface: #1e142b;
+  --meemon-app-raised: #2d1d40;
+  --meemon-app-accent: #c9a8ef;
+  --meemon-app-accent-ink: #241530;
+  --meemon-app-star: #e2c8ff;
+}
+
+:root[data-meemon-legacy][data-palette="purple-black"][data-meemon-theme="light"] {
+  --meemon-app-accent: #5e327f;
+  --meemon-app-accent-ink: #fff;
+  --meemon-app-star: #8452a9;
 }
 
 :root[data-meemon-legacy][data-palette="purple-orange"] {
