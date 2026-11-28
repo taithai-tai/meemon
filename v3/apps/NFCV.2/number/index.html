@@ -80,12 +80,12 @@
 
           // ถ้าใช้โทเคนเดิมเข้าใหม่ (เช่น refresh / ส่งลิงก์ให้เพื่อนในเครื่องเดียวกัน)
           onAlreadyUsed() {
-            window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+            window.location.replace("/v3/apps/NFCV.2/recover.html?app=number&reason=used");
           },
 
           // ถ้าไม่มีโทเคน หรือโทเคนไม่ถูกต้อง
           onInvalid() {
-            window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+            window.location.replace("/v3/apps/NFCV.2/recover.html?app=number&reason=invalid");
           },
         });
       };
@@ -94,6 +94,7 @@
   <div class="orb" aria-hidden="true"></div>
   <main class="app" role="main">
     <header>
+      <a class="fortune-navigation" href="/v3/apps/NFCV.2/home/token.html"><span aria-hidden="true">‹</span> กลับไปเมนูดูดวง</a>
       <h1>เลขนำโชคของคุณ</h1>
     </header>
 

@@ -23,9 +23,15 @@
     <script src="/v3/apps/shared/token.js"></script>
     <script>
       window.onload = () => {
+        const previews = new Map([
+          ['1.1', 'Vbata1.1.html'],
+          ['1.2', 'Vbata1.2.html'],
+          ['1.3', 'Vbata1.3.html'],
+          ['1.4', 'Vbata1.4.html'],
+        ]);
+        const preview = new URLSearchParams(window.location.search).get('preview');
         Token.create({
-          target: "/v3/apps/NFCV.2/home/index.html"
-          // หรือ "/v3/apps/NFCV.2/home/" ถ้ามี index.html อยู่ในนั้น
+          target: `/v3/apps/NFCV.2/home/${previews.get(preview) ?? 'index.html'}`
         });
       };
     </script>

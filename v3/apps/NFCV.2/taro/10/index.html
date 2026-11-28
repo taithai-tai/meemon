@@ -258,18 +258,19 @@
 
           // ถ้าใช้โทเคนเดิมเข้าใหม่ (เช่น refresh / ส่งลิงก์ให้เพื่อนในเครื่องเดียวกัน)
           onAlreadyUsed() {
-            window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+            window.location.replace("/v3/apps/NFCV.2/recover.html?app=tarot10&reason=used");
           },
 
           // ถ้าไม่มีโทเคน หรือโทเคนไม่ถูกต้อง
           onInvalid() {
-            window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+            window.location.replace("/v3/apps/NFCV.2/recover.html?app=tarot10&reason=invalid");
           },
         });
       };
     </script>
   
   <div class="page">
+    <a class="fortune-navigation" href="/v3/apps/NFCV.2/home/token.html"><span aria-hidden="true">‹</span> กลับไปเมนูดูดวง</a>
     <h1>ไพ่ทาโรต์ 10 ใบ</h1>
     <div class="subtitle">
       แตะเลือกไพ่ <b>10 ใบ</b> จากวงไพ่ด้านล่าง แล้วกดปุ่ม “ทำนาย”
@@ -277,8 +278,10 @@
     <div id="count" role="status">เลือกแล้ว: 0 / 10</div>
 
     <div class="circle-wrapper">
-      <div class="circle" id="deck"></div>
+      <div class="circle" id="deck" role="group" aria-label="วงไพ่ทาโรต์" aria-describedby="tarot-controls-note"></div>
     </div>
+
+    <p id="tarot-controls-note" class="tarot-controls-note">ใช้ปุ่มลูกศรเลื่อนไพ่ แล้วกด Enter เพื่อเลือก</p>
 
     <div class="btn-row">
       <button id="shuffleBtn">สับไพ่</button>
@@ -287,7 +290,7 @@
     </div>
 
     <div id="resultSection">
-      <h2>ผลการทำนาย 10 ใบของคุณ</h2>
+      <h2 tabindex="-1">ผลการทำนาย 10 ใบของคุณ</h2>
       <div class="result-grid" id="resultGrid"></div>
       <div class="disclaimer">
         *ความหมายใช้เป็นแนวทางเท่านั้น การตัดสินใจทุกอย่างขึ้นอยู่กับตัวคุณเอง 🌙
@@ -295,6 +298,7 @@
     </div>
   </div>
 
+  <script src="/v3/apps/NFCV.2/taro/keyboard.js"></script>
   <script>
     const IMAGE_BASE = "/v3/apps/NFCV.2/taro/Picture/PrintaciousCo/";
     const CARD_BACK = "Back of the cards.png";
@@ -390,6 +394,8 @@
     ];
 
     const deckEl = document.getElementById("deck");
+    const deckControls = setupTarotDeck(deckEl);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const countEl = document.getElementById("count");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const cutBtn = document.getElementById("cutBtn");
@@ -426,6 +432,7 @@
     }
 
     function placeCards() {
+      const restoreFocus = deckEl.contains(document.activeElement);
       deckEl.innerHTML = "";
       const n = deckOrder.length;
       const radius = computeRadius();
@@ -434,8 +441,8 @@
         const angle = (360 / n) * i;
         const rad = angle * (Math.PI / 180);
 
-        const card = document.createElement("div");
-        card.className = "card";
+        const cardIndex = deckOrder[i];
+        const card = deckControls.createCard(i, selected.includes(cardIndex));
         card.style.backgroundImage = `url("${IMAGE_BASE + CARD_BACK}")`;
 
         const x = Math.cos(rad) * radius;
@@ -443,22 +450,24 @@
         card.style.transform =
           `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${angle + 90}deg)`;
 
-        const cardIndex = deckOrder[i];
         card.dataset.cardIndex = cardIndex;
         card.addEventListener("click", () => toggleSelect(card));
         deckEl.appendChild(card);
       }
+      if (restoreFocus) deckEl.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
     }
 
     function toggleSelect(cardEl) {
+      if (deckEl.classList.contains("animating")) return;
+
       const cardIndex = Number(cardEl.dataset.cardIndex);
 
       if (!cardEl.classList.contains("selected")) {
         if (selected.length >= MAX_PICK) return;
-        cardEl.classList.add("selected");
+        deckControls.setSelected(cardEl, true);
         selected.push(cardIndex);
       } else {
-        cardEl.classList.remove("selected");
+        deckControls.setSelected(cardEl, false);
         selected = selected.filter(i => i !== cardIndex);
       }
 
@@ -473,7 +482,7 @@
       resultSection.style.display = "none";
 
       deckEl.querySelectorAll(".card.selected")
-        .forEach(c => c.classList.remove("selected"));
+        .forEach(card => deckControls.setSelected(card, false));
     }
 
     // ⭐ สับไพ่: หมุนวงไพ่ → สุ่มสำรับ → วางใหม่
@@ -590,7 +599,8 @@
       });
     
       resultSection.style.display = "block";
-      resultSection.scrollIntoView({ behavior: "smooth" });
+      resultSection.querySelector("h2").focus({ preventScroll: true });
+      resultSection.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth" });
     });
 
 

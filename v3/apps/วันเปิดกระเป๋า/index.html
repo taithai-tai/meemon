@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th" data-meemon-legacy="wallet-lunar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ฤกษ์เปิดกระเป๋าเรียกทรัพย์ | Meemon</title>
+  <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+  <link rel="stylesheet" href="/v3/apps/shared/archive-linked-screens.css">
+  <script src="/v3/apps/shared/meemon-theme.js" defer></script>
+  <script src="./wallet-date.js" defer></script>
+</head>
+<body class="archive-linked-page">
+  <div class="archive-linked-shell">
+    <nav class="archive-linked-nav" aria-label="Meemon">
+      <a class="archive-linked-brand" href="/v3/"><img src="/v3/assets/brand/mark.svg" width="36" height="36" alt="">Meemon</a>
+      <a href="/v3/legacy/">คลังแอป</a>
+    </nav>
+    <main>
+      <section id="landingPage" class="archive-linked-panel wallet-launcher" aria-labelledby="wallet-title">
+        <header>
+          <h1 id="wallet-title">ฤกษ์เปิดกระเป๋าเรียกทรัพย์</h1>
+          <p>เลือกประเภทงานเพื่อดูฤกษ์ตามปฏิทินจันทรคติ</p>
+        </header>
+        <img class="wallet-launch-art" src="/v3/assets/app-icons/wallet-opening.png" width="256" height="256" alt="">
+        <div class="wallet-mode-list">
+          <button class="archive-linked-choice" type="button" data-wallet-mode="normal">
+            <span><strong>บุคคลทั่วไป</strong><small>ค้าขาย งานประจำ และธุรกิจทั่วไป</small></span>
+          </button>
+          <button class="archive-linked-choice" type="button" data-wallet-mode="gray">
+            <span><strong>สายเทา / กลางคืน</strong><small>งานกลางคืน ธุรกิจสีเทา และเสี่ยงโชค</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section id="mainApp" class="archive-linked-panel wallet-calculator" aria-labelledby="calculator-title" hidden>
+        <div class="wallet-controls">
+          <button id="wallet-back" class="archive-linked-back" type="button">เปลี่ยนประเภทงาน</button>
+          <h1 id="calculator-title" tabindex="-1">ดูฤกษ์เปิดกระเป๋า</h1>
+          <p id="displayModeText"></p>
+          <label for="datePicker">วันที่ต้องการตรวจสอบ</label>
+          <input id="datePicker" name="date" type="date">
+        </div>
+        <div class="wallet-phase">
+          <div class="wallet-moon" aria-hidden="true"><div id="moonGlow"></div><div id="moonVisual"></div></div>
+          <div aria-live="polite">
+            <h2 id="lunarPhaseText"></h2>
+            <p id="moonAgeText"></p>
+          </div>
+        </div>
+        <div id="resultCard" class="wallet-result" aria-live="polite" hidden>
+          <h2 id="resultTitle"></h2>
+          <p id="resultDesc"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

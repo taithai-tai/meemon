@@ -10,6 +10,36 @@
   background: var(--meemon-app-bg);
 }
 
+.fortune-navigation {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--fortune-rule);
+  border-radius: 10px;
+  background: var(--fortune-paper);
+  color: var(--fortune-ink);
+  font-size: .875rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.fortune-navigation:hover { background: var(--fortune-quiet); }
+.fortune-navigation:active { background: var(--fortune-rule); }
+.fortune-navigation [aria-hidden] { font-size: 1.4em; line-height: 1; }
+.fortune-navigation-bar { width: min(100%, 55rem); margin: 0 auto; }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in srgb, white, black)) {
+  .fortune-navigation {
+    background: color-mix(in srgb, var(--fortune-paper) 84%, transparent);
+    box-shadow: inset 0 1px 0 var(--meemon-app-rim);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
+    backdrop-filter: blur(12px) saturate(1.15);
+  }
+}
+
 /* Launcher */
 :root[data-meemon-legacy="fortune-home"] .app-shell {
   width: min(calc(100% - 32px), 68rem);
@@ -28,6 +58,7 @@
 }
 
 :root[data-meemon-legacy="fortune-home"] .brand-logo-img { width: 52px; height: 52px; }
+:root[data-meemon-legacy="fortune-home"] .brand { color: var(--fortune-ink); text-decoration: none; }
 :root[data-meemon-legacy="fortune-home"] .brand-text-main { letter-spacing: .025em; }
 :root[data-meemon-legacy="fortune-home"] :is(.brand-text-sub, .user-pill) { font-size: .8125rem; }
 :root[data-meemon-legacy="fortune-home"] .user-pill { background: var(--fortune-quiet); border-color: var(--fortune-rule); }
@@ -94,6 +125,7 @@
 /* Tarot deck and reading */
 :root[data-meemon-legacy="tarot"] body { padding: 32px 16px 48px; }
 :root[data-meemon-legacy="tarot"] .page { width: min(100%, 65rem); max-width: none; margin: 0 auto; }
+:root[data-meemon-legacy="tarot"] .fortune-navigation { display: flex; width: max-content; margin: 0 0 12px; }
 :root[data-meemon-legacy="tarot"] h1 { margin: 4px 0 8px; font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 550; letter-spacing: -.025em; text-transform: none; }
 :root[data-meemon-legacy="tarot"] .subtitle { width: min(100%, 34rem); margin: 0 auto; font-size: .9375rem; }
 :root[data-meemon-legacy="tarot"] #count { margin: 16px 0 12px; color: var(--fortune-gold); font-size: .9375rem; font-variant-numeric: tabular-nums; }
@@ -127,6 +159,9 @@
 
 :root[data-meemon-legacy="tarot"] .circle .card { padding: 0; border: 1px solid var(--fortune-rule); border-radius: 7px; box-shadow: 0 2px 5px rgb(0 0 0 / 25%); }
 :root[data-meemon-legacy="tarot"] .circle .card.selected { border-color: var(--fortune-gold); outline-color: var(--fortune-gold); }
+:root[data-meemon-legacy="tarot"] .circle button.card { min-width: 45px; }
+:root[data-meemon-legacy="tarot"] .circle .card:focus-visible { z-index: 6; filter: brightness(1.1); }
+:root[data-meemon-legacy="tarot"] .tarot-controls-note { margin: 8px auto; color: var(--fortune-meta); font-size: .875rem; }
 :root[data-meemon-legacy="tarot"] :is(.btn-row, div:has(> #shuffleBtn)) { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 
 :root[data-meemon-legacy="tarot"] :is(#shuffleBtn, #cutBtn, #submitBtn) {
@@ -214,11 +249,13 @@
 :root:is([data-meemon-legacy="seimsee"], [data-meemon-legacy="wood"]) :is(.result-title, .meaning-main, .modal-title) { font-size: 1.125rem; font-weight: 550; }
 :root:is([data-meemon-legacy="seimsee"], [data-meemon-legacy="wood"]) :is(.result-number, .result-advice-label) { color: var(--fortune-gold); }
 :root:is([data-meemon-legacy="seimsee"], [data-meemon-legacy="wood"]) :is(.modal-close, .modal-close-btn, .modal-actions button) { min-width: 44px; min-height: 44px; border-radius: 10px; }
+:root:is([data-meemon-legacy="seimsee"], [data-meemon-legacy="wood"]) .fortune-navigation { grid-column: 1 / -1; margin-block-end: 12px; }
 
 @media (min-width: 650px) {
   :root[data-meemon-legacy="seimsee"] .app > .card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 12px 24px; align-items: start; text-align: start; }
   :root[data-meemon-legacy="seimsee"] .app > .card > :is(.header, .hint, .tap-status, .draw-btn, #drawBtn) { grid-column: 1; text-align: start; }
-  :root[data-meemon-legacy="seimsee"] .app > .card > .shake-box { grid-area: 1 / 2 / span 4 / 3; }
+  :root[data-meemon-legacy="seimsee"] .app > .card > .shake-box { grid-column: 2; grid-row: 1 / span 4; }
+  :root[data-meemon-legacy="seimsee"] .app > .card:has(> .fortune-navigation) > .shake-box { grid-row-start: 2; }
   :root[data-meemon-legacy="seimsee"] .app > .card > :is(.result-card, .history, .footer) { grid-column: 1 / -1; }
   :root[data-meemon-legacy="wood"] .app-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px; }
   :root[data-meemon-legacy="wood"] .app-inner > .header { margin: 0; text-align: start; }
@@ -229,6 +266,8 @@
 :root[data-meemon-legacy="number"] .orb { display: none; }
 :root[data-meemon-legacy="number"] .app { display: grid; align-content: center; justify-content: normal; gap: 16px; width: min(100%, 51rem); margin: 0 auto; padding: var(--fortune-space); }
 :root[data-meemon-legacy="number"] .app h1 { color: var(--fortune-ink); font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 550; letter-spacing: -.015em; }
+:root[data-meemon-legacy="number"] .app header { text-align: start; }
+:root[data-meemon-legacy="number"] .fortune-navigation { margin-block-end: 12px; }
 :root[data-meemon-legacy="number"] .app .card { max-width: none; padding: clamp(12px, 3vw, 24px); border: 1px solid var(--fortune-rule); border-radius: 18px; }
 :root[data-meemon-legacy="number"] .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px); padding: 0; }
 :root[data-meemon-legacy="number"] .slot { min-width: 0; min-height: clamp(70px, 14vw, 124px); padding: 6px 6px 18px; border: 1px solid var(--fortune-rule); background: var(--fortune-quiet); }
@@ -277,24 +316,27 @@
 /* Birth-day colour calendar */
 :root[data-meemon-legacy="calendar"] [data-fortune-calendar] { width: min(calc(100% - 32px), 63rem); max-width: none; padding-inline: 0; }
 :root[data-meemon-legacy="calendar"] [data-fortune-calendar] h1 { color: var(--fortune-ink); font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 550; letter-spacing: -.025em; }
+:root[data-meemon-legacy="calendar"] [data-fortune-calendar] .fortune-navigation { margin-block-end: 16px; }
+:root[data-meemon-legacy="calendar"] .fortune-calendar-note { color: var(--fortune-meta); font-size: .9375rem; }
 :root[data-meemon-legacy="calendar"] :is([data-fortune-calendar] h1 span, [data-fortune-palette] h2) { background: none; color: var(--fortune-ink); -webkit-text-fill-color: currentColor; font-style: normal; }
 :root[data-meemon-legacy="calendar"] [data-fortune-days] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr)); gap: 12px; }
-:root[data-meemon-legacy="calendar"] [data-fortune-days] button { min-height: 76px; margin: 0; border: 1px solid var(--fortune-rule); border-radius: 12px; background: var(--fortune-paper); box-shadow: none; backdrop-filter: none; }
-:root[data-meemon-legacy="calendar"] [data-fortune-days] button h3 { color: var(--fortune-ink); font-size: .9375rem; }
-:root[data-meemon-legacy="calendar"] [data-fortune-days] button p { color: var(--fortune-meta); font-size: .8125rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+:root[data-meemon-legacy="calendar"] [data-fortune-days] button { min-height: 76px; justify-content: flex-start; gap: 8px; margin: 0; border: 1px solid var(--fortune-rule); border-radius: 12px; background: var(--fortune-paper); box-shadow: none; backdrop-filter: none; }
+:root[data-meemon-legacy="calendar"] .fortune-calendar-day { min-width: 0; color: var(--fortune-ink); font-size: .9375rem; }
+:root[data-meemon-legacy="calendar"] .fortune-calendar-symbol { display: grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; border-radius: 8px; background: var(--fortune-quiet); }
+:root[data-meemon-legacy="calendar"] .fortune-calendar-symbol svg { width: 18px; height: 18px; }
 :root[data-meemon-legacy="calendar"] [data-fortune-days] button:hover { background: var(--fortune-quiet); }
-:root[data-meemon-legacy="calendar"] [data-fortune-back] { min-width: 44px; min-height: 44px; color: var(--fortune-ink); border: 1px solid var(--fortune-rule); border-radius: 10px; background: var(--fortune-paper); }
 :root[data-meemon-legacy="calendar"] [data-fortune-palette] { width: min(calc(100% - 32px), 63rem); max-width: none; }
 :root[data-meemon-legacy="calendar"] [data-fortune-palette] main { padding-inline: 0; }
 :root[data-meemon-legacy="calendar"] [data-fortune-colors] { grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; }
 :root[data-meemon-legacy="calendar"] [data-fortune-ambient] { display: none; }
 :root[data-meemon-legacy="calendar"] [data-fortune-panel] { border-color: var(--fortune-rule); border-radius: 16px; background: var(--fortune-paper); color: var(--fortune-ink); box-shadow: none; backdrop-filter: none; }
 :root[data-meemon-legacy="calendar"] [data-fortune-panel] :is(h3, p) { color: var(--fortune-ink); }
-:root[data-meemon-legacy="calendar"] [data-fortune-flip] { border-radius: 14px; }
+:root[data-meemon-legacy="calendar"] [data-fortune-flip] { height: clamp(150px, 26vw, 208px); border-radius: 14px; }
 :root[data-meemon-legacy="calendar"] [data-fortune-flip] .flip-inner { transition: transform 320ms var(--fortune-ease); }
-:root[data-meemon-legacy="calendar"] [data-fortune-flip] .animate-pulse-slow { animation: none; }
-:root[data-meemon-legacy="calendar"] [data-fortune-card-back] { border-color: var(--fortune-rule); border-radius: 14px; background: var(--fortune-paper); box-shadow: none; }
-:root[data-meemon-legacy="calendar"] [data-fortune-card-back] :is(h4, p) { color: var(--fortune-ink); text-shadow: none; }
+:root[data-meemon-legacy="calendar"] .fortune-color-front { display: grid; align-items: end; justify-items: start; overflow: hidden; padding: 12px; border: 1px solid var(--fortune-rule); border-radius: 14px; }
+:root[data-meemon-legacy="calendar"] .fortune-flip-label { z-index: 1; border-radius: 6px; padding: 4px 8px; background: #211a1a; color: #fffaf2; font-size: .875rem; }
+:root[data-meemon-legacy="calendar"] [data-fortune-card-back] { border: 1px solid var(--fortune-rule); border-radius: 14px; background: var(--fortune-paper); color: var(--fortune-ink); }
+:root[data-meemon-legacy="calendar"] [data-fortune-palette] main .fortune-calendar-note { margin-block-start: 0; }
 
 @media (max-width: 560px) {
   :root[data-meemon-legacy="fortune-home"] .hero-card { padding: 20px; }
@@ -311,6 +353,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root[data-meemon-legacy="calendar"] #stars-container .animate-twinkle,
+  :root[data-meemon-legacy="fortune-day"] :is(.cell-highlight, .slide-up) { animation: none; }
   :root[data-meemon-legacy="calendar"] [data-fortune-flip] .flip-inner { transition: none; }
   :root[data-meemon-legacy="tarot"] .circle.shuffle-anim { animation: none; }
   :root[data-meemon-legacy="fortune-home"] :is(.feature-card, .icon-button, .hero-main-btn):active { transform: none; }

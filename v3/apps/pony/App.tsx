@@ -131,7 +131,7 @@ const App: React.FC = () => {
 
       <footer className="v3-horse-footer">
         <p>© ๒๕๖๘ พลังม้าพาหนะเทวา</p>
-        <p className="mt-1 opacity-40">ศาสตร์ความเชื่อเพื่อพลังงานที่ดี</p>
+        <a href="/v3/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">กลับหน้าแรก Meemon</a>
       </footer>
 
       {selectedChant && (

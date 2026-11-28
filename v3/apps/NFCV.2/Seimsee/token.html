@@ -23,9 +23,10 @@
     <script src="/v3/apps/shared/token.js"></script>
     <script>
       window.onload = () => {
+        const preview = new URLSearchParams(window.location.search).get('preview');
+        const page = preview === '1.5' ? 'bataV1.5.html' : 'index.html';
         Token.create({
-          target: "/v3/apps/NFCV.2/Seimsee"
-          // หรือ "/v3/apps/NFCV.2/home/" ถ้ามี index.html อยู่ในนั้น
+          target: `/v3/apps/NFCV.2/Seimsee/${page}`
         });
       };
     </script>

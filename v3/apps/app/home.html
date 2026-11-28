@@ -63,8 +63,7 @@
       <span id="avatar">U</span>
     </div>
     <div class="min-w-0">
-      <div id="username" class="font-bold text-yellow-300 truncate">User</div>
-      <div id="uidText" class="text-xs muted truncate w-56">uid</div>
+      <div id="username" class="font-bold text-yellow-300 truncate">บัญชีของคุณ</div>
     </div>
   </div>
 
@@ -78,119 +77,47 @@
   <div class="glass p-4 text-center">
     <i class="fa-solid fa-coins" aria-hidden="true"></i>
     <div class="text-xs muted">แต้มบุญ</div>
-    <div id="points" class="text-2xl font-bold text-yellow-300">0</div>
+    <div id="points" class="text-2xl font-bold text-yellow-300">—</div>
   </div>
 
   <div class="glass p-4 text-center">
     <i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i>
     <div class="text-xs muted">ธูปคงเหลือ</div>
-    <div id="incense" class="text-2xl font-bold">0</div>
+    <div id="incense" class="text-2xl font-bold">—</div>
   </div>
 </div>
 
-<!-- ===== Main Actions ===== -->
 <div class="v3-account-menu">
-
-  <!-- 🔥 Ritual -->
-  <button class="btn-gold" onclick="goRitual()">
-    <i class="fa-solid fa-fire-flame-simple" aria-hidden="true"></i> จุดธูปขอเลข
-  </button>
-
-  <!-- 💰 Topup -->
-  <button class="btn-outline" onclick="goTopup()">
-    <i class="fa-solid fa-coins" aria-hidden="true"></i> เติมแต้มบุญ
-  </button>
-
-  <!-- 🛒 Shop -->
-  <button class="glass p-4 flex items-center justify-between tile-btn" onclick="goShop()">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-300">
-        <i class="fa-solid fa-shop"></i>
-      </div>
-      <div>
-        <div class="font-bold">ร้านค้าธูป</div>
-        <div class="text-xs muted">ซื้อธูปด้วยแต้มบุญ</div>
-      </div>
-    </div>
-    <i class="fa-solid fa-chevron-right text-white/50"></i>
-  </button>
-
-  <!-- 🕘 History -->
-  <button class="glass p-4 flex items-center justify-between tile-btn" onclick="goHistory()">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-300">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-      </div>
-      <div>
-        <div class="font-bold">ประวัติการจุด</div>
-        <div class="text-xs muted">ดูผลย้อนหลัง</div>
-      </div>
-    </div>
-    <i class="fa-solid fa-chevron-right text-white/50"></i>
-  </button>
-
+  <a class="v3-auth-primary flex items-center justify-center gap-2" href="/v3/apps/NFCV.2/number/">
+    <i class="fa-solid fa-dice" aria-hidden="true"></i> สุ่มเลขมงคลฟรี
+  </a>
+  <a class="v3-auth-secondary flex items-center justify-center" href="/v3/apps/app/topup.html">สถานะการเติมแต้มบุญ</a>
 </div>
 
-<!-- ===== Footer ===== -->
-<div class="text-center text-xs text-white/40 mt-10">
-  Meemon © 2025
-</div>
+<p class="v3-auth-footer">ขณะนี้ยังไม่แสดงยอดแต้มบุญ ธูป และประวัติการจุดธูปในบัญชีนี้</p>
+<p class="v3-auth-footer"><a href="/v3/" class="underline">กลับหน้าแรก Meemon</a></p>
 </main>
 
-<script src="config.js">
-/* ================= CONFIG ================= */
-// (ยังเก็บไว้ตามไฟล์เดิมของคุณ — ต่อไปค่อยใช้เรียก getWallet จริง)
-const API_URL = window.MEEMON_API_URL;
-
-/* ================= AUTH CHECK ================= */
+<script>
 const uid = localStorage.getItem("MEEMON_UID");
-if (!uid) {
-  // ✅ ใช้ path แบบ absolute กันเพี้ยนโฟลเดอร์
+const lineSession = sessionStorage.getItem("MEEMON_IDTOKEN");
+
+if (uid) {
+  const email = uid.startsWith("email:") ? uid.slice(6) : "";
+  document.getElementById("username").textContent = email || "บัญชี Meemon";
+  document.getElementById("avatar").textContent = (email || uid).charAt(0).toUpperCase();
+} else if (lineSession) {
+  document.getElementById("username").textContent = "บัญชี LINE";
+  document.getElementById("avatar").textContent = "L";
+} else {
   location.replace("/v3/apps/app/login.html");
 }
 
-/* ================= UI ================= */
-document.getElementById("uidText").innerText = uid;
-document.getElementById("avatar").innerText = uid.charAt(0).toUpperCase();
-document.getElementById("username").innerText =
-  uid.startsWith("email:") ? uid.replace("email:", "") : "Meemon User";
-
-/* ================= NAV ================= */
-function goTopup(){
-  // ✅ ไปหน้าเติมแต้มบุญ (อยู่ /app/)
-  location.href = "/v3/apps/app/topup.html";
-}
-function goRitual(){
-  // ถ้าคุณมี ritual อยู่ไฟล์ไหน ให้แก้เป็นของจริงได้
-  // location.href = "/v3/apps/app/ritual.html";
-  alert("ยังไม่ได้ผูกหน้า 'จุดธูปขอเลข' (ตั้งค่าไฟล์ปลายทางได้ใน goRitual())");
-}
-function goShop(){
-  // ถ้าคุณมี shop อยู่ไฟล์ไหน ให้แก้เป็นของจริงได้
-  // location.href = "/v3/apps/app/shop.html";
-  alert("ยังไม่ได้ผูกหน้า 'ร้านค้าธูป' (ตั้งค่าไฟล์ปลายทางได้ใน goShop())");
-}
-function goHistory(){
-  // ถ้าคุณมี history อยู่ไฟล์ไหน ให้แก้เป็นของจริงได้
-  // location.href = "/v3/apps/app/history.html";
-  alert("ยังไม่ได้ผูกหน้า 'ประวัติการจุด' (ตั้งค่าไฟล์ปลายทางได้ใน goHistory())");
-}
-
-/* ================= LOAD WALLET ================= */
-async function loadWallet() {
-  // ตอนนี้ยังไม่ได้ทำ action:getWallet ใน Apps Script ในไฟล์นี้
-  // เลยแสดงเป็น 0 ไปก่อนเหมือนเดิม
-  document.getElementById("points").innerText = "0";
-  document.getElementById("incense").innerText = "0";
-}
-
-/* ================= LOGOUT ================= */
 function logout() {
   localStorage.removeItem("MEEMON_UID");
+  sessionStorage.removeItem("MEEMON_IDTOKEN");
   location.replace("/v3/apps/app/login.html");
 }
-
-loadWallet();
 </script>
 
 </body>

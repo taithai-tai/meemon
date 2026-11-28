@@ -382,12 +382,12 @@
 
           // ถ้าใช้โทเคนเดิมเข้าใหม่ (เช่น refresh / ส่งลิงก์ให้เพื่อนในเครื่องเดียวกัน)
           onAlreadyUsed() {
-            window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+            window.location.replace("/v3/apps/NFCV.2/recover.html?app=wood&reason=used");
           },
 
           // ถ้าไม่มีโทเคน หรือโทเคนไม่ถูกต้อง
           onInvalid() {
-            window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+            window.location.replace("/v3/apps/NFCV.2/recover.html?app=wood&reason=invalid");
           },
         });
       };
@@ -395,6 +395,7 @@
   
   <div class="app">
     <div class="app-inner">
+      <a class="fortune-navigation" href="/v3/apps/NFCV.2/home/token.html"><span aria-hidden="true">‹</span> กลับไปเมนูดูดวง</a>
       <div class="header">
         <div class="badge">
           <div class="badge-dot"></div>

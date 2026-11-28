@@ -321,12 +321,12 @@
 
         // ถ้าใช้โทเคนเดิมเข้าใหม่ (เช่น refresh / ส่งลิงก์ให้เพื่อนในเครื่องเดียวกัน)
         onAlreadyUsed() {
-          window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+          window.location.replace("/v3/apps/NFCV.2/recover.html?app=fortune&preview=1.3&reason=used");
         },
 
         // ถ้าไม่มีโทเคน หรือโทเคนไม่ถูกต้อง
         onInvalid() {
-          window.location.href = "/v3/apps/NFCV.2/sorry.jpg";
+          window.location.replace("/v3/apps/NFCV.2/recover.html?app=fortune&preview=1.3&reason=invalid");
         },
       });
     };
@@ -335,7 +335,7 @@
   <div class="app-shell">
     <!-- HEADER -->
     <header class="top-bar">
-      <div class="brand">
+      <a class="brand" href="/v3/#apps" aria-label="กลับไปยังแอป Meemon">
         <img class="brand-logo-img"
              src="/v3/apps/NFCV.2/home/logo.png"
              alt="MEEMON Logo">
@@ -343,7 +343,7 @@
           <div class="brand-text-main">MEEMON</div>
           <div class="brand-text-sub">เว็บรวมดูดวง & เสี่ยงทายออนไลน์</div>
         </div>
-      </div>
+      </a>
 
       <div class="user-pill">
         <div class="dot-online"></div>

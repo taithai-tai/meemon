@@ -1,0 +1,332 @@
+.archive-linked-page {
+  margin: 0;
+  min-height: 100svh;
+  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Noto Sans Thai", "Leelawadee UI", system-ui, sans-serif;
+}
+
+.archive-linked-page [hidden] { display: none !important; }
+
+.archive-linked-shell {
+  width: min(64rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding-block: 1rem 3rem;
+}
+
+.archive-linked-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  margin-bottom: 1.5rem;
+  padding: .375rem 1rem;
+  border: 1px solid var(--meemon-app-line);
+  border-top-color: var(--meemon-app-rim);
+  border-radius: 1rem;
+  background: var(--meemon-app-surface);
+}
+
+.archive-linked-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  color: var(--meemon-app-text);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+
+.archive-linked-nav .archive-linked-brand { font-weight: 600; }
+.archive-linked-nav a:hover { color: var(--meemon-app-accent); }
+
+.archive-linked-panel {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--meemon-app-line);
+  border-top-color: var(--meemon-app-rim);
+  border-radius: 1.375rem;
+  background: var(--meemon-app-surface);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .archive-linked-nav,
+  .archive-linked-panel {
+    background: color-mix(in srgb, var(--meemon-app-surface) 85%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+.archive-linked-page :is(h1, h2, p) { margin: 0; }
+.archive-linked-page h1 { font-size: clamp(1.75rem, 5vw, 2.875rem); font-weight: 550; }
+.archive-linked-page h2 { font-size: clamp(1.125rem, 3vw, 1.375rem); font-weight: 550; }
+.archive-linked-page p { margin-top: .375rem; color: var(--meemon-app-muted); }
+
+.archive-linked-primary,
+.archive-linked-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .625rem 1rem;
+  border: 1px solid var(--meemon-app-line);
+  border-radius: .75rem;
+  color: var(--meemon-app-text);
+  font: inherit;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.archive-linked-page .archive-linked-primary {
+  border-color: transparent;
+  background: var(--meemon-app-accent);
+  color: var(--meemon-app-accent-ink);
+}
+
+.archive-linked-primary:is(:hover, :focus-visible):not(:disabled) {
+  background: color-mix(in srgb, var(--meemon-app-accent) 88%, var(--meemon-app-text));
+}
+
+.archive-linked-page .archive-linked-primary:disabled { opacity: .58; cursor: wait; }
+
+.archive-linked-choice {
+  justify-content: flex-start;
+  min-width: 0;
+  gap: .75rem;
+  background: var(--meemon-app-surface);
+  text-align: start;
+}
+
+.archive-linked-choice:hover { background: var(--meemon-app-raised); }
+.archive-linked-choice:active,
+.archive-linked-primary:active:not(:disabled) { transform: scale(.98); }
+
+.archive-linked-choice img { flex: 0 0 auto; object-fit: contain; }
+.archive-linked-choice strong { display: block; font-weight: 550; }
+.archive-linked-choice small { display: block; color: var(--meemon-app-muted); font-size: .8125rem; }
+
+.archive-fortune-hero,
+.wallet-launcher,
+.wallet-calculator,
+.envelope-entry,
+.envelope-draw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.archive-fortune-hero > img,
+.wallet-launch-art {
+  display: block;
+  width: min(100%, 15rem);
+  height: auto;
+  justify-self: center;
+}
+
+.archive-fortune-hero .archive-linked-primary,
+.envelope-entry .archive-linked-primary { margin-top: 1rem; }
+
+.archive-fortune-section { margin-top: 1.75rem; }
+.archive-fortune-grid,
+.wallet-mode-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: .625rem;
+  margin-top: .75rem;
+}
+
+.archive-fortune-grid .archive-linked-choice { min-height: 4.5rem; }
+.wallet-launch-art { grid-area: 1 / 2 / span 2; }
+.wallet-mode-list { align-self: start; margin: 0; }
+
+.wallet-mode-list .archive-linked-choice::after {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  border: solid var(--meemon-app-accent);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.archive-linked-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .625rem;
+  margin-bottom: .5rem;
+  padding: 0;
+  color: var(--meemon-app-accent);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.archive-linked-back::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 0 1px 1px;
+  transform: rotate(45deg);
+}
+
+.wallet-controls label,
+.envelope-draw label {
+  display: block;
+  margin: 1.25rem 0 .375rem;
+  color: var(--meemon-app-text);
+  font-size: .875rem;
+}
+
+.archive-linked-page :is(#datePicker, #identifier) {
+  width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--meemon-app-line);
+  font: inherit;
+}
+
+.wallet-phase { display: grid; justify-items: center; gap: .875rem; text-align: center; }
+.wallet-phase p { font-size: .875rem; font-variant-numeric: tabular-nums; }
+
+.wallet-moon {
+  position: relative;
+  isolation: isolate;
+  width: min(9rem, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--meemon-app-bg);
+}
+
+.wallet-moon > div { position: absolute; inset: 0; border-radius: inherit; }
+
+.wallet-result {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  border: 1px solid var(--meemon-app-line);
+  border-left: 3px solid var(--meemon-app-line);
+  border-radius: .75rem;
+  background: var(--meemon-app-raised);
+}
+
+.wallet-result[data-outcome="favorable"] { border-left-color: var(--meemon-app-accent); }
+
+.envelope-form-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.envelope-form-row input { flex: 1 1 9rem; min-width: 0; }
+.envelope-entry :is(#loginStatus, .msg) { min-height: 1.6em; margin-top: .5rem; font-size: .875rem; }
+.envelope-draw .msg:empty { display: none; }
+.envelope-draw .msg.err { font-weight: 600; }
+
+.envelope-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.envelope-counts dt { color: var(--meemon-app-muted); font-size: .8125rem; }
+.envelope-counts dd { margin: 0; }
+
+.envelope-stage { display: grid; place-items: center; padding-top: 1.5rem; }
+
+.envelope {
+  position: relative;
+  width: min(100%, 16rem);
+  aspect-ratio: 1.5;
+  justify-self: center;
+}
+
+.envelope > :is(.env-back, .env-front) {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #da926860;
+  border-radius: 1rem;
+}
+
+.env-back { background: #993e42; }
+.env-front { z-index: 1; background: #762a32; clip-path: polygon(0 34%, 50% 78%, 100% 34%, 100% 100%, 0 100%); }
+
+.seal {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  left: 50%;
+  top: 75%;
+  translate: -50% -50%;
+  border: 1px solid #f0ce9a;
+  border-radius: 50%;
+  background: #2f1c19;
+}
+
+.envelope .paper {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline: .75rem;
+  visibility: hidden;
+  min-height: 7.75rem;
+  padding: .75rem;
+  border: 1px solid #e8d7bc;
+  border-radius: .625rem;
+  background: #f7e7ca;
+  color: #321f1a;
+  opacity: 0;
+  text-align: center;
+}
+
+.envelope .paper :is(h2, p) { color: inherit; }
+.envelope .paper h2 { font-size: .9375rem; }
+.envelope .paper p { font-size: .8125rem; overflow-wrap: anywhere; }
+
+.envelope.open .paper {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(-37%);
+  animation: envelope-open 480ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes envelope-open {
+  from { transform: translateY(10%); opacity: 0; }
+  to { transform: translateY(-37%); opacity: 1; }
+}
+
+@media (max-width: 42rem) {
+  .archive-fortune-hero,
+  .wallet-launcher,
+  .wallet-calculator,
+  .envelope-entry,
+  .envelope-draw { grid-template-columns: minmax(0, 1fr); }
+
+  .archive-fortune-hero > img,
+  .wallet-launch-art { width: min(45%, 8rem); grid-area: auto; }
+
+  .wallet-launcher .wallet-launch-art { justify-self: start; }
+  .envelope-preview { width: min(70%, 12rem); }
+  .envelope-stage { padding-top: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-linked-page :is(.archive-linked-choice, .archive-linked-primary) {
+    transition: none;
+    transform: none;
+  }
+  .envelope.open .paper { animation: none; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .archive-linked-nav,
+  .archive-linked-panel {
+    background: var(--meemon-app-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

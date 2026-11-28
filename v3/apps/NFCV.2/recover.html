@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>เปิดแอปดูดวงอีกครั้ง | Meemon</title>
+  <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+  <link rel="stylesheet" href="/v3/apps/shared/utility-screens.css">
+  <script src="/v3/apps/shared/meemon-theme.js" defer></script>
+</head>
+<body data-meemon-utility="recovery">
+  <main class="meemon-utility-panel" aria-labelledby="recovery-title">
+    <a class="meemon-utility-brand" href="/v3/" aria-label="หน้าแรก Meemon">
+      <img src="/v3/assets/brand/mark.svg" width="32" height="32" alt=""> Meemon
+    </a>
+    <h1 id="recovery-title">ลิงก์นี้เปิดไม่ได้</h1>
+    <p id="recovery-detail">เปิดแอปดูดวงอีกครั้งเพื่อเริ่มใหม่</p>
+    <nav class="meemon-utility-actions" aria-label="แอปดูดวง">
+      <a id="recovery-retry" href="/v3/apps/NFCV.2/home/token.html">เปิดแอปดูดวง</a>
+      <a href="/v3/#apps">ดูแอปทั้งหมด</a>
+    </nav>
+  </main>
+  <script>
+    const apps = new Map([
+      ['fortune', ['home', 'แอปดูดวง', ['1.1', '1.2', '1.3', '1.4']]],
+      ['seimsee', ['Seimsee', 'เซียมซี', ['1.5']]],
+      ['wood', ['Wood', 'เซ้งปวย']],
+      ['number', ['number', 'เลขนำโชค']],
+      ['tarot1', ['taro/1', 'ไพ่ทาโรต์ 1 ใบ']],
+      ['tarot3', ['taro/3', 'ไพ่ทาโรต์ 3 ใบ']],
+      ['tarot10', ['taro/10', 'ไพ่ทาโรต์ 10 ใบ']],
+    ]);
+    const query = new URLSearchParams(window.location.search);
+    const app = apps.get(query.get('app'));
+
+    if (app) {
+      const [path, name, previews = []] = app;
+      const preview = query.get('preview');
+      const retry = document.getElementById('recovery-retry');
+      const previewQuery = previews.includes(preview) ? `?preview=${preview}` : '';
+      retry.href = `/v3/apps/NFCV.2/${path}/token.html${previewQuery}`;
+      retry.textContent = `เปิด${name}อีกครั้ง`;
+    }
+
+    if (query.get('reason') === 'used') {
+      document.getElementById('recovery-title').textContent = 'ลิงก์นี้ถูกใช้แล้ว';
+      document.getElementById('recovery-detail').textContent = 'ลิงก์นี้เปิดได้ครั้งเดียว กดเปิดแอปอีกครั้งเพื่อเริ่มใหม่';
+    }
+  </script>
+</body>
+</html>

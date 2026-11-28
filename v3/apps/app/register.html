@@ -33,10 +33,13 @@
     สมัครสมาชิก & ส่ง OTP
   </button>
 
+  <p class="v3-auth-footer"><a href="/v3/apps/app/login.html" class="underline">กลับไปหน้าเข้าสู่ระบบ</a></p>
+
   <p id="msg" class="text-sm mt-3 text-red-300 min-h-[20px]" aria-live="polite"></p>
 </main>
   
-<script src="config.js">
+<script src="config.js"></script>
+<script>
   const API_URL = window.MEEMON_API_URL;
 
   function setMsg(text, ok=false){
@@ -76,17 +79,10 @@
         return;
       }
 
-      // ✅ เก็บค่าให้ verify-otp.html
       sessionStorage.setItem("MEEMON_EMAIL", email);
       sessionStorage.setItem("MEEMON_OTP_FLOW", "1");
-      location.href = "/v3/apps/app/verify-otp.html";
-
-
-      setMsg("สมัครสำเร็จ ✅ กำลังไปหน้ากรอก OTP…", true);
-
-      // ✅ เด้งแบบชัวร์
-      const nextUrl = new URL("/v3/apps/app/verify-otp.html", location.href).toString();
-      location.assign(nextUrl);
+      setMsg("สมัครสำเร็จ กำลังไปหน้ากรอกรหัสยืนยัน…", true);
+      location.assign("/v3/apps/app/verify-otp.html");
 
     }catch(err){
       console.error(err);

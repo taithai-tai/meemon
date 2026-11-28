@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th" data-meemon-legacy="fortune-home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ดูดวงและเสี่ยงทาย | Meemon</title>
+  <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+  <link rel="stylesheet" href="/v3/apps/shared/archive-linked-screens.css">
+  <script src="/v3/apps/shared/meemon-theme.js" defer></script>
+  <script src="/v3/apps/shared/token.js" defer></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const entry = document.getElementById("fortune-entry");
+      Token.useOnce({
+        onFirstUse() { entry.hidden = false; },
+        onAlreadyUsed() { location.replace("./token.html"); },
+        onInvalid() { location.replace("./token.html"); },
+      });
+    });
+  </script>
+</head>
+<body class="archive-linked-page">
+  <div id="fortune-entry" class="archive-linked-shell" hidden>
+    <nav class="archive-linked-nav" aria-label="Meemon">
+      <a class="archive-linked-brand" href="/v3/"><img src="/v3/assets/brand/mark.svg" width="36" height="36" alt="">Meemon</a>
+      <a href="/v3/legacy/">คลังแอป</a>
+    </nav>
+    <main>
+      <section class="archive-linked-panel archive-fortune-hero" aria-labelledby="fortune-title">
+        <div>
+          <h1 id="fortune-title">ดูดวงและเสี่ยงทาย</h1>
+          <p>เลือกวิธีเสี่ยงทาย ทั้งไพ่ทาโรต์ เซียมซี ไม้เซ้งปวย และเลขมงคล</p>
+          <a class="archive-linked-primary" href="/v3/apps/NFCV.2/Seimsee/token.html">เสี่ยงเซียมซี 24 ใบ</a>
+        </div>
+        <img src="/v3/assets/app-icons/fortune.png" width="256" height="256" alt="">
+      </section>
+      <section class="archive-fortune-section" aria-labelledby="fortune-menu-title">
+        <h2 id="fortune-menu-title">เลือกวิธีดูดวง</h2>
+        <div class="archive-fortune-grid">
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/taro/10/token.html"><img src="/v3/apps/NFCV.2/Pictures/taro10.png" alt="" width="52" height="52"><span>ไพ่ทาโรต์ 10 ใบ</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/taro/3/token.html"><img src="/v3/apps/NFCV.2/Pictures/taro3.png" alt="" width="52" height="52"><span>ไพ่ทาโรต์ 3 ใบ</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/taro/1/token.html"><img src="/v3/apps/NFCV.2/Pictures/taro1.png" alt="" width="52" height="52"><span>ไพ่ทาโรต์ 1 ใบ</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/number/token.html"><img src="/v3/apps/NFCV.2/Pictures/number.png" alt="" width="52" height="52"><span>สุ่มเลขมงคล</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/Seimsee/token.html"><img src="/v3/apps/NFCV.2/Pictures/seimsee.png" alt="" width="52" height="52"><span>เสี่ยงเซียมซี</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/Wood/token.html"><img src="/v3/apps/NFCV.2/Pictures/wood.png" alt="" width="52" height="52"><span>ไม้เซ้งปวย</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/NFCV.2/Lucky%20day/"><img src="/v3/apps/NFCV.2/Pictures/daily.png" alt="" width="52" height="52"><span>ดวงประจำวัน</span></a>
+          <a class="archive-linked-choice" href="/v3/apps/Contact/"><img src="/v3/apps/NFCV.2/Pictures/contact.png" alt="" width="52" height="52"><span>ช่องทางติดต่อ Meemon</span></a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <noscript><p>เปิด JavaScript เพื่อใช้งานแอปดูดวง</p></noscript>
+</body>
+</html>

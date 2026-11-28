@@ -36,6 +36,8 @@
 </head>
 <body class="min-h-screen bg-[#0f0c29] bg-gradient-to-b from-[#0f0c29] via-[#302b63] to-[#24243e] text-white flex flex-col items-center p-4 overflow-y-auto">
 
+    <div class="fortune-navigation-bar"><a class="fortune-navigation" href="/v3/apps/NFCV.2/home/token.html"><span aria-hidden="true">‹</span> กลับไปเมนูดูดวง</a></div>
+
     <!-- Screen 1: เลือกวันเกิด -->
     <div id="screen-home" class="flex flex-col items-center justify-center min-h-[80vh] w-full max-w-md text-center space-y-8">
         <div class="space-y-4">
@@ -65,11 +67,11 @@
         
         <!-- Header -->
         <div data-fortune-forecast-header class="w-full flex justify-between items-center mb-2 pt-4 px-2">
-            <button data-fortune-back onclick="resetApp()" class="text-gray-400 hover:text-white flex items-center gap-2 text-sm transition-colors py-2 px-3 rounded-lg hover:bg-white/10">
+            <button type="button" data-fortune-back onclick="resetApp()" class="text-gray-400 hover:text-white flex items-center gap-2 text-sm transition-colors py-2 px-3 rounded-lg hover:bg-white/10">
                 ← เปลี่ยนวันเกิด
             </button>
             <div class="text-right">
-                <h2 id="user-day-display" class="text-lg font-bold px-3 py-1 rounded-lg bg-opacity-20 text-white inline-block">
+                <h2 id="user-day-display" tabindex="-1" class="text-lg font-bold px-3 py-1 rounded-lg bg-opacity-20 text-white inline-block">
                     <!-- วันเกิดผู้ใช้ -->
                 </h2>
                 <div id="lunar-phase-display" class="text-xs text-purple-200 flex items-center justify-end gap-1 mt-1 opacity-70">
@@ -101,7 +103,7 @@
 
         <!-- Controls / Results -->
         <div id="action-area" class="w-full">
-            <button onclick="startPrediction()" class="w-full bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-400 hover:to-red-400 text-white font-bold py-4 rounded-2xl shadow-lg transform hover:scale-[1.02] active:scale-95 transition-all text-xl flex items-center justify-center gap-3 group relative overflow-hidden">
+            <button type="button" onclick="startPrediction()" class="w-full bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-400 hover:to-red-400 text-white font-bold py-4 rounded-2xl shadow-lg transform hover:scale-[1.02] active:scale-95 transition-all text-xl flex items-center justify-center gap-3 group relative overflow-hidden">
                 <i data-lucide="sparkles"></i> เริ่มทำนายดวงชะตา
             </button>
         </div>
@@ -112,7 +114,7 @@
                 <div class="flex items-center justify-between mb-6 relative z-10">
                     <div>
                         <p class="text-sm opacity-80 font-medium tracking-wide mb-1">วันนี้ดวงของคุณตกที่ภูมิ</p>
-                        <h3 id="result-label" class="text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
+                        <h3 id="result-label" tabindex="-1" class="text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
                             -
                         </h3>
                     </div>
@@ -134,7 +136,7 @@
                 <div id="result-advice" class="text-gray-200 leading-relaxed text-base"></div>
             </div>
 
-            <button onclick="resetApp()" class="w-full py-4 text-gray-400 hover:text-white border border-white/10 bg-white/5 rounded-2xl hover:bg-white/10 transition-all flex items-center justify-center gap-2 mt-4">
+            <button type="button" onclick="resetApp()" class="w-full py-4 text-gray-400 hover:text-white border border-white/10 bg-white/5 rounded-2xl hover:bg-white/10 transition-all flex items-center justify-center gap-2 mt-4">
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i> ดูดวงใหม่อีกครั้ง
             </button>
         </div>
@@ -179,12 +181,15 @@
 
         // State
         let selectedDay = null;
+        let selectedDayButton = null;
         let finalResult = null;
         let currentMoonPhase = null;
+        let predictionTimer = null;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         
         // --- INIT ---
         window.onload = function() {
-            lucide.createIcons();
+            window.lucide?.createIcons();
             initDateAndMoon();
             renderDayButtons();
             renderGrid();
@@ -246,9 +251,10 @@
             container.innerHTML = '';
             DAYS.forEach(day => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = `${day.color} hover:brightness-110 hover:scale-105 active:scale-95 transition-all duration-200 text-white py-4 px-4 rounded-2xl font-medium shadow-lg flex items-center justify-center gap-2`;
                 btn.innerText = day.name;
-                btn.onclick = () => selectDay(day);
+                btn.onclick = () => selectDay(day, btn);
                 container.appendChild(btn);
             });
         }
@@ -311,12 +317,13 @@
                 }
                 container.appendChild(div);
             });
-            lucide.createIcons();
+            window.lucide?.createIcons();
         }
 
         // --- LOGIC ---
-        function selectDay(day) {
+        function selectDay(day, button) {
             selectedDay = day;
+            selectedDayButton = button;
             document.getElementById('screen-home').classList.add('hidden');
             document.getElementById('screen-horoscope').classList.remove('hidden');
             document.getElementById('screen-horoscope').classList.add('flex');
@@ -326,9 +333,13 @@
             dayBadge.className = `text-lg font-bold px-3 py-1 rounded-lg ${day.color} bg-opacity-20 text-white inline-block`;
             
             renderGrid();
+            dayBadge.focus({ preventScroll: true });
+            window.scrollTo(0, 0);
         }
 
         function resetApp() {
+            clearInterval(predictionTimer);
+            predictionTimer = null;
             selectedDay = null;
             finalResult = null;
             document.getElementById('screen-horoscope').classList.add('hidden');
@@ -341,9 +352,13 @@
                 <p class="text-lg font-medium text-white">พร้อมทำนายดวงชะตาหรือยัง?</p>
                 <p class="text-sm text-purple-300">กดปุ่มด้านล่างเพื่อหมุนวงล้อทักษา</p>
             `;
+            selectedDayButton?.focus();
+            selectedDayButton = null;
         }
 
         function startPrediction() {
+            if (!selectedDay || predictionTimer !== null || finalResult) return;
+
             // USE REAL DATA
             // Determine Path and Steps based on Moon Phase
             const isWaxing = currentMoonPhase.type === 'waxing';
@@ -352,11 +367,14 @@
             const path = isWaxing ? PATH_CCW : PATH_CW;
             const steps = currentMoonPhase.day; // Number of days (e.g., Khuen 3 = 3 steps)
             
-            let stepCount = 0;
-            
             document.getElementById('action-area').classList.add('hidden');
+            if (reducedMotion.matches) {
+                calculateResult(path[(steps - 1) % path.length]);
+                return;
+            }
             
-            const interval = setInterval(() => {
+            let stepCount = 0;
+            predictionTimer = setInterval(() => {
                 const currentIndex = stepCount % path.length;
                 const currentNumber = path[currentIndex];
                 
@@ -366,7 +384,8 @@
                 
                 stepCount++;
                 if (stepCount >= steps) {
-                    clearInterval(interval);
+                    clearInterval(predictionTimer);
+                    predictionTimer = null;
                     calculateResult(currentNumber);
                 }
             }, 500); // Speed
@@ -440,7 +459,8 @@
             `;
             
             card.classList.remove('hidden');
-            lucide.createIcons();
+            window.lucide?.createIcons();
+            label.focus();
         }
     </script>
 </body>

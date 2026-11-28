@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th" data-meemon-legacy="lucky-draw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ทดลองเปิดซองมงคล | Meemon</title>
+  <link rel="stylesheet" href="/v3/apps/shared/meemon-theme.css">
+  <link rel="stylesheet" href="/v3/apps/shared/archive-linked-screens.css">
+  <script src="/v3/apps/shared/meemon-theme.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="archive-linked-page">
+  <div class="archive-linked-shell">
+    <nav class="archive-linked-nav" aria-label="Meemon">
+      <a class="archive-linked-brand" href="/v3/"><img src="/v3/assets/brand/mark.svg" width="36" height="36" alt="">Meemon</a>
+      <a href="/v3/legacy/">คลังแอป</a>
+    </nav>
+    <main id="drawPage" class="archive-linked-panel envelope-draw" aria-labelledby="draw-title" hidden>
+      <div>
+        <h1 id="draw-title">ทดลองเปิดซองมงคล</h1>
+        <p>ผลและจำนวนสิทธิเป็นการจำลองบนเบราว์เซอร์นี้</p>
+        <form id="drawForm">
+          <label for="identifier">รหัสทดลอง</label>
+          <div class="envelope-form-row">
+            <input id="identifier" name="identifier" type="text" placeholder="กรอกรหัสใดก็ได้" required>
+            <button class="archive-linked-primary" id="drawBtn" type="submit">เปิดซอง</button>
+          </div>
+        </form>
+        <p id="msg" class="msg" role="status"></p>
+        <dl class="envelope-counts">
+          <div><dt>สิทธิที่ใช้</dt><dd><span id="rightsUsed">0</span> / 2,000</dd></div>
+          <div><dt>ผลถูกรางวัล</dt><dd><span id="winsUsed">0</span> / 100</dd></div>
+        </dl>
+      </div>
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope">
+          <div class="env-back" aria-hidden="true"></div>
+          <div class="env-front" aria-hidden="true"></div>
+          <div class="seal" aria-hidden="true"><img src="/v3/assets/brand/mark.svg" alt="" width="28" height="28"></div>
+          <div class="paper" aria-live="polite">
+            <h2 id="paperTitle"></h2>
+            <p id="paperBody"></p>
+            <p id="paperFoot"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
