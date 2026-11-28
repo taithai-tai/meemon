@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-12:I[42761,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default",1]
+12:I[42761,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default",1]
 :HL["/v3/_next/static/chunks/03-tq0po-7~jg.css","style"]
-:HL["/v3/_next/static/chunks/0ulp0178ue~4..css","style"]
+:HL["/v3/_next/static/chunks/0szn24vmzv.p-.css","style"]
 2:T7cd,
 html[data-meemon-intro],
 html[data-meemon-intro] body {
@@ -98,20 +98,20 @@ html[data-meemon-intro] .meemon-intro-poster {
     window.removeEventListener("keydown", stopBootOnEscape);
     window.removeEventListener("pagehide", releaseBoot);
   }
-})();0:{"P":null,"c":["","v3","orders",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["orders",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0ulp0178ue~4..css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/12o0salfbxbt6.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb"]}],"$Lc"]}]]}],{"children":["$Ld",{"children":["$Le",{"children":["$Lf",{},null,false,null]},null,false,"$@10"]},null,false,"$@10"]},null,false,null],"$L11",false]],"m":"$undefined","G":["$12",["$L13","$L14"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"YGeOZdA0ULpORZGCUhqxk"}
-15:I[39029,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"HomeIntro"]
-16:I[68943,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"CartProvider"]
-17:I[64287,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"PwaRegister"]
-18:I[25045,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"AppShell"]
-19:I[76555,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-1a:I[8821,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
-1b:I[76314,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-1c:I[62484,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0i0yf..lpzckm.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],""]
-1d:I[44620,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0i0yf..lpzckm.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],"MyOrdersClient"]
-1e:I[99674,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"OutletBoundary"]
+})();0:{"P":null,"c":["","v3","orders",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["orders",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0szn24vmzv.p-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/06anc~0d-kimd.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-black","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb"]}],"$Lc"]}]]}],{"children":["$Ld",{"children":["$Le",{"children":["$Lf",{},null,false,null]},null,false,"$@10"]},null,false,"$@10"]},null,false,null],"$L11",false]],"m":"$undefined","G":["$12",["$L13","$L14"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"X6bx4v43QvU5MmKy7SdVx"}
+15:I[39029,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"HomeIntro"]
+16:I[68943,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"CartProvider"]
+17:I[64287,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"PwaRegister"]
+18:I[25045,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"AppShell"]
+19:I[76555,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
+1a:I[8821,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
+1b:I[76314,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
+1c:I[62484,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0i0yf..lpzckm.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],""]
+1d:I[44620,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0i0yf..lpzckm.js","/v3/_next/static/chunks/11btfwpg3vfbi.js"],"MyOrdersClient"]
+1e:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"OutletBoundary"]
 1f:"$Sreact.suspense"
-22:I[99674,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"ViewportBoundary"]
-24:I[99674,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"MetadataBoundary"]
+22:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"ViewportBoundary"]
+24:I[99674,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"MetadataBoundary"]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
 :HL["/v3/apps/shared/theme-picker.css","style"]
@@ -132,8 +132,8 @@ f:["$","$1","c",{"children":[[["$","section",null,{"className":"page-hero","chil
 10:"$W21"
 11:["$","$1","h",{"children":[null,["$","$L22",null,{"children":"$L23"}],["$","div",null,{"hidden":true,"children":["$","$L24",null,{"children":["$","$1f",null,{"name":"Next.Metadata","children":"$L25"}]}]}],null]}]
 13:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-14:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0ulp0178ue~4..css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+14:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0szn24vmzv.p-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 23:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-26:I[36144,["/v3/_next/static/chunks/12o0salfbxbt6.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"IconMark"]
+26:I[36144,["/v3/_next/static/chunks/06anc~0d-kimd.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"IconMark"]
 20:null
 25:[["$","title","0",{"children":"ออเดอร์ของฉัน | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L26","13",{}]]
