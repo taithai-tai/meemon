@@ -1,11 +1,12 @@
 html[data-meemon-legacy][data-palette][data-theme] {
-  --glass-control-opacity: 100%;
-  --glass-menu-opacity: 100%;
-  --glass-control-filter: none;
-  --glass-menu-filter: none;
-  --glass-rim: inset 0 1px rgb(255 255 255 / 36%), inset 0 -1px rgb(224 193 255 / 12%);
-  --glass-glint: linear-gradient(145deg, rgb(255 255 255 / 14%), transparent 52%);
   --glass-edge: var(--meemon-app-line);
+}
+
+html[data-meemon-legacy][data-palette][data-theme] :is(
+  .top-bar, .main-header, .bottom-nav, .bottom-area, .fortune-navigation-bar,
+  header.sticky, body > nav, .meemon-app-theme-panel
+) {
+  --glass-control-filter: none;
 }
 
 html[data-meemon-legacy][data-palette][data-theme] :is(
@@ -18,7 +19,7 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
   background-image: var(--glass-glint);
   color: var(--meemon-app-text);
   border-color: var(--glass-edge);
-  box-shadow: var(--glass-rim), 0 10px 34px rgb(10 4 20 / 22%);
+  box-shadow: var(--glass-rim), var(--glass-panel-shadow);
   -webkit-backdrop-filter: var(--glass-menu-filter);
   backdrop-filter: var(--glass-menu-filter);
 }
@@ -27,6 +28,7 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
 html[data-meemon-legacy][data-palette][data-theme] :is(
   button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"],
   .btn, .btn-primary, .btn-gold, .btn-outline, .btn-main, .btn-arcane, .btn-ghost, .btn-mystic,
+  .btn-accent, .btn-add-cart, .btn-buy-now, .profile-menu-item, .tile-btn, .category-icon,
   .hero-main-btn, .go, .back-btn, .nav-btn, .nav-item, .social-btn, .contact-item,
   .search-btn, .see-all, .auth-tab, .admin-tab, .v3-auth-primary, .v3-auth-secondary,
   .archive-linked-primary, .archive-linked-back, .archive-linked-choice, .fortune-navigation,
@@ -44,7 +46,7 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
   background-image: var(--glass-glint);
   color: var(--meemon-app-text);
   border-color: var(--glass-edge);
-  box-shadow: var(--glass-rim);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
   text-shadow: none;
   -webkit-backdrop-filter: var(--glass-control-filter);
   backdrop-filter: var(--glass-control-filter);
@@ -52,6 +54,7 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
 
 html[data-meemon-legacy][data-palette][data-theme] :is(
   .btn-primary, .btn-gold, .hero-main-btn, .v3-auth-primary, .archive-linked-primary, .dl-btn,
+  .btn-accent, .btn-buy-now,
   .tarot-restart, .draw-btn, #drawBtn, #submitBtn, #btnLogin, #modal-download-btn
 ):where(:not(.btn-day, :disabled, [aria-disabled="true"])) {
   --glass-fill: var(--meemon-app-raised);
@@ -59,37 +62,41 @@ html[data-meemon-legacy][data-palette][data-theme] :is(
 }
 
 html[data-meemon-legacy][data-palette][data-theme] :is(
-  .nav-btn, .nav-item, .auth-tab, .admin-tab, .day-card-btn, .day-anyday,
-  .archive-linked-choice, .v3-horse-choice
-):is(.active, .selected, [aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
+  .nav-btn, .nav-item, .auth-tab, .admin-tab, .day-card-btn, .day-anyday, .archive-linked-choice, .v3-horse-choice
+):is(.active, .selected, [aria-current="page"], [aria-pressed="true"], [aria-selected="true"]),
+html[data-meemon-legacy][data-palette][data-theme] .meemon-app-theme[open] > summary {
   --glass-fill: var(--meemon-app-raised);
   border-color: var(--meemon-app-accent);
   color: var(--meemon-app-text);
 }
 
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in srgb, black, white)) {
-  html[data-meemon-legacy][data-palette][data-theme] {
-    --glass-control-opacity: 70%;
-    --glass-menu-opacity: 88%;
-    --glass-control-filter: blur(8px) saturate(1.24);
-    --glass-menu-filter: blur(14px) saturate(1.18);
+html[data-meemon-legacy][data-palette][data-theme] :is(.banner-slide, .product-detail-gallery) {
+  --glass-control-opacity: var(--glass-over-media-opacity);
+}
+
+html[data-meemon-legacy][data-palette][data-theme] :is(.tarot-card-dialog, .payment-modal, .v3-horse-dialog-panel) {
+  --glass-menu-opacity: 100%;
+  --glass-menu-filter: none;
+}
+
+@media (hover: hover) {
+  html[data-meemon-legacy][data-palette][data-theme] :is(button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"],
+    .btn, .nav-item, .v3-auth-primary, .v3-auth-secondary, .archive-linked-primary, .fortune-navigation, .meemon-app-theme > summary
+  ):where(:not(.card, .tarot-art, .perspective-1000, .btn-day, :disabled, [aria-disabled="true"])):hover {
+    border-color: var(--meemon-app-accent);
+    box-shadow: var(--glass-rim), var(--glass-hover-shadow);
   }
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-  html[data-meemon-legacy][data-palette][data-theme] {
-    --glass-control-opacity: 100%;
-    --glass-menu-opacity: 100%;
-    --glass-control-filter: none;
-    --glass-menu-filter: none;
-    --glass-glint: none;
-  }
+html[data-meemon-legacy][data-palette][data-theme] :is(button, input:is([type="button"], [type="submit"], [type="reset"]), [role="button"],
+  .btn, .nav-item, .v3-auth-primary, .v3-auth-secondary, .archive-linked-primary, .fortune-navigation, .meemon-app-theme > summary
+):where(:not(.card, .tarot-art, .perspective-1000, .btn-day, :disabled, [aria-disabled="true"])):active {
+  box-shadow: var(--glass-rim), var(--glass-pressed-shadow);
 }
 
 @media (forced-colors: active) {
   html[data-meemon-legacy][data-palette][data-theme] {
     --glass-edge: CanvasText;
-    --glass-rim: none;
   }
 
   html[data-meemon-legacy][data-palette][data-theme] :is(a, button, summary, input):focus-visible {

@@ -294,14 +294,19 @@
   padding: 8px 16px;
   border-radius: 10px;
   font-weight: 550;
-  box-shadow: none;
   transition: background-color .15s ease, transform .12s ease;
 }
 
 [data-v3-screen="incense"] :is(button.btn-outline, #start-buttons-group > button:nth-child(2), #result-controls > button:first-of-type) {
   border: 1px solid var(--meemon-app-line) !important;
-  background: var(--meemon-app-raised) !important;
+  background: var(--meemon-app-surface) var(--glass-glint, none) !important;
   color: var(--meemon-app-text) !important;
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  [data-v3-screen="incense"] :is(button.btn-outline, #start-buttons-group > button:nth-child(2), #result-controls > button:first-of-type) {
+    background-color: color-mix(in srgb, var(--meemon-app-surface) var(--glass-control-opacity), transparent) !important;
+  }
 }
 
 [data-v3-screen="incense"] :is(button.btn-gold, button.btn-outline):hover { transform: none; }
@@ -482,8 +487,6 @@ body[data-v3-screen="shop-legacy"] {
 [data-v3-screen="shop-legacy"] .category-icon {
   border: 1px solid var(--meemon-app-line);
   border-radius: 12px;
-  background: var(--meemon-app-raised) !important;
-  box-shadow: none;
 }
 [data-v3-screen="shop-legacy"] .category-icon::after { content: none; }
 [data-v3-screen="shop-legacy"] .category-name { font-size: .8125rem; color: var(--meemon-app-muted); }

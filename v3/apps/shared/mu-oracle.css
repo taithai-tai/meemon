@@ -13,6 +13,8 @@
 
 .mu-oracle-face {
   width: min(100%, 11rem);
+  min-inline-size: 0;
+  margin: 0;
   justify-self: center;
   text-align: center;
 }

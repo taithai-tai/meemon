@@ -1,0 +1,57 @@
+:root {
+  --glass-control-opacity: 100%;
+  --glass-launcher-opacity: 100%;
+  --glass-menu-opacity: 100%;
+  --glass-popover-opacity: 100%;
+  --glass-over-media-opacity: 100%;
+  --glass-control-filter: none;
+  --glass-menu-filter: none;
+  --glass-glint:
+    radial-gradient(ellipse at 12% -8%, rgb(255 248 234 / 20%), transparent 54%),
+    radial-gradient(ellipse at 87% 107%, rgb(182 142 241 / 13%), transparent 48%);
+  --glass-rim:
+    inset 0 1px 1px rgb(255 250 238 / 65%),
+    inset 1px 0 1px rgb(255 235 221 / 18%),
+    inset -1px -2px 2px rgb(170 127 226 / 24%),
+    inset 0 -5px 9px rgb(17 8 25 / 20%);
+  --glass-shadow: 0 3px 9px rgb(8 3 14 / 30%);
+  --glass-hover-shadow: 0 5px 14px rgb(8 3 14 / 36%);
+  --glass-pressed-shadow: 0 1px 3px rgb(8 3 14 / 30%), inset 0 2px 5px rgb(8 3 14 / 26%);
+  --glass-panel-shadow: 0 12px 34px rgb(8 3 14 / 34%);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in srgb, black, white)) {
+  :root {
+    --glass-control-opacity: 43%;
+    --glass-launcher-opacity: 36%;
+    --glass-menu-opacity: 76%;
+    --glass-popover-opacity: 86%;
+    --glass-over-media-opacity: 72%;
+    --glass-control-filter: blur(3px) saturate(1.24);
+    --glass-menu-filter: blur(9px) saturate(1.17);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --glass-control-opacity: 100%;
+    --glass-launcher-opacity: 100%;
+    --glass-menu-opacity: 100%;
+    --glass-popover-opacity: 100%;
+    --glass-over-media-opacity: 100%;
+    --glass-control-filter: none;
+    --glass-menu-filter: none;
+    --glass-glint: none;
+    --glass-rim: inset 0 1px rgb(255 255 255 / 24%);
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --glass-rim: 0 0 transparent;
+    --glass-shadow: 0 0 transparent;
+    --glass-hover-shadow: 0 0 transparent;
+    --glass-pressed-shadow: 0 0 transparent;
+    --glass-panel-shadow: 0 0 transparent;
+  }
+}

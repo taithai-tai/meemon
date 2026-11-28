@@ -129,7 +129,16 @@ function setupTarotReading(page, count) {
 
   function positionCards() {
     if (picker.hidden) return;
-    const radius = Math.max(60, Math.min(deck.offsetWidth, deck.offsetHeight) / 2 - 40);
+    const { offsetWidth, offsetHeight } = buttons[0];
+    const style = getComputedStyle(deck);
+    const scale = parseFloat(style.getPropertyValue("--tarot-selected-scale"));
+    const outline = parseFloat(style.getPropertyValue("--tarot-outline-width"))
+      + parseFloat(style.getPropertyValue("--tarot-outline-offset"));
+    const gutter = parseFloat(style.getPropertyValue("--tarot-wheel-gutter"));
+    // The scaled half-diagonal keeps every corner inside the stage through a full rotation.
+    const cardRadius = Math.hypot(offsetWidth / 2 + outline, offsetHeight / 2 + outline) * scale;
+    const stageRadius = Math.min(deck.clientWidth, deck.clientHeight) / 2;
+    const radius = Math.max(0, stageRadius - cardRadius - gutter);
     buttons.forEach((button, index) => {
       const angle = (360 / buttons.length) * index;
       const radians = (angle * Math.PI) / 180;
@@ -226,7 +235,13 @@ function setupTarotReading(page, count) {
   });
 
   result.querySelector(".tarot-restart").addEventListener("click", startAgain);
-  window.addEventListener("resize", positionCards);
+  if (typeof ResizeObserver === "function") {
+    const observer = new ResizeObserver(positionCards);
+    observer.observe(deck);
+    observer.observe(buttons[0]);
+  } else {
+    window.addEventListener("resize", positionCards);
+  }
   shuffleOrder();
   positionCards();
 }

@@ -1,3 +1,9 @@
+@import url("/v3/apps/shared/glass-material.css");
+
+:is(.theme-picker-panel, .all-apps-panel) {
+  --glass-menu-opacity: var(--glass-popover-opacity);
+}
+
 .theme-picker-panel {
   --picker-ink: var(--app-text, var(--meemon-app-text));
   --picker-muted: var(--app-text-secondary, var(--meemon-app-muted));
@@ -59,6 +65,7 @@
 }
 
 .theme-choice-surface {
+  --picker-choice-fill: var(--picker-surface);
   box-sizing: border-box;
   display: grid;
   min-height: 62px;
@@ -68,10 +75,10 @@
   padding: 7px 4px;
   border: 1px solid var(--picker-line);
   border-radius: 11px;
-  background-color: var(--picker-surface);
-  background-color: color-mix(in srgb, var(--picker-surface) var(--glass-control-opacity, 100%), transparent);
+  background-color: var(--picker-choice-fill);
+  background-color: color-mix(in srgb, var(--picker-choice-fill) var(--glass-control-opacity), transparent);
   background-image: var(--glass-glint);
-  box-shadow: var(--glass-rim);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
   color: var(--picker-ink);
   text-align: center;
 }
@@ -87,13 +94,23 @@
 @media (hover: hover) {
   .theme-choice:hover .theme-choice-surface {
     border-color: var(--picker-accent);
+    box-shadow: var(--glass-rim), var(--glass-hover-shadow);
   }
 }
 
 .theme-choice > input:checked + .theme-choice-surface {
+  --picker-choice-fill: var(--picker-raised);
   border-color: var(--picker-accent);
-  background-color: var(--picker-raised);
-  background-color: color-mix(in srgb, var(--picker-accent) 12%, var(--picker-surface));
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  .theme-choice > input:checked + .theme-choice-surface {
+    --picker-choice-fill: color-mix(in srgb, var(--picker-accent) 15%, var(--picker-surface));
+  }
+}
+
+.theme-choice:active .theme-choice-surface {
+  box-shadow: var(--glass-rim), var(--glass-pressed-shadow);
 }
 
 .theme-choice > input:focus-visible + .theme-choice-surface {
@@ -186,7 +203,7 @@
   box-shadow: inset -5px -3px currentColor;
 }
 
-[data-palette-option="purple-black"] { --picker-pair: #08050f; }
+[data-palette-option="purple-black"] { --picker-pair: #000; }
 [data-palette-option="purple-gold"] { --picker-pair: #f3d18d; }
 [data-palette-option="purple-orange"] { --picker-pair: #f37021; }
 [data-palette-option="purple-white"] { --picker-pair: #fff; }
