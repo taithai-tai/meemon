@@ -1,7 +1,7 @@
 :root {
   --meemon-press-time: 120ms;
-  --meemon-panel-time: 280ms;
-  --meemon-reveal-time: 420ms;
+  --meemon-panel-time: 340ms;
+  --meemon-reveal-time: 520ms;
   --meemon-reveal-ease: cubic-bezier(.16, 1, .3, 1);
   --meemon-press-ease: cubic-bezier(.2, .7, .3, 1);
 }
@@ -12,12 +12,12 @@
   ::view-transition { pointer-events: none; }
 
   ::view-transition-old(root) {
-    animation: meemon-page-leave 190ms var(--meemon-press-ease) both;
+    animation: meemon-page-leave 230ms var(--meemon-press-ease) both;
     mix-blend-mode: normal;
   }
 
   ::view-transition-new(root) {
-    animation: meemon-page-arrive 360ms var(--meemon-reveal-ease) both;
+    animation: meemon-page-arrive 450ms var(--meemon-reveal-ease) both;
     mix-blend-mode: normal;
   }
 }

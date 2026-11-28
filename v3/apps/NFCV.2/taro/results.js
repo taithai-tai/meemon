@@ -102,8 +102,8 @@ function measureTarotBack(button, viewportOffset) {
 }
 
 function animateTarotResults(section, details) {
-  const duration = 550;
-  const stagger = details.length === 10 ? 45 : 90;
+  const duration = 690;
+  const stagger = details.length === 10 ? 52 : 105;
   const flipPoint = 0.56;
   const easing = getComputedStyle(section).getPropertyValue("--meemon-reveal-ease").trim()
     || "cubic-bezier(0.2, 0.7, 0.25, 1)";
@@ -111,7 +111,7 @@ function animateTarotResults(section, details) {
     const art = detail.querySelector(".tarot-art");
     return { detail, art, start, end: art.getBoundingClientRect() };
   });
-  const readingTiming = { id: "tarot-reveal", duration: 220, easing, fill: "backwards" };
+  const readingTiming = { id: "tarot-reveal", duration: 280, easing, fill: "backwards" };
   const fadeIn = (element, delay) => element.animate(
     [{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }],
     { ...readingTiming, delay },

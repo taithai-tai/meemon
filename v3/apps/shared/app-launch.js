@@ -4,8 +4,9 @@
 
   const root = document.documentElement;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const ease = "cubic-bezier(.2,.78,.24,1)";
-  const dockTime = 400;
+  const ease = "cubic-bezier(.26,.64,.32,1)";
+  const launchTime = 640;
+  const dockTime = 500;
   let active = null;
   let nextFrame = 0;
 
@@ -64,7 +65,7 @@
         { opacity: .5, translate: "0 12px" },
         { opacity: 1, translate: "0 -2px", offset: .76 },
         { opacity: 1, translate: "none" },
-      ], { duration: 320, delay: shown++ * 34, easing: ease, fill: "backwards" });
+      ], { duration: 400, delay: shown++ * 40, easing: ease, fill: "backwards" });
     }
   }
 
@@ -101,7 +102,7 @@
       const center = state.icon.getBoundingClientRect();
       if (!center.width) { stop(); return; }
       const easing = { duration: dockTime, easing: ease, fill: "both" };
-      state.label.animate([{ opacity: 1 }, { opacity: 0 }], { ...easing, duration: 135 });
+      state.label.animate([{ opacity: 1 }, { opacity: 0 }], { ...easing, duration: 170 });
       state.shade.animate([
         { opacity: 1 }, { opacity: .94, offset: .36 }, { opacity: 0 },
       ], easing);
@@ -152,19 +153,19 @@
     };
     state.go = go;
     if (!center.width) { go(); return; }
-    const options = { duration: 510, easing: ease, fill: "both" };
-    state.shade.animate([{ opacity: 0 }, { opacity: 1 }], { ...options, duration: 240 });
+    const options = { duration: launchTime, easing: ease, fill: "both" };
+    state.shade.animate([{ opacity: 0 }, { opacity: 1 }], { ...options, duration: 300 });
     state.label.animate([{ opacity: 0, translate: "0 5px" }, { opacity: 1, translate: "none" }], {
-      ...options, delay: 105, duration: 300,
+      ...options, delay: 130, duration: 375,
     });
     const moving = state.icon.animate([
       { transform: pose(center, rect) },
       { transform: "perspective(720px) rotateX(18deg) rotateZ(80deg) scale(1.06)", offset: .34 },
       { transform: "perspective(720px) rotateX(-9deg) rotateZ(300deg)", offset: .78 },
       { transform: "perspective(720px) rotateX(0deg) rotateZ(360deg)" },
-    ], options);
+    ], { ...options, easing: "cubic-bezier(.32,.3,.57,1)" });
     moving.finished.then(go, () => {});
-    state.timer = setTimeout(go, 620);
+    state.timer = setTimeout(go, launchTime + 120);
   }
 
   document.addEventListener("click", click, true);
