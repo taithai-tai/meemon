@@ -108,9 +108,11 @@
 
   function renderLanguageControls() {
     const english = language === "en";
-    languageButton.textContent = english ? "TH" : "EN";
-    languageButton.lang = english ? "th" : "en";
-    languageButton.setAttribute("aria-label", english ? "Switch to Thai" : "เปลี่ยนเป็นภาษาอังกฤษ");
+    const switchLabel = english ? "Switch to Thai" : "เปลี่ยนเป็นภาษาอังกฤษ";
+    languageButton.textContent = english ? "EN" : "TH";
+    languageButton.lang = language;
+    languageButton.setAttribute("aria-label", english ? `EN · English. ${switchLabel}` : `TH · ภาษาไทย ${switchLabel}`);
+    languageButton.title = switchLabel;
     summary.textContent = english ? "Theme" : "ธีม";
     legend.textContent = english ? "Color palette" : "คู่สี";
     for (const choice of choices.children) {
