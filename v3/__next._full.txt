@@ -1,8 +1,8 @@
 1:"$Sreact.fragment"
-14:I[42761,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default",1]
-:HL["/v3/_next/static/chunks/03-tq0po-7~jg.css","style"]
-:HL["/v3/_next/static/chunks/0ozrzwh0yaido.css","style"]
-:HL["/v3/_next/static/chunks/0w2~vsy10sbn9.css","style"]
+14:I[42761,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"default",1]
+:HL["/v3/_next/static/chunks/00cx2zga9pe~5.css","style"]
+:HL["/v3/_next/static/chunks/0v.-xmvo.az_i.css","style"]
+:HL["/v3/_next/static/chunks/0776y8lb-j1ft.css","style"]
 2:T7cd,
 html[data-meemon-intro],
 html[data-meemon-intro] body {
@@ -73,7 +73,14 @@ html[data-meemon-intro] .meemon-intro-poster {
 @media (prefers-reduced-motion: reduce) {
   #meemon-home-intro[data-phase="fade"] { animation-duration: 240ms !important; }
 }
-3:Tbaf,(function () {
+3:Tce3,(function() {
+  if (window.name !== "meemon-kaan-service" || window.parent === window) return;
+  try {
+    if (window.parent.location.origin === window.location.origin) document.documentElement.dataset.kaanService = "";
+  } catch {}
+})();
+if (!document.documentElement.hasAttribute("data-kaan-service")) {
+(function () {
   const storageKey = "meemon:v3:app-launch";
   const root = document.documentElement;
   const aliases = {
@@ -161,20 +168,21 @@ html[data-meemon-intro] .meemon-intro-poster {
   }, 1550);
   window.addEventListener("pagehide", clearCover, { once: true });
 })();
-0:{"P":null,"c":["","v3",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0ozrzwh0yaido.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0w2~vsy10sbn9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0_fnxods5-frl.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/0p0mtlc.ko~08.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/v3/_next/static/chunks/116r8.ecn7a5d.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-orange","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le"]}],"$Lf"]}]]}],{"children":["$L10",{"children":["$L11",{},null,false,null]},null,false,"$@12"]},null,false,null],"$L13",false]],"m":"$undefined","G":["$14",["$L15","$L16","$L17"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"PvM98p-yObdmKOJTffw5Q"}
-19:I[39029,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"HomeIntro"]
-1a:I[31279,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"SiteLanguage"]
-1b:I[68943,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"CartProvider"]
-1c:I[64287,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"PwaRegister"]
-1d:I[16271,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"RouteMotion"]
-1e:I[25045,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"AppShell"]
-1f:I[76555,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-20:I[8821,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
-21:I[76314,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-22:I[62484,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0vnwjfy7hq6z-.js"],""]
-23:I[9558,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0vnwjfy7hq6z-.js"],"AppFolder"]
-2b:I[99674,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"ViewportBoundary"]
-2d:I[99674,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"MetadataBoundary"]
+
+}0:{"P":null,"c":["","v3",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00cx2zga9pe~5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0v.-xmvo.az_i.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0776y8lb-j1ft.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0-du4esu7ua1..js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/0.lcfwts9t1p7.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/v3/_next/static/chunks/0tef_j4jkx967.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/v3/_next/static/chunks/0..4-zwn1c510.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-orange","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le"]}],"$Lf"]}]]}],{"children":["$L10",{"children":["$L11",{},null,false,null]},null,false,"$@12"]},null,false,null],"$L13",false]],"m":"$undefined","G":["$14",["$L15","$L16","$L17"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"5UwBT_3BP0yn-8WBuRTRT"}
+19:I[39029,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"HomeIntro"]
+1a:I[31279,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"SiteLanguage"]
+1b:I[68943,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"CartProvider"]
+1c:I[64287,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"PwaRegister"]
+1d:I[16271,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"RouteMotion"]
+1e:I[25045,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"AppShell"]
+1f:I[76555,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"default"]
+20:I[8821,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
+21:I[76314,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"default"]
+22:I[62484,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/0vnwjfy7hq6z-.js"],""]
+23:I[9558,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/0vnwjfy7hq6z-.js"],"AppFolder"]
+2b:I[99674,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"ViewportBoundary"]
+2d:I[99674,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"MetadataBoundary"]
 2e:"$Sreact.suspense"
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
@@ -187,7 +195,8 @@ html[data-meemon-intro] .meemon-intro-poster {
 :HL["/v3/assets/app-icons/thai-enamel/raised/wallpaper.webp","image"]
 :HL["/v3/assets/app-icons/thai-enamel/raised/rituals.webp","image"]
 :HL["/v3/assets/app-icons/thai-enamel/raised/archive.webp","image"]
-18:T607,(function() {
+18:T651,(function() {
+  if (document.documentElement.hasAttribute("data-kaan-service")) return;
   if (location.pathname !== "/v3" && location.pathname !== "/v3/") return;
   var navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if ((navigation && navigation.type === "back_forward") ||
@@ -236,11 +245,11 @@ f:["$","body",null,{"children":[["$","$L19",null,{"media":{"desktop":{"src":"/v3
 2a:[]
 12:"$W2a"
 13:["$","$1","h",{"children":[null,["$","$L2b",null,{"children":"$L2c"}],["$","div",null,{"hidden":true,"children":["$","$L2d",null,{"children":["$","$2e",null,{"name":"Next.Metadata","children":"$L2f"}]}]}],null]}]
-15:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-16:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0ozrzwh0yaido.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-17:["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0w2~vsy10sbn9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-30:I[15810,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0vnwjfy7hq6z-.js"],"HeroGlassCaption"]
-31:I[99674,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"OutletBoundary"]
+15:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00cx2zga9pe~5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+16:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0v.-xmvo.az_i.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+17:["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0776y8lb-j1ft.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+30:I[15810,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/0vnwjfy7hq6z-.js"],"HeroGlassCaption"]
+31:I[99674,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"OutletBoundary"]
 :HL["/v3/assets/products/50712224947/hero-studio.jpg","image",{"fetchPriority":"high"}]
 24:["$","$L22",null,{"className":"home-feature","href":"/v3/shop/77-50712224947/","aria-label":"ดูการ์ดทอง Meemon 7 เดือน 7","children":["$","figure",null,{"className":"home-feature-photo","children":[["$","img",null,{"src":"/v3/assets/products/50712224947/hero-studio.jpg","alt":"ภาพจัดแสงสตูดิโอของการ์ดทอง Meemon ลายพญานาค","width":"960","height":"960","fetchPriority":"high"}],["$","$L30",null,{"imageSrc":"/v3/assets/products/50712224947/hero-studio.jpg"}]]}]}]
 25:["$","ul",null,{"className":"hero-assurances","aria-label":"บริการของ Meemon","children":[["$","li",null,{"children":[["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,["$","path",null,{"d":"m5 12.5 4.2 4.2L19.5 6.5"}]]}],"ส่งฟรีทั่วไทย"]}],["$","li",null,{"children":[["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,["$","path",null,{"d":"M12 2.8 19 6v5.1c0 4.6-2.6 8.3-7 10.1-4.4-1.8-7-5.5-7-10.1V6l7-3.2ZM8.5 12l2.2 2.2 4.8-5"}]]}],"จ่ายพร้อมเพย์ผ่าน Stripe"]}],["$","li",null,{"children":[["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,[["$","rect",null,{"x":"3","y":"7","width":"18","height":"13","rx":"2.5"}],["$","path",null,{"d":"M9 7V4h6v3M3 12h18M10 12v2h4v-2"}]]]}],"เช็กออเดอร์ด้วยเบอร์โทร"]}]]}]
@@ -249,6 +258,6 @@ f:["$","body",null,{"children":[["$","$L19",null,{"media":{"desktop":{"src":"/v3
 28:["$","script","script-0",{"src":"/v3/_next/static/chunks/0vnwjfy7hq6z-.js","async":true,"nonce":"$undefined"}]
 29:["$","$L31",null,{"children":["$","$2e",null,{"name":"Next.MetadataOutlet","children":"$@32"}]}]
 2c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-33:I[36144,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"IconMark"]
+33:I[36144,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"IconMark"]
 2f:[["$","title","0",{"children":"Meemon Home | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L33","13",{}]]
 32:null

@@ -3,6 +3,9 @@ project_id = "meemon"
 [functions.checkout]
 verify_jwt = false
 
+[functions.kaan]
+verify_jwt = false
+
 [functions.admin]
 verify_jwt = true
 

@@ -1,6 +1,7 @@
 import { corsHeaders, json, publicError, requireAllowedOrigin } from "../_shared/http.ts";
 import { serviceClient } from "../_shared/server.ts";
 import { checkSlip } from "../_shared/easyslip.ts";
+import { handleKaanAdmin } from "./kaan.ts";
 
 const SLIP_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -406,6 +407,7 @@ export default {
       const auth = await authenticate(request);
       if (!auth) return publicError(request, "กรุณาเข้าสู่ระบบผู้ดูแล", 401, "UNAUTHORIZED");
       const action = new URL(request.url).searchParams.get("action") ?? "dashboard";
+      if (action === "kaan-knowledge" || action === "kaan-settings") return await handleKaanAdmin(request, auth, action);
       if (request.method === "GET") return await list(request, auth);
       if (request.method === "POST" && action === "product") return await createProduct(request, auth);
       if (request.method === "PATCH" && action === "product") return await updateProduct(request, auth);

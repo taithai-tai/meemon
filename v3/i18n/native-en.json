@@ -433,6 +433,7 @@
   "· จำนวน": "· Qty",
   "ยอดรวม": "Total",
   "ค้นหาออเดอร์ไม่สำเร็จ": "Could not search orders",
+  "ยังค้นหาออเดอร์ไม่ได้ กรุณาลองอีกครั้ง": "Could not look up orders. Please try again.",
   "กำลังเปิดออเดอร์ของคุณ": "Opening your orders",
   "ดูรายการสินค้าและสถานะล่าสุดของออเดอร์ที่ใช้เบอร์นี้": "View items and current status for orders placed with this number.",
   "กำลังค้นหา…": "Searching…",
@@ -453,6 +454,9 @@
   "กำลังเปิด Stripe…": "Opening Stripe…",
   "เปิด QR พร้อมเพย์": "Open PromptPay QR code",
   "คุณจะเข้าสู่หน้าชำระเงินที่ดูแลโดย Stripe แล้วกลับมายัง Meemon โดยอัตโนมัติ": "You will open Stripe Checkout and return to Meemon automatically afterward.",
+  "เปิด Stripe ในแท็บใหม่": "Open Stripe Checkout in a new tab",
+  "Stripe จะพากลับมายัง Meemon ในแท็บนั้นเมื่อชำระเสร็จ": "Stripe will return you to Meemon in that tab after payment.",
+  "ขอลิงก์ชำระเงินใหม่": "Request a payment link again",
   "ติดต่อร้านค้าเกี่ยวกับออเดอร์นี้": "Contact the shop about this order",
   "ใช้วิธีโอนเงินเดิม หากชำระไปแล้ว กรุณาติดต่อร้านค้าเพื่อขอความช่วยเหลือ": "This order uses bank transfer. If you have already paid, contact the shop for help.",
   "ติดต่อร้านค้า": "Contact the shop",
@@ -731,5 +735,6 @@
   "แอปฤกษ์เปิดกระเป๋า": "Wallet-opening dates",
   "แอปคาถาอัศวินพาหนะ": "Horse chant",
   "แอปวอลเปเปอร์": "Wallpapers",
-  "หน้าติดต่อ": "Contact"
+  "หน้าติดต่อ": "Contact",
+  "น้องก้าน": "Nong Kaan"
 }

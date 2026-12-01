@@ -41,6 +41,30 @@ secrets under **Settings → Secrets and variables → Actions**:
 `EASYSLIP_API_KEY`, `TURNSTILE_SECRET_KEY`, and `RATE_LIMIT_SALT` are stored
 directly as Supabase Edge Function secrets. They are not copied into GitHub.
 
+## Nong Kaan on Meemon V3
+
+Apply the three Nong Kaan migrations in order, from
+`20260801001100_kaan_knowledge.sql` through
+`20260801001300_kaan_starter_knowledge.sql`. They add the admin knowledge
+workspace, server-only instructions, and starter FAQs in Thai and English.
+
+Set `KAAN_API_KEY` in **Supabase → Edge Functions → Secrets**, then deploy
+`kaan` and the updated `admin` function to enable the live model and training controls. The `kaan`
+function uses the API Passport Chat Completions endpoint and
+`qwen3.8-27b-fp8`. The browser uses the website's built-in replies when
+the model is unavailable.
+
+In V3 Admin, open **น้องก้าน → สอนน้องก้าน** to add a question and its
+verified answer. Save a draft to preview matching in the admin, then publish
+the entry to make it available to customer chat. Product cards come from the
+Meemon catalog and lead to the site's product page.
+
+The V3 chat opens Meemon services beside the saved conversation. Product
+selection, the cart, and order lookup use the site's existing forms. Hosted
+PromptPay opens in a separate Stripe Checkout tab after the customer requests
+the payment link. Form data stays in the Meemon service, separate from messages
+sent to the model.
+
 ## Stripe PromptPay
 
 The checkout offers two independent payment methods:

@@ -1,8 +1,8 @@
 1:"$Sreact.fragment"
-16:I[42761,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default",1]
-:HL["/v3/_next/static/chunks/03-tq0po-7~jg.css","style"]
-:HL["/v3/_next/static/chunks/0ozrzwh0yaido.css","style"]
-:HL["/v3/_next/static/chunks/0w2~vsy10sbn9.css","style"]
+16:I[42761,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"default",1]
+:HL["/v3/_next/static/chunks/00cx2zga9pe~5.css","style"]
+:HL["/v3/_next/static/chunks/0v.-xmvo.az_i.css","style"]
+:HL["/v3/_next/static/chunks/0776y8lb-j1ft.css","style"]
 2:T7cd,
 html[data-meemon-intro],
 html[data-meemon-intro] body {
@@ -73,7 +73,14 @@ html[data-meemon-intro] .meemon-intro-poster {
 @media (prefers-reduced-motion: reduce) {
   #meemon-home-intro[data-phase="fade"] { animation-duration: 240ms !important; }
 }
-3:Tbaf,(function () {
+3:Tce3,(function() {
+  if (window.name !== "meemon-kaan-service" || window.parent === window) return;
+  try {
+    if (window.parent.location.origin === window.location.origin) document.documentElement.dataset.kaanService = "";
+  } catch {}
+})();
+if (!document.documentElement.hasAttribute("data-kaan-service")) {
+(function () {
   const storageKey = "meemon:v3:app-launch";
   const root = document.documentElement;
   const aliases = {
@@ -161,28 +168,30 @@ html[data-meemon-intro] .meemon-intro-poster {
   }, 1550);
   window.addEventListener("pagehide", clearCover, { once: true });
 })();
-0:{"P":null,"c":["","v3","shop","item-49306921204",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["shop",{"children":[["slug","item-49306921204","d",null],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0ozrzwh0yaido.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0w2~vsy10sbn9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0_fnxods5-frl.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/0p0mtlc.ko~08.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/v3/_next/static/chunks/116r8.ecn7a5d.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-orange","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le"]}],"$Lf"]}]]}],{"children":["$L10",{"children":["$L11",{"children":["$L12",{"children":["$L13",{},null,false,null]},null,false,"$@14"]},null,false,"$@14"]},null,false,"$@14"]},null,false,null],"$L15",false]],"m":"$undefined","G":["$16",["$L17","$L18","$L19"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"PvM98p-yObdmKOJTffw5Q"}
-1b:I[39029,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"HomeIntro"]
-1c:I[31279,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"SiteLanguage"]
-1d:I[68943,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"CartProvider"]
-1e:I[64287,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"PwaRegister"]
-1f:I[16271,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"RouteMotion"]
-20:I[25045,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/00u6u6i8h1phc.js"],"AppShell"]
-21:I[76555,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-22:I[8821,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
-23:I[76314,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"default"]
-24:I[62484,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/00u6u6i8h1phc.js"],""]
-26:I[99674,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"OutletBoundary"]
+
+}0:{"P":null,"c":["","v3","shop","item-49306921204",""],"q":"","i":false,"f":[[["",{"children":["v3",{"children":["shop",{"children":[["slug","item-49306921204","d",null],{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",16],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00cx2zga9pe~5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0v.-xmvo.az_i.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0776y8lb-j1ft.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/v3/_next/static/chunks/0-du4esu7ua1..js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/v3/_next/static/chunks/0.lcfwts9t1p7.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/v3/_next/static/chunks/0tef_j4jkx967.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/v3/_next/static/chunks/09mzkwykgmgkt.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/v3/_next/static/chunks/0..4-zwn1c510.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","data-theme":"dark","data-palette":"purple-orange","style":{"backgroundColor":"var(--intro-canvas, var(--app-bg, #080510))"},"suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4","$L5","$L6","$L7","$L8","$L9","$La","$Lb","$Lc","$Ld","$Le"]}],"$Lf"]}]]}],{"children":["$L10",{"children":["$L11",{"children":["$L12",{"children":["$L13",{},null,false,null]},null,false,"$@14"]},null,false,"$@14"]},null,false,"$@14"]},null,false,null],"$L15",false]],"m":"$undefined","G":["$16",["$L17","$L18","$L19"]],"S":true,"h":null,"s":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"5UwBT_3BP0yn-8WBuRTRT"}
+1b:I[39029,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"HomeIntro"]
+1c:I[31279,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"SiteLanguage"]
+1d:I[68943,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"CartProvider"]
+1e:I[64287,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"PwaRegister"]
+1f:I[16271,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"RouteMotion"]
+20:I[25045,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/00u6u6i8h1phc.js"],"AppShell"]
+21:I[76555,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"default"]
+22:I[8821,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/0.1bjjl_eful_.js"],"default"]
+23:I[76314,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"default"]
+24:I[62484,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/00u6u6i8h1phc.js"],""]
+26:I[99674,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"OutletBoundary"]
 27:"$Sreact.suspense"
-2a:I[99674,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"ViewportBoundary"]
-2c:I[99674,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"MetadataBoundary"]
+2a:I[99674,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"ViewportBoundary"]
+2c:I[99674,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"MetadataBoundary"]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped-400.ttf","font",{"crossOrigin":"anonymous","type":"font/ttf"}]
 :HL["/v3/assets/fonts/ibm-plex-sans-thai-looped.css","style"]
 :HL["/v3/apps/shared/theme-picker.css","style"]
 :HL["/v3/apps/shared/media-frames.css","style"]
 :HL["/v3/apps/shared/motion.css","style"]
 :HL["/v3/apps/shared/app-launch.css","style"]
-1a:T607,(function() {
+1a:T651,(function() {
+  if (document.documentElement.hasAttribute("data-kaan-service")) return;
   if (location.pathname !== "/v3" && location.pathname !== "/v3/") return;
   var navigation = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   if ((navigation && navigation.type === "back_forward") ||
@@ -233,12 +242,12 @@ f:["$","body",null,{"children":[["$","$L1b",null,{"media":{"desktop":{"src":"/v3
 29:[]
 14:"$W29"
 15:["$","$1","h",{"children":[null,["$","$L2a",null,{"children":"$L2b"}],["$","div",null,{"hidden":true,"children":["$","$L2c",null,{"children":["$","$27",null,{"name":"Next.Metadata","children":"$L2d"}]}]}],null]}]
-17:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/03-tq0po-7~jg.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-18:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0ozrzwh0yaido.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-19:["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0w2~vsy10sbn9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-2e:I[53136,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/00u6u6i8h1phc.js"],"ProductDetailClient"]
+17:["$","link","0",{"rel":"stylesheet","href":"/v3/_next/static/chunks/00cx2zga9pe~5.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+18:["$","link","1",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0v.-xmvo.az_i.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+19:["$","link","2",{"rel":"stylesheet","href":"/v3/_next/static/chunks/0776y8lb-j1ft.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+2e:I[53136,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js","/v3/_next/static/chunks/00u6u6i8h1phc.js"],"ProductDetailClient"]
 25:["$","section",null,{"className":"page-shell","children":[["$","$L24",null,{"href":"/v3/shop","className":"back-link","children":[["$","svg",null,{"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"1.65","strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":true,"role":"$undefined","focusable":"false","children":[null,["$","path",null,{"d":"m14.5 5-7 7 7 7M8 12h11"}]]}],"กลับร้านค้า"]}],["$","$L2e",null,{"product":{"id":"49306921204","slug":"item-49306921204","name":"[ เฉพาะกิจ ] กำไลจากคำชะโนด กิ่งรับฝากบูชา พร้อมอธิษฐานให้ที่คำชะโนด คละแบบ คละสี คละลาย","description":"เปิดเฉพาะกิจนะคะ กำไลจากคำชะโนด \nขออนุญาติอธิฐาน และหยิบคละแบบคละสีคละลายให้นะคะ\nกิ่งรับฝากบูชา พร้อมอธิษฐานให้ที่คำชะโนด คละแบบคละสี คละลาย\nพร้อมนำเข้าพิธีบวงสรวง ที่คำชะโนดให้ วันที่ 9 มีนานี้ค่ะ \n\n","category":"charms","priceMin":159,"priceMax":159,"originalPriceMin":null,"originalPriceMax":null,"rating":null,"reviewCount":0,"soldCount":0,"availability":"InStock","images":["/v3/assets/products/49306921204/01.webp","/v3/assets/products/49306921204/02.webp","/v3/assets/products/49306921204/03.webp","/v3/assets/products/49306921204/04.webp"],"variants":[],"sourceUrl":"https://shopee.co.th/-%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%81%E0%B8%B4%E0%B8%88-%E0%B8%81%E0%B8%B3%E0%B9%84%E0%B8%A5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%84%E0%B8%B3%E0%B8%8A%E0%B8%B0%E0%B9%82%E0%B8%99%E0%B8%94-%E0%B8%81%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9D%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%B9%E0%B8%8A%E0%B8%B2-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%AD%E0%B8%98%E0%B8%B4%E0%B8%A9%E0%B8%90%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%B3%E0%B8%8A%E0%B8%B0%E0%B9%82%E0%B8%99%E0%B8%94-%E0%B8%84%E0%B8%A5%E0%B8%B0%E0%B9%81%E0%B8%9A%E0%B8%9A-%E0%B8%84%E0%B8%A5%E0%B8%B0%E0%B8%AA%E0%B8%B5-%E0%B8%84%E0%B8%A5%E0%B8%B0%E0%B8%A5%E0%B8%B2%E0%B8%A2-i.35401261.49306921204","capturedAt":"2026-07-29T04:19:18.781Z"}}]]}]
 2b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-2f:I[36144,["/v3/_next/static/chunks/0_fnxods5-frl.js","/v3/_next/static/chunks/0p0mtlc.ko~08.js","/v3/_next/static/chunks/116r8.ecn7a5d.js","/v3/_next/static/chunks/09mzkwykgmgkt.js"],"IconMark"]
+2f:I[36144,["/v3/_next/static/chunks/0-du4esu7ua1..js","/v3/_next/static/chunks/0.lcfwts9t1p7.js","/v3/_next/static/chunks/0tef_j4jkx967.js","/v3/_next/static/chunks/09mzkwykgmgkt.js","/v3/_next/static/chunks/0..4-zwn1c510.js"],"IconMark"]
 28:null
 2d:[["$","title","0",{"children":"[ เฉพาะกิจ ] กำไลจากคำชะโนด กิ่งรับฝากบูชา พร้อมอธิษฐานให้ที่คำชะโนด คละแบบ คละสี คละลาย | Meemon"}],["$","meta","1",{"name":"description","content":"รวมร้านค้า เครื่องมือดูดวง พิธีมงคล และวอลเปเปอร์ของ Meemon ไว้ในที่เดียว"}],["$","link","2",{"rel":"manifest","href":"/v3/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"robots","content":"noindex, follow"}],["$","meta","4",{"property":"og:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","5",{"property":"og:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","6",{"property":"og:image","content":"https://meemon.net/og.png"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Meemon — Destiny · Faith · Living"}],["$","meta","9",{"name":"twitter:description","content":"โลกของความเชื่อ งานออกแบบ และสิ่งมงคลในที่เดียว"}],["$","meta","10",{"name":"twitter:image","content":"https://meemon.net/og.png"}],["$","link","11",{"rel":"icon","href":"/v3/assets/brand/mark.svg"}],["$","link","12",{"rel":"apple-touch-icon","href":"/v3/assets/brand/icon-192.png"}],["$","$L2f","13",{}]]
