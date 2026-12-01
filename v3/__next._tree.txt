@@ -13,4 +13,4 @@
 :HL["/v3/assets/app-icons/thai-enamel/raised/rituals.webp","image"]
 :HL["/v3/assets/app-icons/thai-enamel/raised/archive.webp","image"]
 :HL["/v3/assets/products/50712224947/hero-studio.jpg","image",{"fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"jd_PdjJB529UeaaTQjKYu"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"XpgbJd33xuJDUBCYkDa0Y"}

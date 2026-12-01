@@ -14,4 +14,4 @@
 :HL["/v3/assets/app-icons/lucky-number.png","image"]
 :HL["/v3/assets/app-icons/daily.png","image"]
 :HL["/v3/assets/app-icons/colors-2026.png","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"fortune","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"jd_PdjJB529UeaaTQjKYu"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"v3","param":null,"prefetchHints":0,"slots":{"children":{"name":"fortune","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"XpgbJd33xuJDUBCYkDa0Y"}
