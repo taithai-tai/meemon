@@ -31,6 +31,7 @@ if (mismatchedLegacyFiles.length > 0) {
 }
 
 const requiredPages = [
+  "v3/index.html",
   "v2/index.html",
   "v2/shop/index.html",
   "v2/cart/index.html",
@@ -80,8 +81,15 @@ for (const page of requiredPages) {
 }
 
 const rootIndex = readFileSync(resolve(repositoryRoot, "index.html"), "utf8");
-if (!rootIndex.includes('window.location.replace("/v2/"')) {
-  throw new Error("The root index does not redirect to /v2/.");
+for (const marker of [
+  'window.location.replace("/v3/" + window.location.search + window.location.hash)',
+  'http-equiv="refresh" content="0; url=/v3/"',
+  'rel="canonical" href="https://www.meemon.net/v3/"',
+  'href="/v3/">Meemon V3</a>',
+]) {
+  if (!rootIndex.includes(marker)) {
+    throw new Error(`The root index does not consistently redirect to /v3/: ${marker}`);
+  }
 }
 
 const homeIndex = readFileSync(resolve(repositoryRoot, "v2/index.html"), "utf8");
